@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabarish Satish Kumar</title>
+<meta name="description" content="Sabarish Satish Kumar, CPA, ACMA, CGMA, MBA. FP&amp;A leader in pricing, cost control and executive reporting. Numbers don't speak for themselves. I speak for them.">
+<meta name="author" content="Sabarish Satish Kumar">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sabarish Satish Kumar | CPA, ACMA, CGMA, MBA">
+<meta property="og:description" content="Numbers don't speak for themselves. I speak for them. FP&amp;A, deal pricing, cost control and board reporting.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: an institutional report that moves. Black and white chapters trade places on scroll,
+     hairline grids and mono data labels carry the finance register, one amber signal colour. Single visual world, by choice. */
+  --black:#0a0a0b; --white:#f4f4f1; --amber:#ffa028; --rust:#b8420a; --grey:#8b8b86;
+  --bg:#0a0a0b; --fg:#f4f4f1; --ac:#ffa028;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --vh:100vh; --gut:max(clamp(18px,5vw,80px),calc((100vw - 1520px)/2));
+  --line:color-mix(in srgb,var(--fg) 20%,transparent);
+  --soft:color-mix(in srgb,var(--fg) 6%,transparent);
+  --mute:color-mix(in srgb,var(--fg) 66%,transparent);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;font-stretch:88%;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--ac)}
+h2.big{font-size:clamp(40px,6.4vw,104px);margin-top:16px;max-width:16ch}
+
+#bar{position:fixed;inset:0 0 auto 0;height:2px;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+nav{position:fixed;top:2px;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--gut);backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.mark{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:18px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:14px}
+.mark small{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--mute);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+nav ul{display:flex;gap:clamp(10px,2.2vw,26px);list-style:none;padding:0;flex-wrap:wrap;justify-content:flex-end}
+nav ul a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;color:var(--mute)}
+nav ul a:hover,nav ul a.on{border-color:var(--ac);color:var(--fg)}
+
+section{position:relative;padding:clamp(80px,13vh,150px) var(--gut)}
+
+/* hero */
+#top{height:calc(var(--vh)*1.6);padding:0}
+.hero{position:sticky;top:0;height:var(--vh);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;padding:90px var(--gut) clamp(22px,4vh,44px);display:flex;flex-direction:column;gap:26px}
+.name{font-size:clamp(38px,min(13.4vw,18vh),220px);font-weight:800;font-stretch:78%;letter-spacing:-.035em;line-height:.84;text-transform:uppercase;transform-origin:0 100%;will-change:transform}
+.name span{display:block}
+.name span:last-child{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.role{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;border-top:1px solid var(--line);padding-top:20px}
+.role .hook{font-family:var(--display);font-weight:700;font-stretch:88%;font-size:clamp(24px,3vw,46px);line-height:1.04;letter-spacing:-.025em;max-width:20ch;text-wrap:balance}
+.role .hook em{font-style:normal;color:var(--ac)}
+.role .pitch{max-width:52ch;font-size:15.5px;line-height:1.45;color:var(--mute);margin-top:12px}
+.role dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-family:var(--mono);font-size:13px}
+.role dt{color:var(--mute)}
+.tape{position:relative;display:flex;align-items:stretch;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);white-space:nowrap;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.tape-label{flex:none;display:flex;align-items:center;padding:0 22px 0 var(--gut);background:var(--fg);color:var(--bg);font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase}
+.tape-run{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 72px),transparent)}
+.tape-run div{display:inline-flex;align-items:center;height:58px;animation:left 80s linear infinite}
+.tape-run i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:var(--ac);color:var(--black);padding:6px 10px;margin:0 22px 0 44px}
+.tape-run span{font-family:var(--display);font-weight:700;font-stretch:80%;font-size:19px;letter-spacing:.01em;text-transform:uppercase}
+.tape-run span+span::before{content:"/";color:var(--mute);font-weight:400;margin:0 16px}
+@keyframes left{to{transform:translateX(-50%)}}
+
+/* statement */
+#statement p.say{font-family:var(--display);font-weight:600;font-stretch:90%;font-size:clamp(30px,5vw,80px);line-height:1.06;letter-spacing:-.03em;max-width:22ch;margin-top:22px}
+.say span{transition:opacity .2s linear}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--fg);margin-top:clamp(48px,8vh,96px)}
+.nums div{padding:22px 20px 6px 0;border-right:1px solid var(--line)}
+.nums div+div{padding-left:20px}
+.nums div:last-child{border-right:0}
+.nums em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.nums strong{display:block;font-family:var(--display);font-weight:800;font-stretch:80%;font-size:clamp(60px,9vw,150px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:10px}
+.nums strong sup{font-size:.4em;color:var(--ac);vertical-align:top;position:relative;top:.12em}
+.nums span.l{display:block;margin-top:12px;max-width:22ch;color:var(--mute);font-size:15px}
+
+/* impact */
+.imp{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--fg)}
+.imp article{padding:26px 26px 34px 0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;transition:background .25s,padding .25s}
+.imp article:not(:nth-child(3n+1)){padding-left:26px}
+.imp article:nth-child(3n){border-right:0}
+.imp article:hover{background:var(--soft);padding-left:26px}
+.imp em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.imp strong{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:clamp(44px,5.4vw,88px);line-height:.92;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.imp strong small{font-size:.32em;font-weight:500;letter-spacing:0;color:var(--mute)}
+.imp p{color:var(--mute);font-size:15.5px;max-width:38ch}
+.imp ul{list-style:none;padding:0;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.imp li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.imp li b{font-weight:500}.imp li span{color:var(--mute)}
+.imp p.fx{font-family:var(--mono);font-size:11px;letter-spacing:.02em;line-height:1.5}
+@media (max-width:980px){.imp{grid-template-columns:1fr}.imp article,.imp article:not(:nth-child(3n+1)){padding-left:0;border-right:0}}
+
+.wall-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-top:clamp(56px,9vh,110px)}
+.wall-head h3{font-size:clamp(30px,4vw,60px)}
+.wall-head p{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);max-width:44ch}
+.wall{margin:28px calc(var(--gut)*-1) 0;overflow:hidden;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg)}
+.wall-row{display:flex;align-items:center;width:max-content;animation:left 70s linear infinite;padding:.16em 0}
+.wall-row+.wall-row{animation-direction:reverse;animation-duration:84s;border-top:1px solid var(--line)}
+.wall-row a{text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;font-family:var(--display);font-weight:800;font-stretch:78%;font-size:clamp(40px,6.4vw,104px);line-height:1.05;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--fg);transition:color .3s,-webkit-text-stroke-color .3s}
+.wall-row a:nth-child(3n+1){color:var(--fg);-webkit-text-stroke-width:0}
+.wall-row a::after{content:"";width:.16em;height:.16em;background:var(--ac);margin:0 .42em}
+.wall-row a:hover,.wall-row a:focus-visible{color:var(--ac);-webkit-text-stroke-color:var(--ac);outline:none}
+@media (max-width:820px){.wall-row a{-webkit-text-stroke-width:1px}}
+
+/* expertise */
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:48px;align-items:start}
+.work ol{list-style:none;padding:0;border-top:1px solid var(--fg)}
+.work button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;gap:18px;width:100%;padding:17px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:600;font-stretch:88%;font-size:clamp(24px,3vw,44px);letter-spacing:-.025em;line-height:1;color:var(--mute);transition:color .25s,padding .25s}
+.work button small{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.08em;color:var(--ac)}
+.work button:hover,.work button[aria-selected=true]{color:var(--fg);padding-left:14px}
+.work button:focus-visible{outline:2px solid var(--ac)}
+.panel{position:sticky;top:110px;background:var(--fg);color:var(--bg);padding:clamp(24px,3vw,40px);min-height:340px;display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+.panel h3{font-size:clamp(26px,2.6vw,36px)}
+.panel p{font-size:18px}
+.panel ul{list-style:none;padding:14px 0 0;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);display:grid;gap:8px}
+.panel li{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;display:flex;gap:10px;align-items:baseline}
+.panel li::before{content:"";flex:none;width:6px;height:6px;background:var(--ac);transform:translateY(-1px)}
+.panel .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em}
+.swap{animation:swap .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{transform:translateY(12px);opacity:.3}}
+
+/* journey */
+#journey{padding-left:0;padding-right:0}
+#journey .head{padding:0 var(--gut)}
+.pin{position:sticky;top:0;height:var(--vh);display:flex;flex-direction:column;justify-content:center;gap:34px;overflow:hidden}
+.track{display:flex;gap:0;padding:0 var(--gut);will-change:transform;width:max-content;border-top:1px solid var(--fg)}
+.stop{flex:0 0 min(400px,82vw);min-width:0;border-right:1px solid var(--line);padding:22px 26px 26px 0;display:flex;flex-direction:column;gap:12px;min-height:310px}
+.stop+.stop{padding-left:26px}
+.stop time{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ac)}
+.stop h3{font-size:32px}
+.stop h4{font-family:var(--body);font-weight:600;font-size:15px}
+.stop p{color:var(--mute);font-size:15.5px}
+.stop.now{background:var(--fg);color:var(--bg)}
+.stop.now p{color:inherit;opacity:.78}
+.rail{margin:0 var(--gut);height:2px;background:var(--line);position:relative}
+.rail i{position:absolute;inset:0;background:var(--ac);transform-origin:0 50%;transform:scaleX(0)}
+.native .pin{position:static;height:auto}
+.native .track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);padding-bottom:14px}
+.native .stop{scroll-snap-align:start}
+.native .rail{display:none}
+
+/* credentials table */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px}
+.chips button{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line);color:var(--mute);transition:background .2s,color .2s}
+.chips button small{color:var(--ac);margin-left:4px}
+.chips button:hover{color:var(--fg);border-color:var(--fg)}
+.chips button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chips button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.tbl{margin-top:20px;border-top:1px solid var(--fg)}
+.tbl .row{animation:swap .45s cubic-bezier(.2,.7,.2,1) backwards}
+.sub{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:44px 0 14px}
+.more{display:inline-block;margin:28px var(--gut) 0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.row{display:grid;grid-template-columns:90px minmax(0,1.3fr) minmax(0,1fr) 120px;gap:18px;align-items:baseline;padding:18px 10px;border-bottom:1px solid var(--line);transition:background .2s,padding .25s}
+.row:hover{background:var(--soft);padding-left:20px}
+.row time,.row i{font-family:var(--mono);font-size:13px;font-style:normal;letter-spacing:.06em;color:var(--mute);font-variant-numeric:tabular-nums}
+.row i{text-align:right;color:var(--ac);text-transform:uppercase}
+.row h3{font-size:clamp(22px,2.4vw,34px)}
+.row p{color:var(--mute);font-size:15.5px}
+.tools{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--fg);border-left:1px solid var(--line)}
+.tools li{display:flex;flex-direction:column;gap:14px;padding:22px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;transition:background .25s,color .25s}
+.tools svg{width:30px;height:30px;stroke:var(--ac);fill:none;stroke-width:1.5;stroke-linecap:square;transition:transform .3s,stroke .25s}
+.tools b{font-family:var(--display);font-weight:700;font-stretch:88%;font-size:20px;letter-spacing:-.02em;line-height:1.1}
+.tools small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:color .25s}
+.tools li:hover{background:var(--fg);color:var(--bg)}
+.tools li:hover small{color:inherit}
+.tools li:hover svg{transform:translateY(-4px);stroke:currentColor}
+@media (max-width:1100px){.tools{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.tools{grid-template-columns:repeat(2,1fr)}.tools li{padding:18px 14px}.tools b{font-size:17px}}
+
+/* standing awards */
+.awd{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-bottom:28px}
+.awd div{padding:24px;display:flex;flex-direction:column;gap:10px}
+.awd div+div{border-left:1px solid var(--line)}
+.awd em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.awd h3{font-size:clamp(22px,2.2vw,32px);line-height:1.05}
+.awd p{color:var(--mute);font-size:15px}
+@media (max-width:620px){.awd{grid-template-columns:1fr}.awd div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* leadership */
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:start}
+.lead .sticky{position:sticky;top:110px}
+.lead ul{list-style:none;padding:0;border-top:1px solid var(--fg)}
+.lead li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lead li i{font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+.lead li h3{font-size:clamp(20px,2vw,28px);line-height:1.1}
+.lead li p{color:var(--mute);font-size:15px;margin-top:4px}
+
+/* recommendations */
+#voices{padding-left:0;padding-right:0;overflow:hidden}
+#voices .head{padding:0 var(--gut)}
+.belt{margin-top:44px;overflow:hidden}
+.belt-in{display:flex;width:max-content;animation:left 80s linear infinite}
+.belt:hover .belt-in,.belt:focus-within .belt-in{animation-play-state:paused}
+.q{flex:0 0 min(440px,84vw);border:1px solid var(--line);border-right:0;padding:28px;display:flex;flex-direction:column;gap:20px;justify-content:space-between;min-height:260px}
+.q blockquote{font-family:var(--display);font-weight:600;font-stretch:90%;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.q blockquote::before{content:"\201C";display:block;font-family:var(--display);font-size:54px;line-height:.6;color:var(--ac);margin-bottom:8px}
+.q footer{padding:0;border:0;display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.q footer b{display:block;color:var(--fg);font-family:var(--body);font-size:15px;letter-spacing:0}
+
+/* contact */
+#contact{min-height:calc(var(--vh)*.8);display:flex;flex-direction:column;justify-content:center;gap:30px}
+#contact h2{font-size:clamp(48px,10vw,170px);font-weight:800;font-stretch:78%;text-transform:uppercase;line-height:.86}
+#contact h2 em{font-style:normal;color:var(--ac)}
+.btn{display:inline-flex;align-items:center;gap:14px;align-self:flex-start;font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:var(--fg);color:var(--bg);padding:18px 26px;transition:background .2s,gap .2s}
+.btn:hover{background:var(--ac);gap:22px}
+body>footer{padding:22px var(--gut);border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+#linkhelp{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;background:var(--white);color:var(--black);border:1px solid var(--black);font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#linkhelp[hidden]{display:none}
+#linkhelp p{flex:1 1 200px;min-width:0}
+#linkurl{display:block;font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+#linkhelp button{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 14px;min-height:44px;border:1px solid var(--black)}
+#linkcopy{background:var(--black);color:var(--white)}
+#menu{all:unset;display:none;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line);min-height:44px;align-items:center}
+#menu:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media (max-width:1100px){
+  #menu{display:inline-flex}
+  nav{flex-wrap:wrap}
+  nav ul{display:none;flex-basis:100%;flex-direction:column;gap:0;padding:6px 0 10px}
+  nav.open ul{display:flex}
+  nav.open{background:var(--bg)}
+  nav ul a{display:block;padding:14px 0;font-size:14px;border-bottom:1px solid var(--line)}
+}
+@media (max-width:820px){
+  body{font-size:16px}
+  section{padding-top:72px;padding-bottom:72px}
+  .hero-in{padding-top:76px;gap:18px}
+  .role{grid-template-columns:1fr;gap:14px;padding-top:14px}
+  .role dl{display:none}
+  .role .pitch{font-size:14.5px}
+  .name span:last-child{-webkit-text-stroke-width:1px}
+  .nums{grid-template-columns:repeat(2,1fr)}
+  .nums div:nth-child(2){border-right:0}.nums div:nth-child(3){padding-left:0}
+  .nums div:nth-child(n+3){border-top:1px solid var(--line)}
+  .work,.lead{grid-template-columns:1fr}.lead .sticky{position:static}
+  .work button{min-height:56px}
+  .panel{position:static;min-height:0;margin:0 0 6px}
+  .row{grid-template-columns:52px 1fr;gap:4px 14px;padding:16px 0}
+  .row:hover{padding-left:0}
+  .row p,.row i{grid-column:2;text-align:left}
+  .chips button{padding:12px 14px}
+  .lead li{grid-template-columns:1fr;gap:6px}
+  .q{flex-basis:84vw;min-height:220px;padding:22px}.q blockquote{font-size:22px}
+  .btn{align-self:stretch;justify-content:space-between}
+  .mark small{display:none}
+  .tape-label{padding-right:14px;font-size:10.5px}.tape-run div{height:50px}.tape-run span{font-size:16px}.tape-run i{margin:0 16px 0 30px}
+  body>footer{flex-direction:column}
+}
+@media (max-width:820px) and (max-height:640px){.role dl{display:none}}
+@media (hover:none){.work button:hover{padding-left:0}.work button[aria-selected=true]{padding-left:14px}.imp article:hover{background:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.tape-run,.belt{overflow-x:auto}.wall-row{flex-wrap:wrap;width:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav aria-label="Sections">
+  <a class="mark" href="#top">SSK <small>CPA / ACMA / CGMA / MBA</small></a>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="navlist">Menu</button>
+  <ul id="navlist">
+    <li><a href="#statement">Profile</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#work">Expertise</a></li>
+    <li><a href="#journey">Career</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#voices">Recommendations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="top" data-bg="#0a0a0b" data-fg="#f4f4f1" data-ac="#ffa028">
+  <div class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <h1 class="name" id="name"><span>Sabarish</span><span>Satish Kumar</span></h1>
+      <div class="role">
+        <div><p class="hook">Numbers don't speak for themselves. <em>I speak for them.</em></p>
+        <p class="pitch">A CPA, Chartered Management Accountant and Chartered Global Management Accountant. Eight years of FP&amp;A leadership driving commercial decisions on portfolios worth over USD 530M, and a record of public speaking awards to back up the second part.</p></div>
+        <dl><dt>Credentials</dt><dd>CPA, ACMA, CGMA, MBA</dd><dt>Sectors</dt><dd>Oil and Gas, Technology, EPC, Manufacturing, Agriculture</dd><dt>Portfolios</dt><dd>&euro;250M+ &nbsp;/&nbsp; &#8377;800Cr+ &nbsp;/&nbsp; <span class="sar">SAR </span>600M+</dd></dl>
+      </div>
+    </div>
+    <div class="tape"><span class="tape-label">Core skills</span><div class="tape-run"><div id="tape"></div></div></div>
+  </div>
+</section>
+
+<section id="statement" data-bg="#f4f4f1" data-fg="#0a0a0b" data-ac="#b8420a">
+  <p class="eyebrow">Profile</p>
+  <p class="say" id="say">Eight years in finance across India, the United Kingdom and Saudi Arabia. From order to cash at Wipro to reporting for the CEO, COO and ExCom of a five-entity group.</p>
+  <div class="nums">
+    <div><em>Experience</em><strong><span data-n="8">8</span><sup>+</sup></strong><span class="l">years in finance</span></div>
+    <div><em>Scope</em><strong data-n="5">5</strong><span class="l">group entities covered in one finance role</span></div>
+    <div><em>Leadership</em><strong data-n="20">20</strong><span class="l">people in the largest team led</span></div>
+    <div><em>Qualified</em><strong data-n="4">4</strong><span class="l">designations: CPA, ACMA, CGMA, MBA</span></div>
+  </div>
+</section>
+
+<section id="impact" data-bg="#0a0a0b" data-fg="#f4f4f1" data-ac="#ffa028">
+  <p class="eyebrow">Impact</p>
+  <h2 class="big">The record, in figures.</h2>
+  <div class="imp">
+    <article><em>Wipro, pricing</em><strong>$<span data-n="50">50</span>M<small> to </small>$<span data-n="100">100</span>M</strong><p>Highest-value deal category priced: multi-year, multi-currency contracts running 3 to 5 years, on element based, ARC/RRC and resource unit models.</p></article>
+    <article><em>Wipro, leadership</em><strong data-n="20">20</strong><p>People led in the Europe SMU centre of excellence across pricing, contract review, order booking, pre-invoicing and revenue, after leading a team of 6 in the Manufacturing business unit.</p></article>
+    <article><em>Wipro, audit</em><strong data-n="2">2</strong><p>Fiscal years (FY19-20 and FY20-21) of IFRS 15 and IFRS 16 disclosure work closed with internal, external and SOX auditors.</p></article>
+    <article><em>FP&amp;A, scale</em><strong>$<span data-n="530">530</span>M<small>+</small></strong><p>Combined size of the portfolios supported with commercial and financial decisions, in US dollars.</p>
+      <ul><li><b>&euro;250M+</b><span>about $287M</span></li><li><b>&#8377;800Cr+</b><span>about $83M</span></li><li><b><span class="sar">SAR </span>600M+</b><span>$160M</span></li></ul>
+      <p class="fx">Converted at approximate November 2026 rates: 1.15 USD per euro, 96 rupees and 3.75 riyals per USD.</p></article>
+    <article><em>Capgemini, pricing</em><strong data-n="3">3</strong><p>Commercial pricing frameworks built with automated Excel models: resource based, transaction based and outcome based.</p></article>
+    <article><em>Client accounts</em><strong data-n="16">16</strong><p>Named client accounts worked on across three employers, listed below.</p></article>
+  </div>
+  <div class="wall-head">
+    <h3>Who the work was for.</h3>
+    <p>Accounts served through Wipro, Capgemini and Matar Al Baqmi Holding. Select a name to visit its website.</p>
+  </div>
+  <div class="wall" id="wall" aria-label="Client accounts"></div>
+</section>
+
+<section id="work" data-bg="#f4f4f1" data-fg="#0a0a0b" data-ac="#b8420a">
+  <p class="eyebrow">Expertise</p>
+  <h2 class="big">Six disciplines, one view of the business.</h2>
+  <div class="work">
+    <ol role="tablist" aria-label="Disciplines" id="tabs"></ol>
+    <div class="panel" role="tabpanel" id="panel" aria-live="polite">
+      <p class="k" id="p-k"></p>
+      <div><h3 id="p-h"></h3><p id="p-t" style="margin-top:12px"></p></div>
+      <ul id="p-l"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="journey" data-bg="#0a0a0b" data-fg="#f4f4f1" data-ac="#ffa028">
+  <div class="pin">
+    <div class="head">
+      <p class="eyebrow">Career</p>
+      <h2 class="big">Built across India, the UK and Saudi Arabia.</h2>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Career timeline">
+      <article class="stop"><time>2017</time><h3>Gabas Al Bilad Holding</h3><h4>Accounting Intern, Dammam</h4><p>A first look at group accounting, in the city I grew up in.</p></article>
+      <article class="stop"><time>2018 to 2021</time><h3>Wipro</h3><h4>Trainee to Senior Executive, Financial Analyst</h4><p>Europe sector revenue operations in the Order to Cash team, with pricing as the focus. IFRS 15 and 16 contract reviews, SOX and audit support. Led centre of excellence teams of 6 and then 20.</p></article>
+      <article class="stop"><time>2021</time><h3>ACMA, CGMA</h3><h4>CIMA UK, plus Executive PGD in Finance at Symbiosis</h4><p>Management accounting credentials earned alongside a full-time role.</p></article>
+      <article class="stop"><time>2021 to 2022</time><h3>Capgemini</h3><h4>Finance Consultant, Pricing Analyst</h4><p>Commercial structuring and pricing of deals, including renewals and restructurings, with risk analysis and automated margin, cash flow and revenue models.</p></article>
+      <article class="stop"><time>2023</time><h3>University of Liverpool</h3><h4>The Liverpool MBA</h4><p>Project lead for Citizens Advice Wigan Borough, management consultant to AmiVet Exports in Chester, and business data intelligence work for AudioChain, San Francisco.</p></article>
+      <article class="stop now"><time>2024 to now</time><h3>Matar Al Baqmi Holding</h3><h4>Senior Financial Analyst, Acting Assistant Finance Manager</h4><p>Project cost control, IFRS 15 revenue recognition on EPC projects, budgeting, forecasting and Power BI reporting for a multi-entity group.</p></article>
+      <article class="stop"><time>2026</time><h3>CPA Australia</h3><h4>Certified Practising Accountant</h4><p>The latest credential on the list.</p></article>
+    </div>
+    <div class="rail"><i id="rail"></i></div>
+  </div>
+</section>
+
+<section id="credentials" data-bg="#f4f4f1" data-fg="#0a0a0b" data-ac="#b8420a">
+  <p class="eyebrow">Credentials</p>
+  <h2 class="big">Qualified on three continents.</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filter credentials"></div>
+  <div class="tbl" id="tbl"></div>
+  <p class="sub">Works in</p>
+  <ul class="tools" id="tools"></ul>
+</section>
+
+<section id="leadership" data-bg="#0a0a0b" data-fg="#f4f4f1" data-ac="#ffa028">
+  <div class="lead">
+    <div class="sticky">
+      <p class="eyebrow">Honours, leadership and speaking</p>
+      <h2 class="big">On stage and in the chair.</h2>
+      <p style="margin-top:22px;max-width:36ch;color:var(--mute)">Awards and offices from a student gavel club to conference finance, alongside years of community service.</p>
+    </div>
+    <div>
+    <div class="awd">
+      <div><em>Toastmasters</em><h3>Multiple Best Speaker awards</h3><p>Won repeatedly for prepared speeches</p></div>
+      <div><em>Toastmasters</em><h3>Multiple Table Topics Speaker awards</h3><p>Won repeatedly for impromptu speaking</p></div>
+    </div>
+    <ul>
+      <li><i>2026 to now</i><div><h3>Vice President Education and founding ExCom member</h3><p>WMC Toastmasters Club, Toastmasters International</p></div></li>
+      <li><i>2026</i><div><h3>Director, Finance Management</h3><p>SATAC 2026, held on 15 and 16 May</p></div></li>
+      <li><i>2025</i><div><h3>1st Runner-up, Table Topics</h3><p>Area level contest in January and Division level contest in February</p></div></li>
+      <li><i>2023</i><div><h3>AMBA Student of the Year nominee</h3><p>The first student nominated by the University of Liverpool. Also served as an ambassador for the Liverpool MBA.</p></div></li>
+      <li><i>2020</i><div><h3>Best Performer, Q3 FY19-20</h3><p>Wipro Limited</p></div></li>
+      <li><i>2018</i><div><h3>Campus Ambassador</h3><p>British Council, Kerala</p></div></li>
+      <li><i>2017</i><div><h3>Endeavour</h3><p>Publication. The first magazine issued by the Commerce Department of Sacred Heart College, Thevara, since the college was founded in 1944.</p></div></li>
+      <li><i>2014 to 2015</i><div><h3>First President</h3><p>Cosmos Gavel Club</p></div></li>
+      <li><i>2014</i><div><h3>Best Speaker, Prepared Speech and Ice Breaker contests</h3><p>Cosmos Gavel Club, Division F, District 79</p></div></li>
+      <li><i>2011</i><div><h3>Best Speaker, International Speech (3rd place)</h3><p>Cosmos Youth Leadership Program, Toastmasters International</p></div></li>
+    </ul>
+    <p class="sub">Community</p>
+    <ul>
+      <li><i>2019</i><div><h3>Animal welfare volunteer, CUPA Foundation</h3><p>A CSR initiative run by Symbiosis International with Wipro</p></div></li>
+      <li><i>2018</i><div><h3>Lead, Clean Earth Initiative</h3><p>Led a three-week river bank clean-up near Thevara Ferry, Kochi</p></div></li>
+      <li><i>2017</i><div><h3>Lead, orphanage visit</h3><p>Organised a class visit to a children's home in Fort Kochi</p></div></li>
+      <li><i>2015 to 2018</i><div><h3>Service Learning volunteer</h3><p>Three consecutive years at Sacred Heart College, including beach and river bank clean-ups at Fort Kochi and Aluva</p></div></li>
+      <li><i>2015 to 2016</i><div><h3>NCC Cadet, Army Wing</h3><p>Old age home visits and Independence Day clean-up drives</p></div></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<section id="voices" data-bg="#f4f4f1" data-fg="#0a0a0b" data-ac="#b8420a">
+  <div class="head"><p class="eyebrow">Recommendations</p><h2 class="big">In their words.</h2></div>
+  <div class="belt"><div class="belt-in" id="belt"></div></div>
+  <a class="more" href="https://www.linkedin.com/in/sabarishsk/details/recommendations/" rel="noopener">Read the full recommendations on LinkedIn &rarr;</a>
+</section>
+
+<section id="contact" data-bg="#0a0a0b" data-fg="#f4f4f1" data-ac="#ffa028">
+  <p class="eyebrow">Contact</p>
+  <h2>Let's talk <em>numbers.</em></h2>
+  <a class="btn" href="https://www.linkedin.com/in/sabarishsk/" rel="noopener">Connect on LinkedIn <span aria-hidden="true">&rarr;</span></a>
+  <p style="font-family:var(--mono);font-size:13px;color:var(--mute)">linkedin.com/in/sabarishsk</p>
+</section>
+<footer><span>&copy; 2026 Sabarish Satish Kumar. All rights reserved.</span><span>CPA, ACMA, CGMA, MBA</span></footer>
+
+<div id="linkhelp" role="status" hidden><p>Page did not open? <span id="linkurl"></span></p><button type="button" id="linkcopy">Copy link</button><button type="button" id="linkclose" aria-label="Dismiss">Close</button></div>
+
+<script>
+(function(){
+/* ---------- content ---------- */
+const CREDS=[ /* year, title, issuer, group */
+ ['2026','CPA Australia','Designation: CPA, Certified Practising Accountant','Professional certification'],
+ ['2021','CIMA, Chartered Institute of Management Accountants','Designations: ACMA, Associate Chartered Management Accountant, and CGMA, Chartered Global Management Accountant','Professional certification'],
+ ['2024','SOCPA Associate Member','Saudi Organization for Chartered and Professional Accountants','Licence'],
+ ['2023','AMBA Membership','University of Liverpool','Licence'],
+ ['2023','Bloomberg Market Concepts (BMC)','Bloomberg','Featured'],
+ ['2023','Environmental, Social and Governance (ESG)','Bloomberg','Featured'],
+ ['2025','McKinsey.org Forward Program','McKinsey & Company','Featured'],
+ ['2025','Lean Six Sigma Yellow Belt','Among the first to earn it at Matar Holding','Featured'],
+ ['2023','MBA, The Liverpool MBA','University of Liverpool','Degree'],
+ ['2021','Executive PGD, Business Management (Finance)','Symbiosis, Pune','Degree'],
+ ['2018','B.Com, Finance and Taxation','Sacred Heart College, Kochi','Degree'],
+ ['2026','Advanced Certification in Microsoft Excel','Intellipaat','Data and tech'],
+ ['2026','Vibe Coding from Scratch: Building and Shipping an App with AI','LinkedIn','Data and tech'],
+ ['2025','Excel Essential Training (Microsoft 365)','LinkedIn','Data and tech'],
+ ['2025','Cybersecurity Foundations: Governance, Risk and Compliance','LinkedIn','Data and tech'],
+ ['2023','Data Analysis with R Programming','Google','Data and tech'],
+ ['2023','Prepare Data for Exploration','Google','Data and tech'],
+ ['2022','Ask Questions to Make Data-Driven Decisions','Google','Data and tech'],
+ ['2022','Foundations: Data, Data, Everywhere','Google','Data and tech'],
+ ['2016','Microsoft Office Specialist','Aptech','Data and tech'],
+ ['2016','Tally ERP','Tax Study Centre','Data and tech'],
+ ['2025','Discounted Cashflow Models for Business Leaders','LinkedIn','Finance and leadership'],
+ ['2025','The Future of AI for Finance and Accounting','LinkedIn','Finance and leadership'],
+ ['2023','Management Simulation: Sneakers Incorporated','Edumundo','Finance and leadership'],
+ ['2021','Leadership: Practical Leadership Skills','Udemy','Finance and leadership'],
+ ['2021','Successful Negotiation: Master Your Negotiating Skills','Udemy','Finance and leadership'],
+ ['2016','Diploma in Sales Tax Practitioner','Kerala State Rutronix','Finance and leadership']
+];
+const HI=['Professional certification','Licence','Featured','Degree'];
+/* Short excerpts from LinkedIn recommendations: [excerpt, name, relationship] */
+const RECS=[
+ ['dedicated, reliable, and always eager to learn and grow','Dushan Dayaratne','Managed Sabarish at Matar Holding'],
+ ['a unique blend of academic excellence, ambition, and a passion for education','Dane Anderton','Director of MBA Programmes, University of Liverpool Management School'],
+ ['a very diligent, thoughtful and solutions based individual','Kieran Maguire','Professor of Football Finance, University of Liverpool'],
+ ['I’d be more than happy to work with Sabarish again.','Lisa Kidston','Client, MBA consultancy project'],
+ ['it is very rare that you come across such standout talent','Aakanksha Bhatia','Managed Sabarish at Wipro'],
+ ['he had changed the outlook of the pricing team before he left us','Kiran Salian','Program Manager, Capgemini'],
+ ['His ability to overcome challenges with a smile made him stand out','Ravi Datta','Senior colleague, Capgemini'],
+ ['his remarkably strong ability to deliver stands him out','Aditya Bagri','Colleague at Wipro, now at Microsoft'],
+ ['In true terms Sabarish is Revenue MAVEN.','Shanay Patel','Colleague at Wipro, now at Arm']
+];
+const D=[
+ ['FP&A and forecasting','Budgets and rolling forecasts built on business drivers, with variance analysis that explains why a number moved and what to do about it.',['Annual budget and quarterly forecast cycles','Variance and trend analysis','Driver-based financial models']],
+ ['Commercial deal pricing','Profit and loss models that price multi-year, multi-currency deals, with the risks structured before the contract is signed.',['Deals in the USD 50M to 100M category','Resource, transaction and outcome based models','Renewals and restructurings']],
+ ['Project cost control','Budgets tracked through engineering, procurement and production, so overruns surface while there is still time to correct them.',['Actual cost checked against contract terms','Monthly variance to budget and forecast','Savings and efficiency recommendations']],
+ ['Revenue and contract assurance','Contracts read line by line to settle how revenue and leases are recognised under IFRS 15 and IFRS 16, then defended in front of auditors.',['Percentage of completion on long-term projects','Lease classification and disclosures','Internal, external and SOX audit closures']],
+ ['Cash and working capital','Cash flow forecasts and day-to-day discipline over payables, inventory and capital spend that keep cash working.',['Cash flow forecasting','Vendor payment cycles and credit terms','Inventory valuation and CAPEX tracking']],
+ ['Board and executive reporting','Monthly and quarterly packs for leadership, plus fast ad hoc analysis when the board or executive team asks a question that cannot wait.',['Board-level ad hoc analysis','CEO, COO and ExCom reporting packs','Automated dashboards in Power BI and Excel']]
+];
+const IC={erp:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+ db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ pages:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>',
+ flow:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 11l9-5M7.5 13l9 5"/>',
+ term:'<rect x="3" y="4" width="18" height="16"/><path d="M7 9l3 3-3 3M12 15h5"/>',
+ bars:'<path d="M5 21V11M12 21V3M19 21v-7"/>',
+ pie:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6.5"/>',
+ sheet:'<rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/>',
+ query:'<path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3"/>',
+ code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>'};
+const TOOLS=[['SAP','ERP','erp'],['SAP HANA','In-memory database','db'],['Confluence','Documentation','pages'],['Microsoft Dynamics','ERP','flow'],['Bloomberg Terminal','Market data','term'],
+ ['Power BI','Dashboards','bars'],['Tableau','Visualisation','pie'],['Advanced Excel','Modelling and VBA','sheet'],['SQL','Queries','query'],['Python','Analysis','code']];
+const CLIENTS=[['ABB','https://www.abb.com/'],['Vestas','https://www.vestas.com/'],['thyssenkrupp','https://www.thyssenkrupp.com/'],['ASSA ABLOY','https://www.assaabloy.com/'],['ArcelorMittal','https://corporate.arcelormittal.com/'],['UBS','https://www.ubs.com/'],['Credit Suisse','https://www.credit-suisse.com/'],['Outokumpu','https://www.outokumpu.com/'],['Corning','https://www.corning.com/'],['Microsoft','https://www.microsoft.com/'],['Aramco','https://www.aramco.com/'],['SABIC','https://www.sabic.com/'],['Fisia','https://www.fisiait.com/'],['Samsung','https://www.samsung.com/'],['Saudi Energy','https://www.se.com.sa/'],['Daikin','https://www.daikin.com/']];
+const TAPE=[['Plan',['FP&A','Budgeting and forecasting','Financial modelling']],['Price',['Deal pricing','Variance analysis']],['Control',['Project cost control','Working capital']],['Comply',['Revenue recognition, IFRS 15','Lease accounting, IFRS 16','Internal controls','Audit and SOX']],['Report',['Executive reporting']]];
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const root=document.documentElement, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let VH=800;
+let lastW=0;
+function setVH(){const w=window.innerWidth,h=clamp(window.innerHeight||800,420,1100);
+ /* phones resize the viewport when the address bar hides; ignore those small height changes */
+ if(w===lastW&&Math.abs(h-VH)<140)return;lastW=w;VH=h;root.style.setProperty('--vh',VH+'px')}
+const narrow=matchMedia('(max-width:820px)');
+
+/* Saudi riyal sign (U+20C1): use it only where the device font has the glyph, otherwise keep "SAR" */
+(function(){try{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d',{willReadFrequently:true});x.font='24px sans-serif';x.textBaseline='top';
+ const shot=ch=>{x.clearRect(0,0,32,32);x.fillText(ch,2,2);return x.getImageData(0,0,32,32).data.join()};
+ const a=shot('\u20C1'),b=shot('\uFFFF'),e=shot(' ');if(a!==b&&a!==e)$$('.sar').forEach(n=>n.textContent='\u20C1')}catch(e){}})();
+
+/* tape */
+const tape=$('#tape');for(let k=0;k<2;k++)TAPE.forEach(g=>{const w=el('i',null,g[0]);if(k)w.setAttribute('aria-hidden','true');tape.append(w);g[1].forEach(t=>{const x=el('span',null,t);if(k)x.setAttribute('aria-hidden','true');tape.append(x)})});
+
+[CLIENTS.slice(0,8),CLIENTS.slice(8)].forEach(set=>{const r=el('div','wall-row');for(let k=0;k<(reduce?1:2);k++)set.forEach(c=>{const x=el('a',null,c[0]);x.href=c[1];x.rel='noopener noreferrer';x.title='Open the '+c[0]+' website';if(k){x.setAttribute('aria-hidden','true');x.tabIndex=-1}r.append(x)});$('#wall').append(r)});
+
+/* tools: generic icons, drawn here */
+TOOLS.forEach(t=>{const li=el('li');li.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t[2]]+'</svg>';li.append(el('b',null,t[0]),el('small',null,t[1]));$('#tools').append(li)});
+
+/* credentials */
+const groups=['Highlights','All','Licence','Featured','Degree','Professional certification','Data and tech','Finance and leadership'];
+function showCreds(g){const t=$('#tbl');t.textContent='';
+ CREDS.filter(c=>g==='All'||(g==='Highlights'?HI.includes(c[3]):c[3]===g)).forEach((c,i)=>{const r=el('div','row');r.style.animationDelay=Math.min(i,12)*35+'ms';r.append(el('time',null,c[0]),el('h3',null,c[1]),el('p',null,c[2]),el('i',null,c[3]));t.append(r)});
+ $$('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
+ if(typeof layout==='function'&&ready)frame()}
+let ready=false;
+groups.forEach(g=>{const n=g==='All'?CREDS.length:g==='Highlights'?CREDS.filter(c=>HI.includes(c[3])).length:CREDS.filter(c=>c[3]===g).length;
+ const b=el('button',null,g+' ');b.type='button';b.dataset.g=g;b.append(el('small',null,String(n)));b.addEventListener('click',()=>showCreds(g));$('#chips').append(b)});
+showCreds('Highlights');
+
+/* recommendations belt */
+if(!RECS.length)$('#voices').remove();
+else for(let k=0;k<(reduce?1:2);k++)RECS.forEach(r=>{const q=el('figure','q');q.style.margin=0;const f=el('footer');f.append(el('b',null,r[1]),r[2]||'');q.append(el('blockquote',null,r[0]),f);if(k)q.setAttribute('aria-hidden','true');$('#belt').append(q)});
+
+/* clock */
+
+
+/* disciplines */
+const tabs=$('#tabs');
+D.forEach((d,i)=>{const li=el('li');li.setAttribute('role','presentation');
+ const b=el('button');b.id='tab'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');
+ b.append(el('small',null,String(i+1).padStart(2,'0')),d[0]);
+ b.addEventListener('click',()=>pick(i));if(matchMedia('(hover:hover)').matches)b.addEventListener('mouseenter',()=>pick(i));b.addEventListener('focus',()=>pick(i));
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();$('#tab'+(i+(e.key==='ArrowDown'?1:D.length-1))%D.length).focus()}});
+ b.tabIndex=0;li.append(b);tabs.append(li)});
+let cur=-1;
+function pick(i){if(i===cur)return;cur=i;$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ $('#p-k').textContent=String(i+1).padStart(2,'0')+' / '+String(D.length).padStart(2,'0');$('#p-h').textContent=D[i][0];$('#p-t').textContent=D[i][1];const pl=$('#p-l');pl.textContent='';D[i][2].forEach(x=>pl.append(el('li',null,x)));
+ const p=$('#panel');place();p.classList.remove('swap');void p.offsetWidth;p.classList.add('swap')}
+function place(){const p=$('#panel');if(narrow.matches){const li=$('#tab'+cur).parentElement;if(p.parentElement!==li)li.append(p)}else if(p.parentElement!==$('.work'))$('.work').append(p)}
+pick(0);
+(narrow.addEventListener?narrow.addEventListener('change',place):narrow.addListener(place));
+
+/* phone menu */
+const navEl=$('nav'),menuBtn=$('#menu');
+function menu(open){navEl.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'Close':'Menu'}
+menuBtn.addEventListener('click',()=>menu(!navEl.classList.contains('open')));
+$$('nav ul a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+/* recommendations: a touch pauses the belt so a quote can be read */
+const beltIn=$('#belt');let beltT;
+if(beltIn){beltIn.addEventListener('pointerdown',()=>{clearTimeout(beltT);beltIn.style.animationPlayState='paused'});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>beltIn.addEventListener(ev,()=>{clearTimeout(beltT);beltT=setTimeout(()=>beltIn.style.animationPlayState='',2500)}))}
+
+/* statement: words light up with scroll */
+const say=$('#say'),words=say.textContent.trim().split(/\s+/);say.textContent='';
+const wEls=words.map(w=>{const s=el('span',null,w+' ');say.append(s);return s});
+
+/* colour chapters */
+const hex=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const secs=$$('section[data-bg]').map(e=>({el:e,bg:hex(e.dataset.bg),fg:hex(e.dataset.fg),ac:hex(e.dataset.ac)}));
+const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
+
+/* journey pin */
+const J=$('#journey'),track=$('#track');let jLen=0,pinOn=false;
+function layout(){setVH();
+ pinOn=!reduce&&window.innerWidth>760;J.classList.toggle('native',!pinOn);
+ if(pinOn){jLen=Math.max(0,track.scrollWidth-window.innerWidth);J.style.height=(VH+jLen)+'px'}
+ else{J.style.height='';track.style.transform=''}
+ sizeField();frame()}
+
+const cs=new Map();
+function counts(){$$('[data-n]').forEach(e=>{const r=e.getBoundingClientRect(),st=cs.get(e)||{on:false,k:0};cs.set(e,st);
+ const vis=r.top<VH*.9&&r.bottom>VH*.06,gone=r.top>window.innerHeight||r.bottom<0,to=+e.dataset.n;
+ if(vis&&!st.on){st.on=true;if(reduce)return;const k=++st.k,t0=performance.now();e.textContent='0';
+  (function step(t){if(st.k!==k)return;const p=clamp((t-t0)/1700);e.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(step)})(t0)}
+ else if(gone&&st.on){st.on=false;st.k++;e.textContent=to}})}
+
+const nameEl=$('#name'),heroIn=$('.hero-in'),bar=$('#bar'),rail=$('#rail'),links=$$('nav ul a');
+function frame(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ bar.style.transform='scaleX('+(max>0?clamp(scrollY/max):0)+')';
+ let k=0;secs.forEach((s,i)=>{if(s.el.getBoundingClientRect().top<=VH*.7)k=i});
+ const c=secs[k],p0=secs[Math.max(0,k-1)],t=k?clamp((VH*.7-c.el.getBoundingClientRect().top)/(VH*.35)):1;
+ root.style.setProperty('--bg',mix(p0.bg,c.bg,t));const h=t<.5?0:1;root.style.setProperty('--fg',mix(p0.fg,c.fg,h));root.style.setProperty('--ac',mix(p0.ac,c.ac,h));
+ links.forEach(a=>{const id=a.getAttribute('href').slice(1);a.classList.toggle('on',id===c.el.id)});
+ if(!reduce){const hp=clamp(scrollY/(VH*.6));
+  nameEl.style.transform='scale('+(1+hp*.16)+') translateY('+(-hp*36)+'px)';
+  heroIn.style.opacity=1-clamp((scrollY-VH*.25)/(VH*.45));
+  const r=say.getBoundingClientRect(),sp=clamp((VH*.9-r.top)/(r.height+VH*.45))*wEls.length;
+  wEls.forEach((w,i)=>w.style.opacity=.2+.8*clamp(sp-i))}
+ if(pinOn){const p=jLen?clamp(-J.getBoundingClientRect().top/jLen):0;track.style.transform='translate3d('+(-p*jLen)+'px,0,0)';rail.style.transform='scaleX('+p+')'}
+ counts();
+}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
+addEventListener('resize',layout);
+
+/* hero field: a chart grid with a slow drifting series; the crosshair follows the pointer */
+const cv=$('#field'),cx=cv.getContext('2d');let W=0,H=0,mx=-1,my=-1,run=false;
+function sizeField(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw(0)}
+function series(x,t){return H*.42-(x/W)*H*.2+Math.sin(x*.006+t)*H*.05+Math.sin(x*.021+t*1.7)*H*.02+Math.sin(x*.05-t*.6)*H*.008}
+function draw(ms){const t=reduce?0:ms/5000;cx.clearRect(0,0,W,H);
+ cx.strokeStyle='rgba(244,244,241,.06)';cx.lineWidth=1;cx.beginPath();
+ for(let x=0;x<W;x+=80){cx.moveTo(x+.5,0);cx.lineTo(x+.5,H)}for(let y=0;y<H;y+=80){cx.moveTo(0,y+.5);cx.lineTo(W,y+.5)}cx.stroke();
+ const g=cx.createLinearGradient(0,H*.15,0,H*.8);g.addColorStop(0,'rgba(255,160,40,.16)');g.addColorStop(1,'rgba(255,160,40,0)');
+ cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=6)cx.lineTo(x,series(x,t));cx.lineTo(W,H);cx.fillStyle=g;cx.fill();
+ cx.beginPath();for(let x=0;x<=W;x+=6)x?cx.lineTo(x,series(x,t)):cx.moveTo(x,series(x,t));cx.strokeStyle='rgba(255,160,40,.85)';cx.lineWidth=1.5;cx.stroke();
+ const ex=W-6,ey=series(ex,t);cx.fillStyle='#ffa028';cx.beginPath();cx.arc(ex,ey,4,0,7);cx.fill();
+ if(mx>=0){const y=series(mx,t);cx.strokeStyle='rgba(244,244,241,.35)';cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(mx,0);cx.lineTo(mx,H);cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();cx.setLineDash([]);
+  cx.fillStyle='#f4f4f1';cx.beginPath();cx.arc(mx,y,4,0,7);cx.fill()}}
+function loop(ms){if(scrollY<VH*1.2)draw(ms);if(run)requestAnimationFrame(loop)}
+$('.hero').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(reduce)draw(0)});
+$('.hero').addEventListener('pointerleave',()=>{mx=-1;if(reduce)draw(0)});
+
+/* links: in-page links scroll by script, because hash navigation is unreliable inside embedded viewers on phones;
+   outside links stay plain (no new tab), because in-app browsers such as WhatsApp, Teams and mail apps often ignore new-tab links */
+let framed=true;try{framed=window.top!==window.self}catch(e){}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+ if(h.charAt(0)==='#'){const t=h.length>1?document.getElementById(h.slice(1)):null;e.preventDefault();if(typeof menu==='function')menu(false);
+  requestAnimationFrame(()=>{if(!t||t.id==='top'){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});try{document.body.scrollIntoView({block:'start'})}catch(_){}}
+   else t.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})})}
+ else if(/^https?:/.test(h)){if(framed&&matchMedia('(hover:none)').matches)linkHelp(h)}});
+/* embedded phone viewers sometimes refuse to open outside links; offer the address so the visitor is never stuck */
+let helpT;
+function linkHelp(url){const box=$('#linkhelp');$('#linkurl').textContent=url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');box.dataset.url=url;$('#linkcopy').textContent='Copy link';box.hidden=false;clearTimeout(helpT);helpT=setTimeout(()=>box.hidden=true,9000)}
+$('#linkcopy').addEventListener('click',()=>{const u=$('#linkhelp').dataset.url,b=$('#linkcopy');
+ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u):Promise.reject()).then(()=>b.textContent='Copied',()=>b.textContent='Press and hold the address to copy')});
+$('#linkclose').addEventListener('click',()=>$('#linkhelp').hidden=true);
+
+ready=true;layout();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+if(!reduce){run=true;requestAnimationFrame(loop)}
+})();
+</script>
+</body>
+</html>
