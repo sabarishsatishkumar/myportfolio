@@ -1466,7 +1466,7 @@ button.ch-x:hover{background:#0a0a0b;color:var(--amber)!important}
   <div class="oc" id="notes" data-play><span class="oc-n" aria-hidden="true">01</span><div><em>Part one / On the road</em><h3>Frames from the road, and why I kept them.</h3></div></div>
   <div class="cs">
     <figure class="pol" id="cs-print"><div class="pol-w"><span class="pol-st" aria-hidden="true"><i></i><i></i></span>
-      <div class="pol-card" id="pol-card"><div class="cs-ph" id="cs-ph" tabindex="0"><img id="fn-img" alt="" decoding="async"><video id="fn-vid" muted loop playsinline preload="metadata" hidden></video><span class="pol-dev" aria-hidden="true"></span><span class="cs-bar" aria-hidden="true"><i id="cs-bar"></i></span></div>
+      <div class="pol-card" id="pol-card"><div class="cs-ph" id="cs-ph" tabindex="0"><img id="fn-img" alt="" decoding="async"><video id="fn-vid" muted loop playsinline preload="auto" hidden></video><span class="pol-dev" aria-hidden="true"></span><span class="cs-bar" aria-hidden="true"><i id="cs-bar"></i></span></div>
       <figcaption class="pol-cap"><span id="pol-where"></span><small id="pol-no"></small></figcaption></div></div></figure>
     <div class="cs-cap" id="fn-cap" aria-live="off">
       <span class="cs-no" id="fn-count"></span>
@@ -2123,6 +2123,9 @@ const FN=[{"s": "photo-01.webp", "w": "Hawa Mahal, Jaipur, India", "n": "953 win
  function fetchImg(src,n){return new Promise(res=>{const im=new Image(),u=n?src+'?r='+n:src;im.onload=()=>{if(n)cache.set(src+'#u',u);(im.decode?im.decode():Promise.resolve()).then(()=>res(true),()=>res(true))};im.onerror=()=>{if(n<3)setTimeout(()=>fetchImg(src,n+1).then(res),700*(n+1));else res(false)};im.src=u})}
  function load(src){if(!cache.has(src)){const p=fetchImg(src,0);cache.set(src,p);p.then(ok=>{if(!ok)cache.delete(src)})}return cache.get(src)}
  const url=src=>cache.get(src+'#u')||src;
+ /* each clip is fetched whole in the background, so when its frame comes up it plays from memory and never stops to buffer */
+ const clips=new Map();let clipsAsked=false;
+ function getClips(){if(clipsAsked||location.protocol==='file:')return;clipsAsked=true;[...new Set(FN.filter(x=>x.v).map(x=>x.v))].reduce((p,v)=>p.then(()=>fetch(v).then(r=>r.ok?r.blob():null).then(b=>{if(b)clips.set(v,URL.createObjectURL(b))}).catch(()=>{})),Promise.resolve())}
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  function words(node,text){node.textContent='';text.split(' ').forEach((w,i)=>{const o=el('span','w'),inn=el('span',null,w);inn.style.animationDelay=(120+i*55)+'ms';o.append(inn);node.append(o,' ')})}
  function show(i,user){if(!FN.length)return;k=(i+FN.length)%FN.length;const it=FN[k],my=++tok,no=String(k+1).padStart(2,'0'),of=String(FN.length).padStart(2,'0');
@@ -2137,12 +2140,12 @@ const FN=[{"s": "photo-01.webp", "w": "Hawa Mahal, Jaipur, India", "n": "953 win
    $('#pol-where').textContent=it.w.split(',').slice(0,2).join(',');$('#pol-no').textContent=no+' / '+of;
    const cap=$('#fn-cap');cap.classList.remove('go');void cap.offsetWidth;cap.classList.add('go');
    ph.classList.toggle('wait',!r[0]);
-   if(it.v){vid.poster=url(it.s);if(vid.getAttribute('src')!==it.v)vid.setAttribute('src',it.v);vid.hidden=false;img.hidden=true;try{vid.currentTime=0}catch(e){}const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}
+   if(it.v){vid.poster=url(it.s);const vs=clips.get(it.v)||it.v;vid.dataset.f=it.v;if(vid.getAttribute('src')!==vs)vid.setAttribute('src',vs);vid.hidden=false;img.hidden=true;try{vid.currentTime=0}catch(e){}const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}
    else{vid.hidden=true;img.hidden=!r[0];if(r[0])img.src=url(it.s);img.alt=it.n+' '+it.w+'. Photograph by Sabarish Satish Kumar.'}
    /* the print is handed in from a different side each time, lands square, and develops like instant film; the picture itself is never scaled or filtered */
    const pw=card.parentNode;pw.classList.toggle('land',it.o===1);pw.classList.toggle('tall',it.o==='t');card.dataset.v=k%6;card.classList.remove('out','in');void card.offsetWidth;card.classList.add('in');
    dur=it.v?12000:5600;left=dur;t0=performance.now();loading=false;kick();
-   load(FN[(k+1)%FN.length].s)})}
+   load(FN[(k+1)%FN.length].s);getClips()})}
  function build(){sheet.textContent='';FN.forEach((it,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','Frame '+(i+1)+': '+it.n);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>show(i,true));sheet.append(b)})}
  function setAuto(v){auto=v&&!reduce;playB.textContent=auto?'Pause':'Play';playB.setAttribute('aria-pressed',auto);if(auto){t0=performance.now();left=dur;kick()}else bar.style.transform='scaleX(0)'}
  /* the clock runs only while the print is on screen and fully loaded, and waits while the pointer rests on it */
@@ -2155,7 +2158,7 @@ const FN=[{"s": "photo-01.webp", "w": "Hawa Mahal, Jaipur, India", "n": "953 win
  /* a swipe has to be clearly sideways, so scrolling the page past the print never changes the frame */
  let sx=null,sy=0;ph.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});ph.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.8)show(k+(dx<0?1:-1),true)});ph.addEventListener('pointercancel',()=>sx=null);
  /* a video that cannot play stays as its still frame, so no frame is ever dropped */
- vid.addEventListener('error',()=>{const bad=vid.getAttribute('src');if(!bad)return;vid.removeAttribute('src');FN.forEach(it=>{if(it.v===bad)delete it.v});if(!vid.hidden){vid.hidden=true;img.src=url(FN[k].s);img.hidden=false;dur=5600;left=Math.min(left,dur)}});
+ vid.addEventListener('error',()=>{const bad=vid.dataset.f;if(!bad||!vid.getAttribute('src'))return;vid.removeAttribute('src');FN.forEach(it=>{if(it.v===bad)delete it.v});if(!vid.hidden){vid.hidden=true;img.src=url(FN[k].s);img.hidden=false;dur=5600;left=Math.min(left,dur)}});
  if('IntersectionObserver' in window){new IntersectionObserver(es=>{vis=es[0].isIntersecting;document.body.classList.toggle('gaming-c',vis&&window.innerWidth<=980);if(!vis){try{vid.pause()}catch(e){}}else{if(FN[k]&&FN[k].v&&!vid.hidden){const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}kick()}},{threshold:.35}).observe(ph);
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();show(0)}},{rootMargin:'1400px 0px'}).observe($('#play'))}else{vis=true;show(0)}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
