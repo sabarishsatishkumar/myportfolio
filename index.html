@@ -1280,6 +1280,22 @@ button.ch-x:hover{background:#0a0a0b;color:var(--amber)!important}
 .pol{display:flex;align-items:center}.pol-w{position:relative;width:100%}
 .cs-dots{max-width:460px}
 @media (max-width:520px){.pol-card{padding:12px 12px 0}.pol-cap{height:62px;padding-top:10px}.pol-cap span{font-size:23px}}
+
+/* v18: frame index as a tray of small prints */
+.cs-cap{position:relative}
+.cs-cap p{min-height:0}
+.fr{display:flex;flex-direction:column;gap:12px;margin-top:6px;--p:0}
+.fr-g{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;min-height:24px}
+.fr-g small{flex:0 0 52px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:20px}
+.fr button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:14px;height:18px;border:1px solid #4a4a4f;border-bottom-width:5px;background:transparent;transition:transform .45s cubic-bezier(.2,.9,.3,1.6),border-color .3s,background .3s,box-shadow .3s}
+.fr button i{position:absolute;inset:0;background:var(--amber);transform:scaleY(0);transform-origin:50% 100%}
+.fr button.seen{border-color:#a9a79e;background:rgba(244,244,241,.22)}
+.fr button:hover{transform:translateY(-4px) rotate(4deg);border-color:var(--fg)}
+.fr button[aria-pressed=true]{border-color:#f4f4f1;background:#1c1815;transform:translateY(-7px) rotate(-9deg) scale(1.35);box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 0 3px rgba(255,160,40,.18);animation:frpop .6s cubic-bezier(.2,.9,.3,1.4);z-index:1}
+.fr button[aria-pressed=true] i{transform:scaleY(var(--p))}
+.fr button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@keyframes frpop{0%{transform:translateY(8px) rotate(14deg) scale(.6);background:#fff}55%{transform:translateY(-11px) rotate(-14deg) scale(1.5)}100%{transform:translateY(-7px) rotate(-9deg) scale(1.35)}}
+@media (max-width:520px){.fr-g small{flex:0 0 100%;line-height:1.2}.fr-g{gap:6px 5px}}
 </style>
 <script async src="portrait.js"></script>
 </head>
@@ -1473,7 +1489,7 @@ button.ch-x:hover{background:#0a0a0b;color:var(--amber)!important}
       <em id="fn-where"></em>
       <h3 id="fn-note"></h3>
       <p id="fn-story"></p>
-      <div class="cs-dots" id="cs-dots" role="group" aria-label="Choose a frame"></div>
+      <div class="fr" id="cs-dots" role="group" aria-label="Choose a frame"></div>
       <div class="grow"><button type="button" class="gbtn ghost" id="fn-prev" aria-label="Previous frame">&larr;</button><button type="button" class="gbtn" id="fn-play" aria-pressed="true">Pause</button><button type="button" class="gbtn ghost" id="fn-next" aria-label="Next frame">&rarr;</button></div>
     </div>
   </div>
@@ -1996,7 +2012,7 @@ const GROUPS=[
  {k:'Studies',b:'Pune',y:'2021',ct:'IN',s:[{t:'2021',city:'Pune',ll:[73.86,18.52],z:3.8,h:'Symbiosis',r:'Executive PGD in Business Management, Finance',p:'A postgraduate diploma completed alongside full-time work, in the same year as the ACMA and CGMA qualifications from CIMA.'}]},
  {k:'Studies',b:'London',y:'2021',ct:'UK',s:[{t:'2021',city:'London',ll:[-0.13,51.51],z:10,h:'CIMA',r:'ACMA and CGMA',p:'Chartered Management Accountant and Chartered Global Management Accountant, qualified with the Chartered Institute of Management Accountants, the London-headquartered professional body.'}]},
  {k:'Studies',b:'Liverpool',y:'2023',ct:'UK',s:[{t:'2023',city:'Liverpool',ll:[-2.98,53.41],z:10,h:'University of Liverpool',r:'The Liverpool MBA',p:'First student nominated by the university for the AMBA Student of the Year award, and an ambassador for the programme.'}]},
- {k:'Studies',b:'Australia',y:'2026',ct:'AU',s:[{t:'2026',city:'Melbourne',ll:[144.96,-37.81],z:3.5,h:'CPA Australia',r:'CPA',p:'Certified Practising Accountant, qualified with CPA Australia, the professional body headquartered in Melbourne.'}]},
+ {k:'Studies',b:'Sydney',y:'2026',ct:'AU',s:[{t:'2026',city:'Sydney',ll:[151.21,-33.87],z:3.5,h:'CPA Australia',r:'CPA',p:'Certified Practising Accountant, qualified with CPA Australia.'}]},
  {k:'Work',b:'Dammam',y:'2017, 2024 to now',ct:'SA',s:[
   {tab:'Internship',t:'2017',city:'Dammam',ll:[50.1,26.43],z:5,h:'Gabas Al Bilad Holding',r:'Finance Intern',p:'Payment vouchers, ledgers, bank reconciliations and consolidation of a holding company and its subsidiaries.'},
   {tab:'Current role',t:'2024 to now',city:'Dammam',ll:[50.1,26.43],z:5,h:'Matar Al Baqmi Holding',r:'Senior Financial Analyst, Acting Assistant Finance Manager',p:'Project cost control, IFRS 15 revenue recognition on EPC projects, budgeting, forecasting and Power BI reporting for a multi-entity group.'}]},
@@ -2031,7 +2047,7 @@ const GROUPS=[
    if(k>.6)tag(cur.city.toUpperCase(),p[0]+16,p[1]-26);
    cx.fillStyle=fg;cx.font='400 11px "IBM Plex Mono",monospace';cx.globalAlpha=.7;cx.fillText(Math.abs(cur.ll[1]).toFixed(2)+'°'+(cur.ll[1]>=0?'N':'S')+'  '+Math.abs(cur.ll[0]).toFixed(2)+'°'+(cur.ll[0]>=0?'E':'W'),10,H-10);cx.globalAlpha=1}
   else if(ct){const p=proj(vec(CTRY[ct].c));cx.globalAlpha=hl;tag(CTRY[ct].n.toUpperCase(),p[0]-30,p[1],true);cx.globalAlpha=1}}
- function loop(){const r=cv.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight){let dl=camT[0]-cam[0];if(dl>180)dl-=360;if(dl<-180)dl+=360;cam[0]+=dl*.09;cam[1]+=(camT[1]-cam[1])*.09;z+=(zt-z)*.07;hl+=((ct?1:0)-hl)*.06;draw()}requestAnimationFrame(loop)}
+ function loop(){const r=cv.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight){let dl=camT[0]-cam[0];if(dl>180)dl-=360;if(dl<-180)dl+=360;const sp=pinOn?2:1;cam[0]+=dl*Math.min(.3,.09*sp);cam[1]+=(camT[1]-cam[1])*Math.min(.3,.09*sp);z+=(zt-z)*Math.min(.3,.07*sp);hl+=((ct?1:0)-hl)*.06;draw()}requestAnimationFrame(loop)}
  function pin(){const C=CTRY[ct];if(cur.nc){camT=C.c.slice();zt=C.z}else{camT=cur.ll.slice();zt=cur.z}pinOn=true;pinT0=performance.now();if(reduce){cam=camT.slice();z=zt;hl=1;draw()}}
  const plcs=$('#plcs'),jsw=$$('#jsw button'),subs=$('#subs');
  function go(g,s){const G=GROUPS[g],e=G.s[s||0],newC=G.ct!==ct;gi=g;si=s||0;cur=e;clearTimeout(stT);
@@ -2039,7 +2055,7 @@ const GROUPS=[
   subs.textContent='';subs.hidden=G.s.length<2;if(G.s.length>1)G.s.forEach((x,j)=>{const b=el('button',null,x.tab);b.type='button';b.setAttribute('aria-pressed',j===si);b.addEventListener('click',()=>go(g,j));subs.append(b)});
   $('#leg-kind').textContent=G.k;$('#leg-t').textContent=e.t;$('#leg-place').textContent=(e.nc?'':e.city+', ')+CTRY[G.ct].n;$('#leg-h').textContent=e.h;$('#leg-r').textContent=e.r;$('#leg-p').textContent=e.p;
   const b=$('#leg-text');b.classList.remove('swap');void b.offsetWidth;b.classList.add('swap');
-  if(newC&&!reduce){ct=G.ct;const C=CTRY[ct];hl=0;pinOn=false;camT=C.c.slice();zt=C.z;z=Math.max(.95,Math.min(z,C.z)*.55);stT=setTimeout(pin,1500)}else{ct=G.ct;pin()}}
+  if(newC&&!reduce){ct=G.ct;const C=CTRY[ct];hl=0;pinOn=false;camT=C.c.slice();zt=C.z;z=Math.max(.95,Math.min(z,C.z)*.55);stT=setTimeout(pin,700)}else{ct=G.ct;pin()}}
  function setKind(k,keep){kind=k;jsw.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));plcs.textContent='';let first=-1;
   GROUPS.forEach((G,i)=>{if(G.k!==k)return;if(first<0)first=i;const b=el('button','plc');b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');b.style.animationDelay=plcs.children.length*55+'ms';b.append(el('b',null,G.b),el('small',null,G.y));b.addEventListener('click',()=>go(i,0));plcs.append(b)});
   if(!keep)go(first,0)}
@@ -2130,7 +2146,7 @@ const FN=[{"s": "photo-01.webp", "w": "Hawa Mahal, Jaipur, India", "n": "953 win
  function words(node,text){node.textContent='';text.split(' ').forEach((w,i)=>{const o=el('span','w'),inn=el('span',null,w);inn.style.animationDelay=(120+i*55)+'ms';o.append(inn);node.append(o,' ')})}
  function show(i,user){if(!FN.length)return;k=(i+FN.length)%FN.length;const it=FN[k],my=++tok,no=String(k+1).padStart(2,'0'),of=String(FN.length).padStart(2,'0');
   loading=true;bar.style.transform='scaleX(0)';if(user)setAuto(false);
-  [...sheet.children].forEach((b,j)=>{b.setAttribute('aria-pressed',j===k);b.classList.toggle('seen',j<k)});
+  ticks.forEach((b,j)=>{b.setAttribute('aria-pressed',j===k);b.classList.toggle('seen',j<k)});sheet.style.setProperty('--p',0);
   try{vid.pause()}catch(e){}
   if(started)card.classList.add('out');
   const got=load(it.s);Promise.all([Promise.race([got,wait(6000).then(()=>null)]),wait(started&&!reduce?300:0)]).then(r=>{if(my!==tok)return;started=true;
@@ -2146,10 +2162,15 @@ const FN=[{"s": "photo-01.webp", "w": "Hawa Mahal, Jaipur, India", "n": "953 win
    const pw=card.parentNode;pw.classList.toggle('land',it.o===1);pw.classList.toggle('tall',it.o==='t');card.dataset.v=k%6;card.classList.remove('out','in');void card.offsetWidth;card.classList.add('in');
    dur=it.v?12000:5600;left=dur;t0=performance.now();loading=false;kick();
    load(FN[(k+1)%FN.length].s);getClips()})}
- function build(){sheet.textContent='';FN.forEach((it,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','Frame '+(i+1)+': '+it.n);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>show(i,true));sheet.append(b)})}
+ /* the index: one small print per frame, filed by country; the one on show lifts off the row and fills as its time runs */
+ let ticks=[];
+ function build(){sheet.textContent='';ticks=[];let g=null,last='';FN.forEach((it,i)=>{const c=it.w.split(', ').pop();if(c!==last){last=c;g=el('div','fr-g');g.append(el('small',null,c==='United Kingdom'?'UK':c));sheet.append(g)}
+   const b=el('button');b.type='button';b.title=it.w;b.setAttribute('aria-label','Frame '+(i+1)+': '+it.n);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>show(i,true));b.append(el('i'));g.append(b);ticks.push(b)})}
+ /* title and story keep the room of the longest ones, so the controls never move */
+ function lock(){const cap=$('#fn-cap');[[$('#fn-where'),'w',0],[$('#fn-note'),'n',1],[$('#fn-story'),'t',0]].forEach(([node,key,rich])=>{const m=node.cloneNode(false);m.removeAttribute('id');m.style.cssText='position:absolute;visibility:hidden;left:0;right:0;min-height:0;animation:none;display:block';cap.append(m);let mx=0;FN.forEach(it=>{if(rich)words(m,it[key]);else m.textContent=it[key];mx=Math.max(mx,m.getBoundingClientRect().height)});m.remove();node.style.display='block';node.style.minHeight=Math.ceil(mx)+'px'})}
  function setAuto(v){auto=v&&!reduce;playB.textContent=auto?'Pause':'Play';playB.setAttribute('aria-pressed',auto);if(auto){t0=performance.now();left=dur;kick()}else bar.style.transform='scaleX(0)'}
  /* the clock runs only while the print is on screen and fully loaded, and waits while the pointer rests on it */
- function tick(t){raf=0;if(!auto||!vis||loading)return;if(hold){t0=t-(dur-left)}else{left=dur-(t-t0);bar.style.transform='scaleX('+clamp(1-left/dur)+')';if(left<=0){show(k+1);return}}raf=requestAnimationFrame(tick)}
+ function tick(t){raf=0;if(!auto||!vis||loading)return;if(hold){t0=t-(dur-left)}else{left=dur-(t-t0);bar.style.transform='scaleX('+clamp(1-left/dur)+')';sheet.style.setProperty('--p',clamp(1-left/dur).toFixed(3));if(left<=0){show(k+1);return}}raf=requestAnimationFrame(tick)}
  function kick(){if(!raf&&auto&&vis&&!loading)raf=requestAnimationFrame(t=>{t0=t-(dur-left);tick(t)})}
  playB.addEventListener('click',()=>setAuto(!auto));
  $('#fn-prev').addEventListener('click',()=>show(k-1,true));$('#fn-next').addEventListener('click',()=>show(k+1,true));
@@ -2164,8 +2185,8 @@ const FN=[{"s": "photo-01.webp", "w": "Hawa Mahal, Jaipur, India", "n": "953 win
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
  /* the space is always that of an upright print, so a sideways one never moves the page */
  const pol=$('#cs-print');function fit(){const p=parseFloat(getComputedStyle(card).paddingLeft)||16,w=pol.clientWidth;if(w)pol.style.minHeight=Math.round((w-2*p)*4/3+p+card.querySelector('.pol-cap').offsetHeight)+'px'}
- addEventListener('resize',fit);fit();setTimeout(fit,600);
- build();setAuto(!reduce);window.__fn={show,n:()=>FN.length,k:()=>k,auto:()=>auto}})();
+ build();addEventListener('resize',()=>{fit();lock()});fit();lock();setTimeout(()=>{fit();lock()},600);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lock);
+setAuto(!reduce);window.__fn={show,n:()=>FN.length,k:()=>k,auto:()=>auto}})();
 
 /* ---------- resume and contact: three formats that answer when pressed, and a card that keeps a conversation going ---------- */
 (function(){const jd=$('#jd'),box=$('#rz3');if(!jd||!box)return;const fill=$('#rz-fill');
