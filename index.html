@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html.ip{background:#0a0a0b}html.ip body::before{content:"";position:fixed;inset:0;z-index:2147483000;background:#0a0a0b}</style>
+<script>/* if the loading screen is going to play, cover the page from the very first paint so the home page never shows first */
+(function(){try{var seen=false;try{seen=sessionStorage.getItem('ssk-intro')==='1'}catch(e){}if(seen||location.hash.length>1||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var d=document.documentElement;d.classList.add('ip');setTimeout(function(){d.classList.remove('ip')},8000)}catch(e){}})();</script>
 <title>Sabarish Satish Kumar</title>
 <meta name="description" content="Sabarish Satish Kumar, CPA, ACMA, CGMA, MBA. FP&amp;A leader in pricing, cost control and executive reporting. Numbers don't speak for themselves. I speak for them.">
 <meta name="author" content="Sabarish Satish Kumar">
@@ -1994,7 +1997,7 @@ $('#linkclose').addEventListener('click',()=>$('#linkhelp').hidden=true);
  const c=el('div','in-c'),cv=el('canvas'),h=el('h2'),p=el('p'),top=el('div','in-top'),pct=el('b',null,'000'),skip=el('button',null,'Skip');skip.type='button';
  'SABARISH SATISH KUMAR'.split('').forEach((ch,i)=>{const s=el('span',null,ch===' '?' ':ch);s.style.transitionDelay=(i*28)+'ms';h.append(s)});
  p.innerHTML='<span>Numbers don’t speak for themselves.</span> <em>I speak for them.</em>';top.append(el('span',null,'Opening'),pct);
- c.append(top,h,cv,p);o.append(el('div','in-t'),el('div','in-b'),c,skip);document.body.append(o);
+ c.append(top,h,cv,p);o.append(el('div','in-t'),el('div','in-b'),c,skip);document.body.append(o);document.documentElement.classList.remove('ip');
  const x=cv.getContext('2d'),d=Math.min(devicePixelRatio||1,2);let W=0,H=0;function size(){W=window.innerWidth;H=cv.clientHeight||160;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
  const t0=performance.now(),D=3300;let done=false;
  function close(){if(done)return;done=true;o.classList.add('out');removeEventListener('resize',size);setTimeout(()=>o.remove(),1150)}
