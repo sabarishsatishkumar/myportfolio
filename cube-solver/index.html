@@ -277,6 +277,18 @@ svg { display: block; }
 .sheet p, .sheet li, .sheet dd, .sheet dt { font-size: 15px; line-height: 1.5; }
 .sheet p { margin: 0 0 8px; max-width: 62ch; }
 .sheet ol, .sheet ul { margin: 0 0 8px; padding-left: 22px; display: grid; gap: 8px; max-width: 62ch; }
+/* camera or gallery: two large targets, side by side */
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.choice button {
+  min-height: 112px; padding: 20px 10px 16px; border-radius: 18px;
+  background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair);
+  display: grid; justify-items: center; align-content: start; gap: 5px;      /* from the top, so the two line up whatever their wording */
+  transition: transform 0.08s ease;
+}
+.choice button:active { transform: scale(0.97); }
+.choice svg { width: 30px; height: 30px; color: var(--ice); margin-bottom: 4px; }
+.choice b { font: 600 16px/1.2 var(--font-display); }
+.choice span { font-size: 13px; line-height: 1.3; color: var(--ink-soft); text-align: center; }
 .legend { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: baseline; }
 .legend dt { font: 600 16px/1.2 var(--font-display); }
 .legend dd { margin: 0; }
@@ -411,7 +423,7 @@ svg { display: block; }
   .count { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tile, .btn, .chip, .shot, .switch, .switch::after, .pick button { transition: none; }
+  .tile, .btn, .chip, .shot, .switch, .switch::after, .pick button, .choice button { transition: none; }
   .deck, .sheet, .notice { animation: none; }
   .shot.is-reading::after { animation: none; height: 100%; background: rgba(169, 237, 255, 0.12); }
   .live i, .scan-flash.go { animation: none; }
@@ -534,7 +546,7 @@ svg { display: block; }
       <li>Move the cube the way the small cube on screen shows: roll it up, turn it left three times, roll it up again. Each move brings a new side to the camera, so all six are scanned in one go.</li>
       <li>Follow the solution one move at a time. You are already holding the cube the right way round.</li>
     </ol>
-    <p>For a 3&times;3 you can also choose six photos you already have, one of each side, in any order and any way up. A 2&times;2 has no centre stickers to tell its sides apart, so it is always scanned side after side.</p>
+    <p>For a 3&times;3 you can also use six photos, one of each side, in any order and any way up. Tap Choose photos, then Camera to take them now or Gallery to use photos you already have. Six boxes appear, each with a + until its photo is in: tap a box to add a photo. A 2&times;2 has no centre stickers to tell its sides apart, so it is always scanned side after side.</p>
 
     <h3>Scans that read well</h3>
     <ul>
@@ -569,7 +581,21 @@ svg { display: block; }
     <p>A 3&times;3 is usually solved in 19 or 20 moves. Fewer moves lets the app search longer for a shorter route.</p>
     <p>A 2&times;2 is always solved in the fewest turns possible, never more than 11. Only the top, the right side and the front are turned, so the cube stays still in your hand.</p>
     <p>Free. No adverts, no account, no tracking. Works without a connection. The camera picture and your photos are read on your device and are never stored or sent anywhere.</p>
-    <p class="fine">Cube Solver 2.3.0. &copy; 2026 Sabarish Satish Kumar. All rights reserved. Headings are set in Montserrat, used under the SIL Open Font License 1.1.</p>
+    <p class="fine">Cube Solver 2.4.0. &copy; 2026 Sabarish Satish Kumar. All rights reserved. Headings are set in Montserrat, used under the SIL Open Font License 1.1.</p>
+  </div>
+</div>
+
+<div class="scrim" id="source" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="srcTitle">
+    <div class="sheet-head">
+      <h2 id="srcTitle">Choose photos</h2>
+      <button class="text-btn" id="srcClose" type="button">Cancel</button>
+    </div>
+    <p>Six photos, one of each side, in any order and any way up.</p>
+    <div class="choice">
+      <button type="button" id="srcCamera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2.500 2.500 0 0 1 2.500-2.500h1.400l1.150-1.700A1.500 1.500 0 0 1 10.300 4.150h3.400a1.500 1.500 0 0 1 1.250.650L16.100 6.500h1.400A2.500 2.500 0 0 1 20 9v7.500A2.500 2.500 0 0 1 17.500 19h-11A2.500 2.500 0 0 1 4 16.500z"/><circle cx="12" cy="12.700" r="3.300"/></svg><b>Camera</b><span>Take them now</span></button>
+      <button type="button" id="srcGallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.500"/><path d="m4.500 16 4.200-4.200a1.500 1.500 0 0 1 2.100 0L16 17M14 13.500l1.300-1.300a1.500 1.500 0 0 1 2.100 0l2.600 2.600"/><circle cx="15.500" cy="9" r="1.200"/></svg><b>Gallery</b><span>Use photos you have</span></button>
+    </div>
   </div>
 </div>
 
@@ -3523,6 +3549,7 @@ function PocketReader(Pk, Colors) {
     if (skipPop > 0) { skipPop--; return; }
     var top = layers.pop();
     if (top === 'fix') hideFix(); else if (top === 'scan') hideScan(); else if (top === 'help') hideHelp(); else if (top === 'solve') exitSolve(); else if (top === 'edit') setMode('home');
+    else if (top === 'source') hideSource(); else if (top === 'photos') startOver();
   });
   (function nativeBack() {
     var app = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
@@ -3558,6 +3585,10 @@ function PocketReader(Pk, Colors) {
    * ------------------------------------------------------------------ */
   var shots = [null, null, null, null, null, null];   // {key, state: 'reading' | 'ok' | 'lost', img, quad, cells}
   var shotEls = [], shotKey = 0, queue = [], loading = false, replaceAt = -1;
+  // Photos instead of a scan. Choose photos asks where they are to come from, the camera or the gallery, and only
+  // then do the six boxes appear, each with a + until its photo is in. `source` is that answer ('camera' or
+  // 'gallery'), and while it is set the first screen shows the boxes and nothing else to choose from.
+  var source = null, sourceFrom = null;
   var asm = null, asmJob = 0, asmBusy = false, flagged = [], matches = [], matchAt = 0, goTimer = 0;
 
   (function buildShots() {
@@ -3568,7 +3599,7 @@ function PocketReader(Pk, Colors) {
       b.addEventListener('click', function () {
         if (shots[at] && shots[at].img && shots[at].state !== 'reading') openFix(at);
         else if (!shots[at] && P.n !== 3) openScan();
-        else if (!shots[at]) { replaceAt = -1; $('filePick').click(); }
+        else if (!shots[at]) { replaceAt = at; if (source) openSource(); else askSource(b); }   // an empty box takes the photo it was tapped for
       });
       $('shots').appendChild(b);
       shotEls.push(b);
@@ -3611,6 +3642,7 @@ function PocketReader(Pk, Colors) {
     if (!files.length) { if (list && list.length) say('That file is not a picture.'); return; }
     if (S.mode !== 'home') return;
     if (P.n !== 3) { say('A ' + P.name + ' is read with Scan cube, one side after another.'); return; }
+    if (!source) usePhotos('gallery');                 // dropped or pasted in: the same screen as choosing them
     files.forEach(function (f, i) { queue.push({ file: f, at: i === 0 ? replaceAt : -1 }); });
     replaceAt = -1;
     hush(); pump();
@@ -3744,7 +3776,7 @@ function PocketReader(Pk, Colors) {
   }
 
   function refreshHome() {
-    var n = count(), i, firstFree = shots.indexOf(null), title, sub, full = n === 6 && firstFree < 0, three = P.n === 3;
+    var n = count(), i, firstFree = shots.indexOf(null), title, sub, full = n === 6 && firstFree < 0, three = P.n === 3, photos = !!source, begun = n > 0 || loading || photos;
     for (i = 0; i < 6; i++) {
       var s = shots[i], el = shotEls[i];
       el.className = 'shot' + (s && s.state === 'reading' ? ' is-reading' : s && s.cells ? ' is-read' : '') +
@@ -3752,8 +3784,10 @@ function PocketReader(Pk, Colors) {
       if (!s || !s.cells) el.firstChild.hidden = true;
       el.setAttribute('aria-label', 'Photo ' + (i + 1) + ': ' + (!s ? 'empty. Add a photo.' : s.state === 'reading' ? 'being read' : s.state === 'lost' ? 'cube not found. Open to set the corners.' : 'read. Open to check or replace.'));
     }
-    $('homeCount').innerHTML = n ? n + '<small>/6</small>' : '';
-    if (!n && !loading) { title = 'Scan your cube'; sub = 'The app shows you how to turn the cube from one side to the next.' + (three ? ' Or choose six photos, one of each side.' : ''); }
+    $('homeCount').innerHTML = n || photos ? n + '<small>/6</small>' : '';
+    if (!n && !loading && photos) { title = 'Six photos, one of each side'; sub = (source === 'camera' ? 'Tap a box to take a photo.' : 'Tap a box to choose your photos.') + ' Any order, any way up.'; }
+    else if (!n && !loading) { title = 'Scan your cube'; sub = 'The app shows you how to turn the cube from one side to the next.' + (three ? ' Or choose six photos, one of each side.' : ''); }
+    else if (!full && photos) { title = n === 5 ? 'One side to go' : (6 - n) + ' sides to go'; sub = (source === 'camera' ? 'Tap a box with + to take the next photo.' : 'Tap a box with + to add more photos.') + ' Tap a photo to check it.'; }
     else if (!full) { title = n === 5 ? 'One side to go' : (6 - n) + ' sides to go'; sub = three ? 'Choose photos of the sides that are missing, or scan again from the start. Tap a side to check it.' : 'Scan the cube again from the start.'; }
     else if (asmBusy) { title = 'Fitting the sides together'; sub = 'Working out which side is which, and which way up each one was.'; }
     else if (asm && asm.ok && asm.sure) { title = 'Your cube is ready'; sub = routed ? 'Read from your scan.' : 'Read from your six photos.'; }
@@ -3765,28 +3799,65 @@ function PocketReader(Pk, Colors) {
     else if (asm) { title = 'These photos do not fit together'; sub = 'Open each photo and check the grid sits on the stickers. Retake any with glare or fingers over a sticker.'; }
     else { title = 'Almost there'; sub = 'Open the outlined photo and set its corners.'; }
     $('homeTitle').textContent = title; $('homeSub').textContent = sub;
-    $('homeAdd').hidden = full;
+    $('shots').hidden = !begun;                          // the six boxes come with the first photo or side, not before
+    $('homeAdd').hidden = full || photos;                // once photos are the way in, the boxes are all there is to tap
     $('btnPick').hidden = !three;
+    if (S.mode === 'home') $('pick').hidden = begun;     // the choice of puzzle belongs to the empty first screen
     for (i = 0; i < pickEls.length; i++) pickEls[i].setAttribute('aria-checked', +pickEls[i].getAttribute('data-puzzle') === P.id ? 'true' : 'false');
     $('btnGo').hidden = !(full && asm && asm.ok && !asmBusy);
     $('btnGo').textContent = asm && asm.ok && !asm.sure ? 'Check and solve' : 'Solve';
-    $('btnExample').hidden = n > 0 || loading;
-    $('btnAgain').hidden = !(n > 0 || loading);
-    $('btnHand').hidden = !!(full && asm && asm.ok && !asm.sure);         // "Check and solve" already leads there
+    $('btnExample').hidden = begun;
+    $('btnAgain').hidden = !begun;
+    $('btnAgain').textContent = n > 0 || loading ? 'Start over' : 'Back';
+    $('btnHand').hidden = !!(full && asm && asm.ok && !asm.sure) || (photos && !full);   // "Check and solve" already leads there; nor among the boxes
     $('btnHand').textContent = asm && asm.ok ? 'Edit by hand' : asm && asm.guess ? 'Fix by hand' : 'Enter by hand';
   }
   function startOver() {
-    queue.length = 0; loading = false; shotKey++; routed = false;
+    queue.length = 0; loading = false; shotKey++; routed = false; source = null;
     for (var i = 0; i < 6; i++) shots[i] = null;
     forget(); S.stickers = blankCube(); S.marks = [];
     hush(); refreshHome(); showSides(); save();
   }
-  $('btnPick').addEventListener('click', function () { replaceAt = -1; $('filePick').click(); });
+  /* ---------- camera or gallery ---------- */
+  // The question comes up from the bottom of the screen. Its answer opens the camera or the gallery straight away,
+  // and from then on every empty box opens the same one.
+  function askSource(from) {
+    sourceFrom = from || document.activeElement;
+    $('source').hidden = false;
+    openLayer('source');
+    $('srcCamera').focus();
+  }
+  function hideSource() { $('source').hidden = true; if (sourceFrom && sourceFrom.focus) sourceFrom.focus(); }
+  function closeSource() { hideSource(); dropLayer('source'); }
+  // Photos are the way in from here on. Where the question was open, the boxes take its place in the Back order.
+  function usePhotos(which, inPlaceOf) {
+    var li = inPlaceOf ? layers.lastIndexOf(inPlaceOf) : -1;
+    if (li >= 0) layers[li] = 'photos'; else if (!source) openLayer('photos');
+    source = which;
+    hush(); refreshHome();
+  }
+  function openSource() { $(source === 'camera' ? 'fileCam' : 'filePick').click(); }
+  function chooseSource(which) {
+    $('source').hidden = true;
+    usePhotos(which, 'source');
+    var at = replaceAt >= 0 && !shots[replaceAt] ? replaceAt : shots.indexOf(null);
+    if (shotEls[at]) shotEls[at].focus();
+    openSource();
+  }
+  $('btnPick').addEventListener('click', function () { replaceAt = -1; askSource($('btnPick')); });
+  $('srcCamera').addEventListener('click', function () { chooseSource('camera'); });
+  $('srcGallery').addEventListener('click', function () { chooseSource('gallery'); });
+  $('srcClose').addEventListener('click', closeSource);
+  $('source').addEventListener('click', function (e) { if (e.target === $('source')) closeSource(); });
   ['fileCam', 'filePick'].forEach(function (id) {
     $(id).addEventListener('change', function (e) { if (scan.on) scanFile(e.target.files[0]); else addFiles(e.target.files); e.target.value = ''; });
   });
   $('btnGo').addEventListener('click', function () { clearTimeout(goTimer); proceed(false); });
-  $('btnAgain').addEventListener('click', startOver);
+  $('btnAgain').addEventListener('click', function () {      // "Back" from the empty boxes, "Start over" once anything is in
+    var photos = !!source;
+    startOver(); dropLayer('photos');
+    if (photos && P.n === 3) $('btnPick').focus();
+  });
   $('btnExample').addEventListener('click', function () {
     S.stickers = exampleCube(); S.example = true; S.marks = [];
     G.target = 1; invalidate();
@@ -3803,7 +3874,7 @@ function PocketReader(Pk, Colors) {
     if (S.mode !== 'home' || P.id === id || !PUZZLES[id]) return;
     usePuzzle(id);
     G.swapped = performance.now();
-    startOver();                         // also clears the cube and keeps the choice for next time
+    startOver(); dropLayer('photos');    // also clears the cube and keeps the choice for next time
     buzz(6);
   }
   pickEls.forEach(function (b, at) {
@@ -3866,6 +3937,8 @@ function PocketReader(Pk, Colors) {
 
   // `inPlace`: the scan takes over the place of the screen it was opened from in the Back order (see the photo screen).
   function openScan(inPlace) {
+    var li = layers.lastIndexOf('photos');
+    if (li >= 0 && inPlace !== true) { layers[li] = 'scan'; inPlace = true; }   // a scan in place of loose photos takes their place in the Back order
     startOver();                         // a scan always starts from the first side
     scan.on = true; scan.step = 0; scan.steady = 0; scan.cand = null; scan.prev = null; scan.wary = 0; scan.views = null; scan.away = false; scan.quad = null; scan.hold = false; scan.busy = false; scan.fuss = 0; scan.patience = 8;
     scan.rgb = new Array(54).fill(null); scan.since = performance.now();
@@ -4315,7 +4388,7 @@ function PocketReader(Pk, Colors) {
     $('fix').hidden = true; fix.at = -1; dropLayer('fix');
     replaceAt = at;
     if (scan.on) { shots[at] = null; $('fileCam').click(); return; }
-    $('filePick').click();
+    $(source === 'camera' ? 'fileCam' : 'filePick').click();       // from where the photos have been coming
   });
 
   /* ------------------------------------------------------------------ *
@@ -4681,7 +4754,7 @@ function PocketReader(Pk, Colors) {
   });
   $('swLetters').setAttribute('aria-checked', S.letters ? 'true' : 'false');
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (!$('help').hidden) closeHelp(); else if (!$('fix').hidden) closeFix(); else if (scan.on) closeScan(); return; }
+    if (e.key === 'Escape') { if (!$('help').hidden) closeHelp(); else if (!$('source').hidden) closeSource(); else if (!$('fix').hidden) closeFix(); else if (scan.on) closeScan(); return; }
     if (S.mode !== 'solve' || !$('help').hidden || e.target.tagName === 'BUTTON') return;
     if (e.key === 'ArrowRight') { stopPlay(); next(); } else if (e.key === 'ArrowLeft') back();
   });
@@ -4740,7 +4813,7 @@ function PocketReader(Pk, Colors) {
     turning: function () { return !!turn; },
     arrow: function () { return ARROW.at; }, setSolution: setSolution, turned: function () { return turn ? turn.cur : null; },
     placeArrow: function (move, yaw, pitch) { return placeArrow(viewMatrix(yaw, pitch), move, null); },
-    state: function () { return { mode: S.mode, puzzle: P.id, read: count(), busy: asmBusy || loading || queue.length > 0, asm: asm, flagged: flagged.slice(), layers: layers.slice(), solid: G.solid,
+    state: function () { return { mode: S.mode, puzzle: P.id, source: source, read: count(), busy: asmBusy || loading || queue.length > 0, asm: asm, flagged: flagged.slice(), layers: layers.slice(), solid: G.solid,
       scan: { on: scan.on, live: scan.live, step: scan.step, steady: scan.steady, routed: routed } }; },
     scan: scan, route: ROUTE,
     still: function (v) { still = !!v; invalidate(); },
