@@ -537,7 +537,7 @@ svg { display: block; }
       <dt>R'</dt><dd>The same quarter turn, the other way</dd>
       <dt>R2</dt><dd>A half turn</dd>
     </dl>
-    <p style="margin-top:10px">The picture shows every move, so you can follow along without reading the letters. Tap the big letter to see a move again.</p>
+    <p style="margin-top:10px">The picture shows every move, and an arrow on the cube shows which part to turn and which way, so you can follow along without reading the letters. A half turn is marked &times;2. Tap the big letter to see a move again.</p>
 
     <h3>Settings</h3>
     <div class="switch-row">
@@ -548,7 +548,7 @@ svg { display: block; }
     <h3>About</h3>
     <p>Solutions are usually 19 or 20 moves. Fewer moves lets the app search longer for a shorter route.</p>
     <p>Free. No adverts, no account, no tracking. Works without a connection. The camera picture and your photos are read on your device and are never stored or sent anywhere.</p>
-    <p class="fine">Cube Solver 2.1.0. &copy; 2026 Sabarish Satish Kumar. All rights reserved. Headings are set in Montserrat, used under the SIL Open Font License 1.1.</p>
+    <p class="fine">Cube Solver 2.2.0. &copy; 2026 Sabarish Satish Kumar. All rights reserved. Headings are set in Montserrat, used under the SIL Open Font License 1.1.</p>
   </div>
 </div>
 
@@ -2638,6 +2638,124 @@ function CubeReader(E, Colors) {
     else { drawBlock(MS, loS, hiS, GEO.layer[turn.face], false); drawBlock(M, loB, hiB, GEO.rest[turn.face], false); }
   }
 
+  /* ---------- the arrow for the move in hand ---------- */
+  // Every step of a solution carries an arrow on the cube: which part to turn, and which way.
+  // It sits on the side that shows the move best from where you are looking: round the turning face when that
+  // face is the one towards you, otherwise along the row or column that moves. A half turn also carries "x2".
+  var INK = '#05080E', ARROW = { key: '', t0: 0, at: null };
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function towards(M, n) { return M[6] * n[0] + M[7] * n[1] + M[8] * n[2]; }      // how squarely a direction faces the eye
+  function placeArrow(M, move, keep) {
+    var a = (move / 3) | 0, pw = move % 3, n = E.NORMALS[a], opp = (a + 3) % 6, best = null, f, v;
+    function offer(kind, face, value) {
+      if (keep && keep.kind === kind && keep.face === face) value += 0.12;          // stay put unless clearly beaten
+      if (!best || value > best.value) best = { kind: kind, face: face, value: value };
+    }
+    offer('round', a, towards(M, n));
+    for (f = 0; f < 6; f++) {
+      if (f === a || f === opp) continue;
+      v = towards(M, E.NORMALS[f]);
+      if (v > 0.2) offer('along', f, v * (f === 0 ? 1.3 : 1));                      // the top is where the eye goes first
+    }
+    if (best.value < 0.2) offer('round', opp, towards(M, E.NORMALS[opp]) - 0.4);    // the turning face is straight behind
+    var s = E.NORMALS[best.face];
+    best.move = move; best.twice = pw === 1;
+    if (best.kind === 'along') {
+      var d = cross(s, n);                                                         // the way that row or column goes in a clockwise turn
+      best.dir = pw === 2 ? [-d[0], -d[1], -d[2]] : d;
+      best.mid = [1.5 * s[0] + n[0], 1.5 * s[1] + n[1], 1.5 * s[2] + n[2]];
+    } else {
+      // "across" as it lies on that face from where you are looking, so that the arrowhead finishes at the bottom
+      var same = keep && keep.kind === 'round' && keep.face === best.face, u = null, ux = -9, k, q, x;
+      for (k = 0; k < 6; k++) {
+        q = E.NORMALS[k];
+        if (q[0] * s[0] + q[1] * s[1] + q[2] * s[2] !== 0) continue;
+        x = M[0] * q[0] + M[1] * q[1] + M[2] * q[2];
+        if (same && q === keep.u) x += 0.15;
+        if (x > ux) { ux = x; u = q; }
+      }
+      best.u = u; best.v = cross(s, u);
+      best.clockwise = (best.face === a) === (pw !== 2);                           // seen from behind, the same turn runs the other way
+      best.mid = [1.5 * s[0], 1.5 * s[1], 1.5 * s[2]];
+    }
+    return best;
+  }
+  // The arrow's line as far as fraction k of its length, and the three corners of its head, as places on the cube.
+  function arrowShape(at, k) {
+    var s = E.NORMALS[at.face], lift = 0.03, pts = [], i, t, tan;
+    function put(x, y, z) { pts.push([x + s[0] * lift, y + s[1] * lift, z + s[2] * lift]); }
+    if (at.kind === 'along') {
+      for (i = 0; i < 2; i++) { t = (i ? 2 * k - 1 : -1) * 1.08; put(at.mid[0] + at.dir[0] * t, at.mid[1] + at.dir[1] * t, at.mid[2] + at.dir[2] * t); }
+      tan = at.dir;
+    } else {
+      var R = 0.9, a0 = (at.clockwise ? 150 : 30) * Math.PI / 180, sweep = (at.clockwise ? -240 : 240) * Math.PI / 180 * k;
+      var steps = Math.max(2, Math.ceil(30 * k)), ang = a0, c, si, way = at.clockwise ? 1 : -1;
+      for (i = 0; i <= steps; i++) {
+        ang = a0 + sweep * i / steps; c = Math.cos(ang) * R; si = Math.sin(ang) * R;
+        put(at.mid[0] + at.u[0] * c + at.v[0] * si, at.mid[1] + at.u[1] * c + at.v[1] * si, at.mid[2] + at.u[2] * c + at.v[2] * si);
+      }
+      c = Math.cos(ang); si = Math.sin(ang);
+      tan = [way * (si * at.u[0] - c * at.v[0]), way * (si * at.u[1] - c * at.v[1]), way * (si * at.u[2] - c * at.v[2])];
+    }
+    return { line: pts, tan: tan };
+  }
+  // The head is drawn flat on the screen, so it keeps its shape on a side that is seen at a slant.
+  // `end` and `ahead` are two places on the screen, a little apart along the arrow; `u` is the size of one sticker there.
+  function arrowHead(end, ahead, u) {
+    var dx = ahead[0] - end[0], dy = ahead[1] - end[1], len = Math.sqrt(dx * dx + dy * dy);
+    if (len < 1e-6) { dx = 1; dy = 0; } else { dx /= len; dy /= len; }
+    var tip = 0.31 * u, base = 0.13 * u, half = 0.27 * u;
+    return [[end[0] + dx * tip, end[1] + dy * tip],
+      [end[0] - dx * base - dy * half, end[1] - dy * base + dx * half],
+      [end[0] - dx * base + dy * half, end[1] - dy * base - dx * half]];
+  }
+  // Dark with a white edge, so it shows on a sticker of any colour. `w` is the width of the dark line.
+  // The small guide on the scan screen is mostly see-through on a dark panel, so there it is the other way round.
+  function paintArrow(x, line, head, w, twice, light) {
+    var i, edge = light ? INK : '#FFFFFF', core = light ? '#FFFFFF' : INK;
+    function trace() { x.beginPath(); for (i = 0; i < line.length; i++) { if (i) x.lineTo(line[i][0], line[i][1]); else x.moveTo(line[i][0], line[i][1]); } }
+    function tri() { x.beginPath(); x.moveTo(head[0][0], head[0][1]); x.lineTo(head[1][0], head[1][1]); x.lineTo(head[2][0], head[2][1]); x.closePath(); }
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    x.strokeStyle = edge;
+    trace(); x.lineWidth = w * 2; x.stroke();
+    tri(); x.lineWidth = w; x.stroke();
+    x.strokeStyle = core; x.fillStyle = core;
+    trace(); x.lineWidth = w; x.stroke();
+    tri(); x.fill();
+    if (twice) {
+      var r = w * 2.7;
+      x.beginPath(); x.arc(twice[0], twice[1], r, 0, Math.PI * 2);
+      x.fillStyle = '#FFFFFF'; x.fill(); x.strokeStyle = INK; x.lineWidth = w * 0.42; x.stroke();
+      x.fillStyle = INK; x.font = '800 ' + (r * 1.08).toFixed(1) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText('\u00d72', twice[0], twice[1] + r * 0.06);
+    }
+  }
+  function spot(M, p) {
+    var k = DIST / (DIST - (M[6] * p[0] + M[7] * p[1] + M[8] * p[2])) * V.unit;
+    return [V.cx + (M[0] * p[0] + M[1] * p[1] + M[2] * p[2]) * k, V.cy - (M[3] * p[0] + M[4] * p[1] + M[5] * p[2]) * k];
+  }
+  // Returns true while the arrow is still drawing itself.
+  function drawArrow(M, now) {
+    var m = S.mode !== 'solve' || G.solid < 1 || !S.moves.length ? -1 : turn ? turn.move : S.pos > 0 ? S.moves[S.pos - 1] : -1;
+    if (m < 0) { ARROW.key = ''; ARROW.at = null; return false; }
+    var key = m + '@' + S.pos;
+    if (key !== ARROW.key) { ARROW.key = key; ARROW.t0 = now; ARROW.at = null; }
+    if (tween && !turn && S.pos >= S.moves.length) return false;                   // the finished cube takes its bow without one
+    // While the view swings by itself the arrow stays on its side, unless that side turns away.
+    if (!ARROW.at || !tween || towards(M, E.NORMALS[ARROW.at.face]) * DIST <= 1.9) ARROW.at = placeArrow(M, m, tween ? null : ARROW.at);
+    var at = ARROW.at;
+    var lead = turn ? turn.lead : 0, grow = calm || !lead ? 1 : clamp((now - ARROW.t0) / clamp(lead * 0.75, 90, 200), 0, 1);
+    var shape = arrowShape(at, 1 - Math.pow(1 - grow, 3)), line = shape.line.map(function (p) { return spot(M, p); });
+    var end = shape.line[shape.line.length - 1], t3 = shape.tan;
+    var depth = DIST / (DIST - (M[6] * end[0] + M[7] * end[1] + M[8] * end[2])) * V.unit;
+    var head = arrowHead(line[line.length - 1], spot(M, [end[0] + t3[0] * 0.3, end[1] + t3[1] * 0.3, end[2] + t3[2] * 0.3]), depth);
+    g.globalAlpha = Math.min(1, 0.25 + grow * 3);
+    paintArrow(g, line, head, V.unit * 0.105, at.twice ? spot(M, at.mid) : null);
+    g.globalAlpha = 1;
+    return grow < 1;
+  }
+
   // Returns true while something in the picture is still changing by itself.
   function draw(now) {
     var W = V.w, H = V.h, usable = Math.max(60, H - V.reserve - 8), busy = false;
@@ -2650,6 +2768,7 @@ function CubeReader(E, Colors) {
     hits.length = 0;
     if (G.solid < 1) { g.globalAlpha = 1 - G.solid; busy = drawGhost(M, now || performance.now()); g.globalAlpha = 1; }
     if (G.solid > 0) { g.globalAlpha = G.solid; drawSolid(M); g.globalAlpha = 1; }
+    if (drawArrow(M, now || performance.now())) busy = true;
     return busy;
   }
 
@@ -2666,7 +2785,7 @@ function CubeReader(E, Colors) {
     }
     if (turn) {
       if (!turn.t0) turn.t0 = now;
-      var kk = Math.min(1, (now - turn.t0) / turn.dur);
+      var kk = clamp((now - turn.t0 - turn.lead) / turn.dur, 0, 1);                // the arrow shows first, then the layer follows it
       turn.cur = turn.angle * (turn.hold === undefined ? ease(kk) : turn.hold);
       if (kk >= 1 && turn.hold === undefined) flushTurn();
     }
@@ -2697,8 +2816,9 @@ function CubeReader(E, Colors) {
     turn = {
       move: move, face: (move / 3) | 0, cur: 0, t0: 0, done: done || null,
       angle: pw === 0 ? -Math.PI / 2 : pw === 1 ? -Math.PI : Math.PI / 2,
-      dur: SPEEDS[S.speed].ms * (pw === 1 ? 1.45 : 1)
+      dur: SPEEDS[S.speed].ms * (pw === 1 ? 1.45 : 1), lead: SPEEDS[S.speed].ms * 0.7
     };
+    ARROW.key = '';                                                                // a move shown again draws its arrow again
     invalidate();
   }
   // Finish the turn in progress right now, so a new tap never has to wait for an animation.
@@ -3336,10 +3456,10 @@ function CubeReader(E, Colors) {
     scan.raf = window.requestAnimationFrame(guideLoop);
   }
   function drawGuide(now) {
-    var cvs = $('scanCube'), x = cvs.getContext('2d'), W = cvs.width, unit = W / 5.9, mid = W / 2, s = Math.min(scan.step, 5), Q = ROUTE.poses[s], k = 1;
+    var cvs = $('scanCube'), x = cvs.getContext('2d'), W = cvs.width, unit = W / 5.9, mid = W / 2, s = Math.min(scan.step, 5), Q = ROUTE.poses[s], k = 1, t = 1;
     if (scan.step >= 1 && scan.step <= 5) {
       // from where the cube was at the last scan to where it should be for the next, then a pause, then again
-      var t = ((now - scan.since) % 2700) / 2700;
+      t = ((now - scan.since) % 2700) / 2700;
       k = calm ? 1 : t < 0.12 ? 0 : t < 0.56 ? ease((t - 0.12) / 0.44) : 1;
       var a = k * Math.PI / 2, co = Math.cos(a), si = Math.sin(a), kind = ROUTE.motion[scan.step - 1];
       Q = mulM(kind === 'up' ? [1, 0, 0, 0, co, si, 0, -si, co] : [co, 0, -si, 0, 1, 0, si, 0, co], ROUTE.poses[scan.step - 1]);
@@ -3369,6 +3489,19 @@ function CubeReader(E, Colors) {
         x.strokeStyle = 'rgba(' + ICE + ',' + (f === next ? 0.55 + 0.45 * pulse : front ? 0.5 : 0.15) + ')';
         x.lineWidth = f === next ? 2.4 : 1.4; x.stroke();
       }
+    }
+    // The arrow for this step, across the side that faces the camera: up for a roll, to the left for a turn.
+    // It draws itself first, then the cube follows it.
+    if (scan.step >= 1 && scan.step <= 5) {
+      var up = ROUTE.motion[scan.step - 1] === 'up', grow = calm ? 1 : clamp(t / 0.1, 0, 1), reach = 1.02 * (2 * (1 - Math.pow(1 - grow, 3)) - 1);
+      var tan = up ? [0, 1, 0] : [-1, 0, 0], tail = up ? [0, -1.02, 1.56] : [1.02, 0, 1.56], end = [tan[0] * reach, tan[1] * reach, 1.56];
+      var flat = function (q) {
+        var pp = DIST / (DIST - (GUIDE_VIEW[6] * q[0] + GUIDE_VIEW[7] * q[1] + GUIDE_VIEW[8] * q[2])) * unit;
+        return [mid + (GUIDE_VIEW[0] * q[0] + GUIDE_VIEW[1] * q[1] + GUIDE_VIEW[2] * q[2]) * pp, mid - (GUIDE_VIEW[3] * q[0] + GUIDE_VIEW[4] * q[1] + GUIDE_VIEW[5] * q[2]) * pp];
+      };
+      x.globalAlpha = Math.min(1, 0.25 + grow * 3);
+      paintArrow(x, [flat(tail), flat(end)], arrowHead(flat(end), flat([end[0] + tan[0] * 0.3, end[1] + tan[1] * 0.3, 1.56]), unit * 1.5), unit * 0.17, null, true);
+      x.globalAlpha = 1;
     }
   }
 
@@ -3671,7 +3804,7 @@ function CubeReader(E, Colors) {
     $('sides').hidden = m !== 'edit'; $('btnHome').hidden = true;
     V.reserve = m === 'edit' ? 62 : 14;
     cv.setAttribute('aria-label', m === 'home' ? 'Your cube in 3D, filling in as your photos are read. Drag to turn it.'
-      : m === 'edit' ? 'Your cube in 3D. Drag to turn it. Tap a sticker to paint it.' : 'Your cube in 3D, showing each move. Drag to look around.');
+      : m === 'edit' ? 'Your cube in 3D. Drag to turn it. Tap a sticker to paint it.' : 'Your cube in 3D, showing each move with an arrow for the way to turn. Drag to look around.');
     if (m === 'home') {
       S.marks = []; hush();
       if (asm && asm.ok) S.stickers = asm.stickers.slice();
@@ -3919,6 +4052,8 @@ function CubeReader(E, Colors) {
     S: S, V: V, E: E, G: G, host: host, hits: hits, shots: shots,
     solve: solve, next: next, back: back, jumpTo: jumpTo, setCube: setCube, classify: Colors.classify, addFiles: addFiles,
     turning: function () { return !!turn; },
+    arrow: function () { return ARROW.at; }, setSolution: setSolution, turned: function () { return turn ? turn.cur : null; },
+    placeArrow: function (move, yaw, pitch) { return placeArrow(viewMatrix(yaw, pitch), move, null); },
     state: function () { return { mode: S.mode, read: count(), busy: asmBusy || loading || queue.length > 0, asm: asm, flagged: flagged.slice(), layers: layers.slice(), solid: G.solid,
       scan: { on: scan.on, live: scan.live, step: scan.step, steady: scan.steady, routed: routed } }; },
     scan: scan, route: ROUTE,
