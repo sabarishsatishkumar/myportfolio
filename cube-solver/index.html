@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#04070D">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="Scan the six sides of your 3x3 cube with the camera and follow a short, animated solution. Free, no adverts, works offline.">
+<meta name="description" content="Scan the six sides of your 3x3 or 2x2 cube with the camera and follow a short, animated solution. Free, no adverts, works offline.">
 <title>Cube Solver</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cube Solver">
-<meta property="og:description" content="Scan the six sides of your 3x3 cube with the camera and follow a short, animated solution. Free, with no adverts.">
+<meta property="og:description" content="Scan the six sides of your 3x3 or 2x2 cube with the camera and follow a short, animated solution. Free, with no adverts.">
 <link rel="canonical" href="https://sabarishsatishkumar.github.io/myportfolio/cube-solver/">
 <meta property="og:url" content="https://sabarishsatishkumar.github.io/myportfolio/cube-solver/">
 <meta property="og:image" content="https://sabarishsatishkumar.github.io/myportfolio/cube-solver/share.png">
@@ -122,6 +122,21 @@ svg { display: block; }
 }
 .side-name i { width: 14px; height: 14px; border-radius: 4px; background: var(--c, var(--blank)); }
 .home-view { position: absolute; right: 12px; bottom: 10px; background: var(--raise); }
+/* which puzzle: it sits under the cube it changes */
+.pick {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 4px; border-radius: 22px;
+  background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair);
+}
+.pick button {
+  min-width: 84px; height: 36px; padding: 0 14px 0 11px; border-radius: 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font: 500 15px/1 var(--font-display); font-variant-numeric: lining-nums; color: var(--ink-soft); white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.pick button svg { width: 18px; height: 18px; flex: none; }
+.pick button[aria-checked="true"] { background: rgba(169, 237, 255, 0.14); color: var(--ice); box-shadow: inset 0 0 0 1px var(--hair-strong); }
+.pick button:focus-visible { outline-offset: 2px; }
 .drop {
   position: absolute; inset: 10px; z-index: 4; border-radius: 22px; pointer-events: none;
   display: grid; place-items: center;
@@ -396,7 +411,7 @@ svg { display: block; }
   .count { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tile, .btn, .chip, .shot, .switch, .switch::after { transition: none; }
+  .tile, .btn, .chip, .shot, .switch, .switch::after, .pick button { transition: none; }
   .deck, .sheet, .notice { animation: none; }
   .shot.is-reading::after { animation: none; height: 100%; background: rgba(169, 237, 255, 0.12); }
   .live i, .scan-flash.go { animation: none; }
@@ -426,6 +441,10 @@ svg { display: block; }
       <button class="round-btn" id="sideNext" type="button" aria-label="Next side">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
       </button>
+    </div>
+    <div class="pick" id="pick" role="radiogroup" aria-label="Which puzzle">
+      <button type="button" role="radio" aria-checked="true" data-puzzle="3" aria-label="3 by 3 cube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.200"/><path d="M9.333 4v16M14.667 4v16M4 9.333h16M4 14.667h16"/></svg>3&times;3</button>
+      <button type="button" role="radio" aria-checked="false" data-puzzle="2" aria-label="2 by 2 cube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.200"/><path d="M12 4v16M4 12h16"/></svg>2&times;2</button>
     </div>
     <button class="text-btn home-view" id="btnHome" type="button" hidden>Reset view</button>
     <div class="drop" id="drop" hidden><span>Drop your photos here</span></div>
@@ -510,11 +529,12 @@ svg { display: block; }
       <button class="text-btn" id="helpClose" type="button">Close</button>
     </div>
     <ol>
+      <li>Pick your puzzle under the cube: 3&times;3 or 2&times;2.</li>
       <li>Tap Scan cube and show one side to the camera. It is scanned by itself once you hold it steady.</li>
       <li>Move the cube the way the small cube on screen shows: roll it up, turn it left three times, roll it up again. Each move brings a new side to the camera, so all six are scanned in one go.</li>
       <li>Follow the solution one move at a time. You are already holding the cube the right way round.</li>
     </ol>
-    <p>You can also choose six photos you already have, one of each side, in any order and any way up.</p>
+    <p>For a 3&times;3 you can also choose six photos you already have, one of each side, in any order and any way up. A 2&times;2 has no centre stickers to tell its sides apart, so it is always scanned side after side.</p>
 
     <h3>Scans that read well</h3>
     <ul>
@@ -522,10 +542,10 @@ svg { display: block; }
       <li>Hold the cube by its edges, with fingers off the stickers on the side being scanned.</li>
       <li>Use even light. A bright reflection on a sticker can hide its colour.</li>
     </ul>
-    <p>If you turn the cube the wrong way by mistake, the app usually works it out from the sides themselves. Afterwards, tap any side in the row of six to see the grid the app found. If the grid is off, drag its four dots onto the corners of the side.</p>
+    <p>If you turn a 3&times;3 the wrong way by mistake, the app usually works it out from the sides themselves. With a 2&times;2, follow the arrows exactly, or scan again. Afterwards, tap any side in the row of six to see the grid the app found. If the grid is off, drag its four dots onto the corners of the side.</p>
 
     <h3>When a sticker is unclear</h3>
-    <p>A real cube has nine stickers of each colour and its pieces only fit together in certain ways. The app uses those rules to put right a sticker it could not read. When it is not sure, it outlines the doubtful stickers and asks you to check them against your cube before solving.</p>
+    <p>A real cube has the same number of stickers of each colour, nine on a 3&times;3 and four on a 2&times;2, and its pieces only fit together in certain ways. The app uses those rules to put right a sticker it could not read. When it is not sure, it outlines the doubtful stickers and asks you to check them against your cube before solving.</p>
     <p>If every sticker matches and the cube is still refused, a piece on your cube has been twisted or put back in the wrong place. Fix that piece by hand and try again.</p>
 
     <h3>Reading a move</h3>
@@ -546,9 +566,10 @@ svg { display: block; }
     </div>
 
     <h3>About</h3>
-    <p>Solutions are usually 19 or 20 moves. Fewer moves lets the app search longer for a shorter route.</p>
+    <p>A 3&times;3 is usually solved in 19 or 20 moves. Fewer moves lets the app search longer for a shorter route.</p>
+    <p>A 2&times;2 is always solved in the fewest turns possible, never more than 11. Only the top, the right side and the front are turned, so the cube stays still in your hand.</p>
     <p>Free. No adverts, no account, no tracking. Works without a connection. The camera picture and your photos are read on your device and are never stored or sent anywhere.</p>
-    <p class="fine">Cube Solver 2.2.0. &copy; 2026 Sabarish Satish Kumar. All rights reserved. Headings are set in Montserrat, used under the SIL Open Font License 1.1.</p>
+    <p class="fine">Cube Solver 2.3.0. &copy; 2026 Sabarish Satish Kumar. All rights reserved. Headings are set in Montserrat, used under the SIL Open Font License 1.1.</p>
   </div>
 </div>
 
@@ -1490,6 +1511,48 @@ function CubeColors() {
     return { ok: true, stickers: stickers, lab: P, centre: centre, spread: spread / 54 };
   }
 
+  /*
+   * The same for a cube with no centre stickers (a 2x2): samples in any order, `per` of each colour.
+   * The display palette gives the six starting colours. The readings are shared out evenly among them, each
+   * colour then moves to the middle of its own group, and that is repeated a few times.
+   * Returns {ok:true, stickers} with a palette index per sample, or {ok:false, code:'alike'}.
+   */
+  function classifyFree(samples, palette, per) {
+    var n = samples.length, P = samples.map(lab), seeds = palette.map(lab), group = new Array(n), i, k, a, b, it;
+    for (it = 0; it < 6; it++) {
+      var d = [], order = [];
+      for (i = 0; i < n; i++) {
+        var row = seeds.map(function (s) { return dist(P[i], s); }), sorted = row.slice().sort(function (x, y) { return x - y; });
+        d.push(row); order.push({ idx: i, margin: sorted[1] - sorted[0] });
+      }
+      order.sort(function (x, y) { return y.margin - x.margin; });   // the clearest stickers choose first
+      var room = [per, per, per, per, per, per];
+      order.forEach(function (o) {
+        var best = -1;
+        for (k = 0; k < 6; k++) if (room[k] > 0 && (best < 0 || d[o.idx][k] < d[o.idx][best])) best = k;
+        group[o.idx] = best; room[best]--;
+      });
+      var improved = true, guard = 0;
+      while (improved && guard++ < 60) {                              // swap pairs while that helps
+        improved = false;
+        for (a = 0; a < n; a++) for (b = a + 1; b < n; b++) {
+          var ga = group[a], gb = group[b];
+          if (ga === gb) continue;
+          if (d[a][gb] + d[b][ga] + 1e-9 < d[a][ga] + d[b][gb]) { group[a] = gb; group[b] = ga; improved = true; }
+        }
+      }
+      for (k = 0; k < 6; k++) {
+        var sum = [0, 0, 0], m = 0;
+        for (i = 0; i < n; i++) if (group[i] === k) { sum[0] += P[i][0]; sum[1] += P[i][1]; sum[2] += P[i][2]; m++; }
+        if (m) seeds[k] = [sum[0] / m, sum[1] / m, sum[2] / m];
+      }
+    }
+    for (i = 0; i < 6; i++) for (k = i + 1; k < 6; k++) if (dist(seeds[i], seeds[k]) < 4) return { ok: false, code: 'alike' };
+    var spread = 0;
+    for (i = 0; i < n; i++) spread += Math.pow(dist(P[i], seeds[group[i]]), 2);
+    return { ok: true, stickers: group.slice(), lab: P, centre: seeds, spread: spread / n };
+  }
+
   // Before all six sides are in: give each centre reading a different palette colour, the best fit overall.
   function nameCentres(rgbs, palette) {
     var pl = palette.map(lab), cs = rgbs.map(lab), used = [], pick = [], best = null, bestCost = Infinity;
@@ -1509,7 +1572,7 @@ function CubeColors() {
   function gap(rgb1, rgb2) { return dist(lab(rgb1), lab(rgb2)); }
   function gapLab(p, q) { return dist(p, q); }
 
-  return { lab: lab, classify: classify, nameCentres: nameCentres, gap: gap, gapLab: gapLab };
+  return { lab: lab, classify: classify, classifyFree: classifyFree, nameCentres: nameCentres, gap: gap, gapLab: gapLab };
 }
 </script>
 <script>
@@ -1517,8 +1580,9 @@ function CubeColors() {
  * Reading one side of a cube from a photo.
  * Copyright (c) 2026 Sabarish Satish Kumar. All rights reserved.
  *
- *   find(img)        where is the 3x3 side in this picture? Four corners, clockwise from top left.
- *   read(img, quad)  the nine sticker colours inside those corners.
+ *   find(img, n)        where is the side in this picture? Four corners, clockwise from top left.
+ *   read(img, quad, n)  the sticker colours inside those corners, row by row.
+ *                       n is the number of stickers along one edge of the side: 3 unless given, 2 for a 2x2 cube.
  *   flatten(...)     the side straightened out into a small square picture.
  *
  * An img is {width, height, data} with RGBA bytes, the same shape as a canvas ImageData.
@@ -1530,6 +1594,9 @@ function CubeVision() {
 
   var DET = 160;                         // the search runs on a copy this many pixels on its longest side
   var ANGLES = [0, 9, -9, 18, -18, 27, -27, 36, -36, 45];
+  // The grid in hand: stickers along an edge, cells in all, lines between neighbouring cells, the width of one cell.
+  var GN = 3, NN = 9, NI = 12, INV = 1 / 3, EPS = 0.085 / 3;
+  function grid(n) { GN = n; NN = n * n; NI = 2 * n * (n - 1); INV = 1 / n; EPS = 0.085 / n; }
 
   var GAMMA = new Float32Array(256);
   (function () {
@@ -1561,10 +1628,10 @@ function CubeVision() {
     return { w: dw, h: dh, L: L, A: A, B: B };
   }
 
-  /* ---------- how much does a 3x3 grid placed here look like a cube side? ----------
-   * C    nine cells: mean lightness, two colour means, unevenness
-   * EI   for the 12 lines between neighbouring cells: how clearly a seam or a colour change sits ON the line (0..1)
-   * EB   the same for the 12 outer cell edges (NaN where the picture ends)
+  /* ---------- how much does a grid placed here look like a cube side? ----------
+   * C    the cells: mean lightness, two colour means, unevenness
+   * EI   for the lines between neighbouring cells: how clearly a seam or a colour change sits ON the line (0..1)
+   * EB   the same for the outer cell edges (NaN where the picture ends)
    * Measuring on the line itself is what pins the grid down: a grid that is too big or too small
    * has its lines running through plain colour, where there is nothing to find.
    */
@@ -1574,19 +1641,19 @@ function CubeVision() {
   }
   function judge(C, EI, EB, sizeFrac, out) {
     var k, I = 0, P = 0, U = 0, worst = 0, side, mn = 9, mean = 0, ev, t, c, l;
-    for (k = 0; k < 9; k++) {
+    for (k = 0; k < NN; k++) {
       U += C[k * 4 + 3]; if (C[k * 4 + 3] > worst) worst = C[k * 4 + 3];
       c = Math.sqrt(C[k * 4 + 1] * C[k * 4 + 1] + C[k * 4 + 2] * C[k * 4 + 2]); l = C[k * 4];
       P += Math.max(sat((c - 14) / 22), sat((l - 58) / 18) * sat((26 - c) / 14));
     }
-    U = (U - worst) / 8;                         // the worst cell is forgiven: a logo, a glint, a fingertip
-    P /= 9;
-    for (k = 0; k < 12; k++) I += EI[k];
-    I /= 12;
+    U = (U - worst) / (NN - 1);                  // the worst cell is forgiven: a logo, a glint, a fingertip
+    P /= NN;
+    for (k = 0; k < NI; k++) I += EI[k];
+    I /= NI;
     for (side = 0; side < 4; side++) {
       ev = 0;
-      for (t = 0; t < 3; t++) { k = side * 3 + t; ev += EB[k] === EB[k] ? EB[k] : 0.5; }
-      ev /= 3; mean += ev; if (ev < mn) mn = ev;
+      for (t = 0; t < GN; t++) { k = side * GN + t; ev += EB[k] === EB[k] ? EB[k] : 0.5; }
+      ev /= GN; mean += ev; if (ev < mn) mn = ev;
     }
     var Bv = 0.5 * mn + 0.125 * mean;
     var score = Bv + 0.7 * I + 0.5 * P - 0.9 * Math.min(2.5, U / 9) + 0.25 * sizeFrac;
@@ -1625,7 +1692,7 @@ function CubeVision() {
       }
     }
     function sum(S, xa, ya, xb, yb) { return S[yb * W1 + xb] - S[ya * W1 + xb] - S[yb * W1 + xa] + S[ya * W1 + xa]; }
-    var C = new Float64Array(36), EI = new Float64Array(12), EB = new Float64Array(12);
+    var C = new Float64Array(NN * 4), EI = new Float64Array(NI), EB = new Float64Array(4 * GN);
     var minDim = Math.min(w, h), size, step, wx, wy, cell, g, ci, cj, k, xa, xb, ya, yb, area, m, sc, off, th2, uneven, roughest;
     // A short stretch of a line: is there a seam or a colour change exactly here?
     // pos is where the line sits, lo..hi is the stretch along it, "upright" says which way the line runs.
@@ -1652,14 +1719,14 @@ function CubeVision() {
       return lineEvidence(la, aa, ba, lb, ab, bb, lm);
     }
     for (size = Math.max(16, 0.22 * minDim); size <= Math.min(fw, fh); size *= 1.1) {
-      step = Math.max(1, Math.round(size / 14)); cell = size / 3; g = Math.max(0.6, cell * 0.045);
+      step = Math.max(1, Math.round(size / 14)); cell = size / GN; g = Math.max(0.6, cell * 0.045);
       off = Math.max(1.2, cell * 0.14); th2 = Math.max(0.5, cell * 0.045);
       for (wy = 0; wy + size <= fh; wy += step) for (wx = 0; wx + size <= fw; wx += step) {
         xa = Math.round(wx); ya = Math.round(wy); xb = Math.round(wx + size); yb = Math.round(wy + size);
         if (sum(SV, xa, ya, xb, yb) < (xb - xa) * (yb - ya) - 0.5) continue;
         uneven = 0; roughest = 0;
-        for (k = 0; k < 36; k += 4) {
-          ci = (k / 12) | 0; cj = (k >> 2) - ci * 3;
+        for (k = 0; k < NN * 4; k += 4) {
+          ci = ((k >> 2) / GN) | 0; cj = (k >> 2) - ci * GN;
           xa = Math.round(wx + (cj + 0.22) * cell); xb = Math.max(xa + 1, Math.round(wx + (cj + 0.78) * cell));
           ya = Math.round(wy + (ci + 0.22) * cell); yb = Math.max(ya + 1, Math.round(wy + (ci + 0.78) * cell));
           area = (xb - xa) * (yb - ya);
@@ -1668,21 +1735,21 @@ function CubeVision() {
           m = (sum(QA, xa, ya, xb, yb) / area - a * a) + (sum(QB, xa, ya, xb, yb) / area - b * b) + 0.25 * (sum(QL, xa, ya, xb, yb) / area - l * l);
           m = m > 0 ? Math.sqrt(m) : 0;
           C[k + 3] = m; uneven += m; if (m > roughest) roughest = m;
-          if (uneven - roughest > 64) break;          // (mean of the best eight above 8) cannot be a side: stop looking at this window
+          if (uneven - roughest > 8 * (NN - 1)) break;   // (mean of all but the worst above 8) cannot be a side: stop looking at this window
         }
-        if (k < 36) continue;
-        for (ci = 0; ci < 3; ci++) for (cj = 0; cj < 2; cj++) {
-          m = onLine(wx + (cj + 1) * cell, wy + (ci + 0.22) * cell, wy + (ci + 0.78) * cell, true); EI[ci * 2 + cj] = m === m ? m : 0;
+        if (k < NN * 4) continue;
+        for (ci = 0; ci < GN; ci++) for (cj = 0; cj < GN - 1; cj++) {
+          m = onLine(wx + (cj + 1) * cell, wy + (ci + 0.22) * cell, wy + (ci + 0.78) * cell, true); EI[ci * (GN - 1) + cj] = m === m ? m : 0;
         }
-        for (ci = 0; ci < 2; ci++) for (cj = 0; cj < 3; cj++) {
-          m = onLine(wy + (ci + 1) * cell, wx + (cj + 0.22) * cell, wx + (cj + 0.78) * cell, false); EI[6 + ci * 3 + cj] = m === m ? m : 0;
+        for (ci = 0; ci < GN - 1; ci++) for (cj = 0; cj < GN; cj++) {
+          m = onLine(wy + (ci + 1) * cell, wx + (cj + 0.22) * cell, wx + (cj + 0.78) * cell, false); EI[GN * (GN - 1) + ci * GN + cj] = m === m ? m : 0;
         }
-        // the four outer edges, three cells each: top, right, bottom, left (clockwise)
-        for (k = 0; k < 3; k++) {
+        // the four outer edges, cell by cell: top, right, bottom, left (clockwise)
+        for (k = 0; k < GN; k++) {
           EB[k] = onLine(wy, wx + (k + 0.22) * cell, wx + (k + 0.78) * cell, false);
-          EB[8 - k] = onLine(wy + size, wx + (k + 0.22) * cell, wx + (k + 0.78) * cell, false);
-          EB[3 + k] = onLine(wx + size, wy + (k + 0.22) * cell, wy + (k + 0.78) * cell, true);
-          EB[11 - k] = onLine(wx, wy + (k + 0.22) * cell, wy + (k + 0.78) * cell, true);
+          EB[3 * GN - 1 - k] = onLine(wy + size, wx + (k + 0.22) * cell, wx + (k + 0.78) * cell, false);
+          EB[GN + k] = onLine(wx + size, wy + (k + 0.22) * cell, wy + (k + 0.78) * cell, true);
+          EB[4 * GN - 1 - k] = onLine(wx, wy + (k + 0.22) * cell, wy + (k + 0.78) * cell, true);
         }
         sc = judge(C, EI, EB, size / minDim, null);
         if (keep.length < 48 || sc > keep[keep.length - 1].score) {
@@ -1710,9 +1777,9 @@ function CubeVision() {
   }
 
   /* ---------- fine score: the same judgement, sampled through the perspective mapping ---------- */
-  var fC = new Float64Array(36), fEI = new Float64Array(12), fEB = new Float64Array(12), smp = [0, 0, 0], ringD = [0, 0, 0, 0, 0, 0, 0, 0];
+  var fC = new Float64Array(100), fEI = new Float64Array(40), fEB = new Float64Array(20), smp = [0, 0, 0], ringD = [0, 0, 0, 0, 0, 0, 0, 0];
   var RING = [0.5, 0.14, 0.86, 0.5, 0.5, 0.86, 0.14, 0.5, 0.2, 0.2, 0.8, 0.2, 0.8, 0.8, 0.2, 0.8];
-  var aP = null, aM = null, THIRD = 1 / 3, EPS = 0.085 / 3;
+  var aP = null, aM = null;
   function byNumber(x, y) { return x - y; }
   // Colour at a point of the straightened side (u, v in 0..1, and a little beyond). False off the picture.
   function at(u, v) {
@@ -1744,7 +1811,7 @@ function CubeVision() {
   function cellAt(u0, v0) {
     var a, b, n = 0, sl = 0, sa = 0, sb = 0, ql = 0, qa = 0, qb = 0, v;
     for (a = 0; a < 4; a++) for (b = 0; b < 4; b++) {
-      if (!at(u0 + (0.27 + 0.46 * (a + 0.5) / 4) * THIRD, v0 + (0.27 + 0.46 * (b + 0.5) / 4) * THIRD)) return -1;
+      if (!at(u0 + (0.27 + 0.46 * (a + 0.5) / 4) * INV, v0 + (0.27 + 0.46 * (b + 0.5) / 4) * INV)) return -1;
       sl += smp[0]; sa += smp[1]; sb += smp[2]; ql += smp[0] * smp[0]; qa += smp[1] * smp[1]; qb += smp[2] * smp[2]; n++;
     }
     sl /= n; sa /= n; sb /= n; cellMean[0] = sl; cellMean[1] = sa; cellMean[2] = sb;
@@ -1754,26 +1821,26 @@ function CubeVision() {
   function fine(P, q, parts) {
     var i, j, k, v, t, r, dl, da, db, sl, sa, sb;
     aP = P; aM = mapper(q);
-    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
-      v = cellAt(j * THIRD, i * THIRD);
+    for (i = 0; i < GN; i++) for (j = 0; j < GN; j++) {
+      v = cellAt(j * INV, i * INV);
       if (v < 0) return -9;
-      k = (i * 3 + j) * 4; sl = cellMean[0]; sa = cellMean[1]; sb = cellMean[2];
+      k = (i * GN + j) * 4; sl = cellMean[0]; sa = cellMean[1]; sb = cellMean[2];
       fC[k] = sl; fC[k + 1] = sa; fC[k + 2] = sb;
       // the sticker should keep its colour nearly out to the cell's edge; the two worst of eight probes are forgiven
       for (r = 0; r < 8; r++) {
-        if (!at((j + RING[r * 2]) * THIRD, (i + RING[r * 2 + 1]) * THIRD)) { ringD[r] = 40; continue; }
+        if (!at((j + RING[r * 2]) * INV, (i + RING[r * 2 + 1]) * INV)) { ringD[r] = 40; continue; }
         dl = (smp[0] - sl) * 0.5; da = smp[1] - sa; db = smp[2] - sb; ringD[r] = Math.sqrt(dl * dl + da * da + db * db);
       }
       ringD.sort(byNumber);
       fC[k + 3] = v + 0.6 * (ringD[0] + ringD[1] + ringD[2] + ringD[3] + ringD[4] + ringD[5]) / 6;
     }
-    for (i = 0; i < 3; i++) for (j = 0; j < 2; j++) { t = across((j + 1) * THIRD, (i + 0.2) * THIRD, (j + 1) * THIRD, (i + 0.8) * THIRD, EPS, 0); fEI[i * 2 + j] = t === t ? t : 0; }
-    for (i = 0; i < 2; i++) for (j = 0; j < 3; j++) { t = across((j + 0.2) * THIRD, (i + 1) * THIRD, (j + 0.8) * THIRD, (i + 1) * THIRD, 0, EPS); fEI[6 + i * 3 + j] = t === t ? t : 0; }
-    for (k = 0; k < 3; k++) {
-      fEB[k] = across((k + 0.2) * THIRD, 0, (k + 0.8) * THIRD, 0, 0, EPS);
-      fEB[8 - k] = across((k + 0.2) * THIRD, 1, (k + 0.8) * THIRD, 1, 0, EPS);
-      fEB[3 + k] = across(1, (k + 0.2) * THIRD, 1, (k + 0.8) * THIRD, EPS, 0);
-      fEB[11 - k] = across(0, (k + 0.2) * THIRD, 0, (k + 0.8) * THIRD, EPS, 0);
+    for (i = 0; i < GN; i++) for (j = 0; j < GN - 1; j++) { t = across((j + 1) * INV, (i + 0.2) * INV, (j + 1) * INV, (i + 0.8) * INV, EPS, 0); fEI[i * (GN - 1) + j] = t === t ? t : 0; }
+    for (i = 0; i < GN - 1; i++) for (j = 0; j < GN; j++) { t = across((j + 0.2) * INV, (i + 1) * INV, (j + 0.8) * INV, (i + 1) * INV, 0, EPS); fEI[GN * (GN - 1) + i * GN + j] = t === t ? t : 0; }
+    for (k = 0; k < GN; k++) {
+      fEB[k] = across((k + 0.2) * INV, 0, (k + 0.8) * INV, 0, 0, EPS);
+      fEB[3 * GN - 1 - k] = across((k + 0.2) * INV, 1, (k + 0.8) * INV, 1, 0, EPS);
+      fEB[GN + k] = across(1, (k + 0.2) * INV, 1, (k + 0.8) * INV, EPS, 0);
+      fEB[4 * GN - 1 - k] = across(0, (k + 0.2) * INV, 0, (k + 0.8) * INV, EPS, 0);
     }
     var s1x = q[2] - q[0], s1y = q[3] - q[1], s2x = q[4] - q[2], s2y = q[5] - q[3], s3x = q[6] - q[4], s3y = q[7] - q[5], s4x = q[0] - q[6], s4y = q[1] - q[7];
     var e1 = Math.sqrt(s1x * s1x + s1y * s1y), e2 = Math.sqrt(s2x * s2x + s2y * s2y), e3 = Math.sqrt(s3x * s3x + s3y * s3y), e4 = Math.sqrt(s4x * s4x + s4y * s4y);
@@ -1783,27 +1850,27 @@ function CubeVision() {
     return judge(fC, fEI, fEB, (e1 + e2 + e3 + e4) / 4 / Math.min(P.w, P.h), parts);
   }
 
-  // Does the grid carry on past its own edge (floor tiles, a keyboard, a tablecloth)? A cube side stops after three.
-  // It carries on when, outside any one edge, there is another row of three even cells with seams beyond and between them.
+  // Does the grid carry on past its own edge (floor tiles, a keyboard, a tablecloth)? A cube side stops at its edge.
+  // It carries on when, outside any one edge, there is another row of even cells with seams beyond and between them.
   function carriesOn(P, q) {
     var side, k, even, beyond, between, t;
     aP = P; aM = mapper(q);
     for (side = 0; side < 4; side++) {
       even = 0; beyond = 0; between = 0;
-      for (k = 0; k < 3; k++) {
-        if (side === 0) { t = cellAt(k * THIRD, -THIRD); beyond += across((k + 0.2) * THIRD, -THIRD, (k + 0.8) * THIRD, -THIRD, 0, EPS); }
-        else if (side === 1) { t = cellAt(1, k * THIRD); beyond += across(1 + THIRD, (k + 0.2) * THIRD, 1 + THIRD, (k + 0.8) * THIRD, EPS, 0); }
-        else if (side === 2) { t = cellAt(k * THIRD, 1); beyond += across((k + 0.2) * THIRD, 1 + THIRD, (k + 0.8) * THIRD, 1 + THIRD, 0, EPS); }
-        else { t = cellAt(-THIRD, k * THIRD); beyond += across(-THIRD, (k + 0.2) * THIRD, -THIRD, (k + 0.8) * THIRD, EPS, 0); }
+      for (k = 0; k < GN; k++) {
+        if (side === 0) { t = cellAt(k * INV, -INV); beyond += across((k + 0.2) * INV, -INV, (k + 0.8) * INV, -INV, 0, EPS); }
+        else if (side === 1) { t = cellAt(1, k * INV); beyond += across(1 + INV, (k + 0.2) * INV, 1 + INV, (k + 0.8) * INV, EPS, 0); }
+        else if (side === 2) { t = cellAt(k * INV, 1); beyond += across((k + 0.2) * INV, 1 + INV, (k + 0.8) * INV, 1 + INV, 0, EPS); }
+        else { t = cellAt(-INV, k * INV); beyond += across(-INV, (k + 0.2) * INV, -INV, (k + 0.8) * INV, EPS, 0); }
         if (t >= 0 && t < 4.5) even++;
       }
-      for (k = 1; k < 3; k++) {
-        if (side === 0) between += across(k * THIRD, -0.8 * THIRD, k * THIRD, -0.2 * THIRD, EPS, 0);
-        else if (side === 1) between += across(1 + 0.2 * THIRD, k * THIRD, 1 + 0.8 * THIRD, k * THIRD, 0, EPS);
-        else if (side === 2) between += across(k * THIRD, 1 + 0.2 * THIRD, k * THIRD, 1 + 0.8 * THIRD, EPS, 0);
-        else between += across(-0.8 * THIRD, k * THIRD, -0.2 * THIRD, k * THIRD, 0, EPS);
+      for (k = 1; k < GN; k++) {
+        if (side === 0) between += across(k * INV, -0.8 * INV, k * INV, -0.2 * INV, EPS, 0);
+        else if (side === 1) between += across(1 + 0.2 * INV, k * INV, 1 + 0.8 * INV, k * INV, 0, EPS);
+        else if (side === 2) between += across(k * INV, 1 + 0.2 * INV, k * INV, 1 + 0.8 * INV, EPS, 0);
+        else between += across(-0.8 * INV, k * INV, -0.2 * INV, k * INV, 0, EPS);
       }
-      if (even === 3 && beyond / 3 >= 0.6 && between / 2 >= 0.5) return true;     // NaN (off the picture) fails, as it should
+      if (even === GN && beyond / GN >= 0.6 && between / (GN - 1) >= 0.5) return true;     // NaN (off the picture) fails, as it should
     }
     return false;
   }
@@ -1836,9 +1903,10 @@ function CubeVision() {
 
   /*
    * Find the side. Returns {quad, score, sure, parts}; quad is null when nothing in the picture
-   * looks like a 3x3 grid. "sure" is false when the answer deserves a second look.
+   * looks like the grid of one side. "sure" is false when the answer deserves a second look.
    */
-  function find(img) {
+  function find(img, n) {
+    grid(n || 3);
     var P = planes(img, DET), keep = [], i, j, picked = [], best = null, r, parts = {}, minDim = Math.min(P.w, P.h);
     for (i = 0; i < ANGLES.length; i++) {
       scan(P, ANGLES[i], keep);
@@ -1901,11 +1969,12 @@ function CubeVision() {
     }
     return [Math.round(r), Math.round(g), Math.round(b), 36 * (1 - count / n)];
   }
-  // Nine [r, g, b, mixed] readings, row by row. Each is the middle value of a patch at the heart of its sticker;
-  // "mixed" says how uneven that patch was: a clean sticker is even, one half under a finger or a glint is not.
-  // The centre sticker often carries a maker's logo in its middle, so it is read from four strips along its
+  // One [r, g, b, mixed] reading for each sticker, row by row. Each is the middle value of a patch at the heart of
+  // its sticker; "mixed" says how uneven that patch was: a clean sticker is even, one half under a finger or a glint is not.
+  // The centre sticker of a 3x3 often carries a maker's logo in its middle, so it is read from four strips along its
   // sides instead, where a logo does not reach, taking the main colour found there.
-  function read(img, quad) {
+  function read(img, quad, n) {
+    n = n || 3;
     var w = img.width, h = img.height, d = img.data, q = [], i, j, a, b, k, out = [], rs, gs, bs;
     for (i = 0; i < 8; i += 2) q.push(quad[i] * w - 0.5, quad[i + 1] * h - 0.5);
     var m = mapper(q);
@@ -1914,9 +1983,9 @@ function CubeVision() {
       if (x < 0 || y < 0 || x >= w || y >= h) return;
       var o = (y * w + x) * 4; rs.push(d[o]); gs.push(d[o + 1]); bs.push(d[o + 2]);
     }
-    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
       rs = []; gs = []; bs = [];
-      if (i === 1 && j === 1) {
+      if (n === 3 && i === 1 && j === 1) {
         for (k = 0; k < 4; k++) for (a = 0; a < 10; a++) for (b = 0; b < 3; b++) {
           var along = 0.24 + 0.52 * (a + 0.5) / 10, across = 0.09 + 0.12 * (b + 0.5) / 3;
           if (k === 0) take((1 + along) / 3, (1 + across) / 3); else if (k === 1) take((2 - across) / 3, (1 + along) / 3);
@@ -1925,13 +1994,58 @@ function CubeVision() {
         out.push(rs.length ? dominant(rs, gs, bs) : [128, 128, 128, 36]);
         continue;
       }
-      for (a = 0; a < 7; a++) for (b = 0; b < 7; b++) take((j + 0.3 + 0.4 * (a + 0.5) / 7) / 3, (i + 0.3 + 0.4 * (b + 0.5) / 7) / 3);
+      for (a = 0; a < 7; a++) for (b = 0; b < 7; b++) take((j + 0.3 + 0.4 * (a + 0.5) / 7) / n, (i + 0.3 + 0.4 * (b + 0.5) / 7) / n);
       if (!rs.length) { out.push([128, 128, 128, 99]); continue; }
       var raw = [rs.slice(), gs.slice(), bs.slice()], mr = median(rs), mg = median(gs), mb = median(bs), dev = 0;
       for (a = 0; a < raw[0].length; a++) dev += Math.abs(raw[0][a] - mr) + Math.abs(raw[1][a] - mg) + Math.abs(raw[2][a] - mb);
-      out.push([mr, mg, mb, dev / (3 * raw[0].length)]);
+      out.push(n === 3 ? [mr, mg, mb, dev / (3 * raw[0].length)] : [mr, mg, mb, dev / (3 * raw[0].length), parted(i, j), j + 1 < n ? join(i, j, 0) : 0, i + 1 < n ? join(i, j, 1) : 0]);
     }
     return out;
+
+    // Is this cell one sticker, or two with a dark line between them? A cube caught half-way through a turn shows
+    // two of its sides at once, each squeezed, and a square laid over them can look like one side of a small cube.
+    // One sticker is one patch; a line that crosses the whole cell, dark between two brighter parts, is a join.
+    // A printed logo is dark too, but it stops short of the sticker's edges, so five lines of sight, spread from one
+    // edge of the cell to the other, must all see it.
+    // Returns how much darker the line is than the dimmer of its two sides (0 if there is no such line).
+    function light(u, v) {
+      var den = m[6] * u + m[7] * v + 1, x = Math.round((m[0] * u + m[1] * v + m[2]) / den), y = Math.round((m[3] * u + m[4] * v + m[5]) / den);
+      if (x < 0 || y < 0 || x >= w || y >= h) return -1;
+      var o = (y * w + x) * 4;
+      return Math.max(d[o], d[o + 1], d[o + 2]);                       // a sticker of any colour is bright in at least one of the three
+    }
+    // The other side of the same coin: between two stickers that are side by side there is a join, a dark gap or at
+    // least a seam. A square laid over half of a side cuts its stickers in two, and across such a cut there is nothing.
+    // Returns how much darker the join is than the dimmer of the two stickers, looking from the middle of this cell to
+    // the middle of the next one across (down = 0) or below (down = 1), on three lines of sight; the middle value counts.
+    function join(i, j, down) {
+      var got = [], lane, k2, t, s2, L = [], ends, mid;
+      for (lane = 0; lane < 3; lane++) {
+        s2 = 0.3 + 0.2 * lane; L.length = 0;
+        for (k2 = 0; k2 < 21; k2++) { t = 0.5 + k2 / 20; L.push(down ? light((j + s2) / n, (i + t) / n) : light((j + t) / n, (i + s2) / n)); }
+        ends = Math.min(Math.max(L[0], L[1], L[2], L[3]), Math.max(L[17], L[18], L[19], L[20]));
+        mid = 999; for (k2 = 6; k2 < 15; k2++) if (L[k2] >= 0 && L[k2] < mid) mid = L[k2];
+        got.push(mid < ends ? ends - mid : 0);
+      }
+      got.sort(byNumber);
+      return got[1];
+    }
+    function parted(i, j) {
+      var worst = 0, dir, lane, k2, t, s2, L = [], ends, mid, depth, least;
+      for (dir = 0; dir < 2; dir++) {
+        least = 999;
+        for (lane = 0; lane < 5; lane++) {
+          s2 = 0.2 + 0.15 * lane; L.length = 0;
+          for (k2 = 0; k2 < 19; k2++) { t = 0.1 + 0.8 * k2 / 18; L.push(dir ? light((j + s2) / n, (i + t) / n) : light((j + t) / n, (i + s2) / n)); }
+          ends = Math.min(Math.max(L[0], L[1], L[2], L[3]), Math.max(L[15], L[16], L[17], L[18]));
+          mid = 999; for (k2 = 5; k2 < 14; k2++) if (L[k2] >= 0 && L[k2] < mid) mid = L[k2];
+          depth = mid < 0.55 * ends ? ends - mid : 0;
+          if (depth < least) least = depth;
+        }
+        if (least > worst) worst = least;
+      }
+      return worst;
+    }
   }
   // The side straightened into an n x n picture (RGBA bytes).
   function flatten(img, quad, n) {
@@ -2283,17 +2397,452 @@ function CubeReader(E, Colors) {
 </script>
 <script>
 /*
+ * Cube Solver: the 2x2 cube
+ * Copyright (c) 2026 Sabarish Satish Kumar. All rights reserved.
+ *
+ * A 2x2 cube is eight corner pieces and nothing else. It has no centre stickers, so nothing on it says which
+ * colour belongs on which side: the cube is solved when every side is one colour, whichever way round it sits.
+ * This code therefore never assumes a colour scheme. It reads the scheme off the corners themselves.
+ *
+ * Solving is exact. One corner (down, back, left) is left where it is, so only the top, the right side and the
+ * front ever turn: the cube can be held still in one hand. With that corner fixed there are 3,674,160 positions,
+ * and every one of them can be solved in 11 turns or fewer. The answer given is always a shortest one.
+ *
+ * The same code runs in the app, in its Web Worker and under Node for the tests.
+ */
+function PocketEngine() {
+  'use strict';
+
+  /* ------------------------------------------------------------------ *
+   * 1. Geometry. 24 sticker places: sides U R F D L B, four per side, row by row as on the unfolded net.
+   *    Places are in units of one piece, counted from the middle of the cube (so each is at +0.5 or -0.5).
+   * ------------------------------------------------------------------ */
+  var NORMALS = [[0, 1, 0], [1, 0, 0], [0, 0, 1], [0, -1, 0], [-1, 0, 0], [0, 0, -1]];
+  function slotPos(i) {
+    var f = (i / 4) | 0, x = (i % 2) - 0.5, y = (((i % 4) / 2) | 0) - 0.5;
+    switch (f) {
+      case 0: return [x, 0.5, y];
+      case 1: return [0.5, -y, -x];
+      case 2: return [x, -y, 0.5];
+      case 3: return [x, -0.5, -y];
+      case 4: return [-0.5, -y, x];
+      default: return [-x, -y, -0.5];
+    }
+  }
+  function faceOf(n) {
+    for (var f = 0; f < 6; f++) if (NORMALS[f][0] === n[0] && NORMALS[f][1] === n[1] && NORMALS[f][2] === n[2]) return f;
+    return -1;
+  }
+  function keyOf(p, f) { return (p[0] + 0.5) + 2 * (p[1] + 0.5) + 4 * (p[2] + 0.5) + 8 * f; }
+  var slotOfKey = {};
+  (function () { for (var i = 0; i < 24; i++) slotOfKey[keyOf(slotPos(i), (i / 4) | 0)] = i; })();
+  // Quarter turn, clockwise when you look straight at the side whose outward direction is n.
+  function turnCW(v, n) {
+    var d = v[0] * n[0] + v[1] * n[1] + v[2] * n[2];
+    return [v[1] * n[2] - v[2] * n[1] + n[0] * d, v[2] * n[0] - v[0] * n[2] + n[1] * d, v[0] * n[1] - v[1] * n[0] + n[2] * d];
+  }
+  // src[j] = i means: after the turn, place j shows what place i showed before.
+  var FACE_TURN = [0, 1, 2, 3, 4, 5].map(function (f) {
+    var n = NORMALS[f], src = [], i, p;
+    for (i = 0; i < 24; i++) src.push(i);
+    for (i = 0; i < 24; i++) {
+      p = slotPos(i);
+      if (p[0] * n[0] + p[1] * n[1] + p[2] * n[2] !== 0.5) continue;
+      src[slotOfKey[keyOf(turnCW(p, n), faceOf(turnCW(NORMALS[(i / 4) | 0], n)))]] = i;
+    }
+    return src;
+  });
+  function permute(a, src) { var o = new Array(24), i; for (i = 0; i < 24; i++) o[i] = a[src[i]]; return o; }
+  // Moves are numbered side * 3 + power, as on the 3x3: power 0 = clockwise, 1 = half turn, 2 = counter-clockwise.
+  function applyMove(a, m) { var src = FACE_TURN[(m / 3) | 0], n = m % 3 + 1; while (n--) a = permute(a, src); return a; }
+  function applyMoves(a, moves) { for (var i = 0; i < moves.length; i++) a = applyMove(a, moves[i]); return a; }
+  function solvedStickers() { var a = new Array(24), i; for (i = 0; i < 24; i++) a[i] = (i / 4) | 0; return a; }
+  var LETTERS = 'URFDLB', MARK = ['', '2', "'"];
+  function moveName(m) { return LETTERS.charAt((m / 3) | 0) + MARK[m % 3]; }
+  function parseMoves(text) {
+    var out = [], parts = String(text).trim().split(/\s+/), i, f, s;
+    for (i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      f = LETTERS.indexOf(parts[i].charAt(0)); s = parts[i].slice(1);
+      if (f < 0) throw new Error('bad move ' + parts[i]);
+      out.push(f * 3 + (s === '2' ? 1 : s === "'" ? 2 : 0));
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 2. Pieces. Corners URF UFL ULB UBR DFR DLF DBL DRB; for each, its three sides going round clockwise as
+   *    seen from outside, top or bottom side first, and the three sticker places it covers in that order.
+   * ------------------------------------------------------------------ */
+  var CORNER_FACES = [[0, 1, 2], [0, 2, 4], [0, 4, 5], [0, 5, 1], [3, 2, 1], [3, 4, 2], [3, 5, 4], [3, 1, 5]];
+  var CORNER_SLOTS = CORNER_FACES.map(function (fs) {
+    var p = [0, 0, 0], k;
+    for (k = 0; k < 3; k++) { p[0] += NORMALS[fs[k]][0] / 2; p[1] += NORMALS[fs[k]][1] / 2; p[2] += NORMALS[fs[k]][2] / 2; }
+    return fs.map(function (f) { return slotOfKey[keyOf(p, f)]; });
+  });
+  var FIXED = 6;                                   // the corner that stays put: down, back, left
+  var FREE = [0, 1, 2, 3, 4, 5, 7];                // the seven places the other corners move among
+
+  // Read the pieces from stickers that hold side numbers. cp[i] = the piece in place i, co[i] = how it is twisted.
+  // A set of three stickers that is no real piece gives cp[i] = -1.
+  function parse(f) {
+    var cp = [], co = [], i, j, o, s, u, a, b, found;
+    for (i = 0; i < 8; i++) {
+      s = CORNER_SLOTS[i]; found = -1;
+      for (o = 0; o < 3; o++) if (f[s[o]] === 0 || f[s[o]] === 3) break;
+      if (o < 3) {
+        u = f[s[o]]; a = f[s[(o + 1) % 3]]; b = f[s[(o + 2) % 3]];
+        for (j = 0; j < 8; j++) if (CORNER_FACES[j][0] === u && CORNER_FACES[j][1] === a && CORNER_FACES[j][2] === b) { found = j; break; }
+      }
+      cp.push(found); co.push(o % 3);
+    }
+    return { cp: cp, co: co };
+  }
+  function toStickers(cp, co) {
+    var f = new Array(24), i, n;
+    for (i = 0; i < 8; i++) for (n = 0; n < 3; n++) f[CORNER_SLOTS[i][(n + co[i]) % 3]] = CORNER_FACES[cp[i]][n];
+    return f;
+  }
+  // A uniformly random cube that can really exist, held any way round.
+  function randomStickers(rnd) {
+    rnd = rnd || Math.random;
+    var cp = [0, 1, 2, 3, 4, 5, 6, 7], co = [], i, j, t, s = 0;
+    for (i = 7; i > 0; i--) { j = (rnd() * (i + 1)) | 0; t = cp[i]; cp[i] = cp[j]; cp[j] = t; }
+    for (i = 0; i < 7; i++) { co.push((rnd() * 3) | 0); s += co[i]; }
+    co.push((3 - s % 3) % 3);
+    return toStickers(cp, co);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 3. Is this a cube that can really exist?
+   *    The stickers hold any six colour numbers 0..5. Every way of saying "this colour is that side" is tried
+   *    (720 of them, a moment's work). A real cube fits 24 of them, one for each way of holding it; the one
+   *    that leaves the fixed corner solved is used. When none fits, the closest one says what is wrong.
+   * ------------------------------------------------------------------ */
+  var LABELS = (function () {
+    var out = [], p = [0, 1, 2, 3, 4, 5];
+    (function walk(at) {
+      if (at === 6) { out.push(p.slice()); return; }
+      for (var j = at; j < 6; j++) { var t = p[at]; p[at] = p[j]; p[j] = t; walk(at + 1); t = p[at]; p[at] = p[j]; p[j] = t; }
+    })(0);
+    return out;
+  })();
+  function check(st) {
+    var i, cnt = [0, 0, 0, 0, 0, 0];
+    for (i = 0; i < 24; i++) { if (!(st[i] >= 0 && st[i] < 6)) return { ok: false, code: 'incomplete' }; cnt[st[i]]++; }
+    for (i = 0; i < 6; i++) if (cnt[i] !== 4) return { ok: false, code: 'count', counts: cnt };
+    var best = null, f = new Array(24), k, lab, c, bad, dup, seen, tw, score;
+    for (k = 0; k < 720; k++) {
+      lab = LABELS[k];
+      for (i = 0; i < 24; i++) f[i] = lab[st[i]];
+      c = parse(f); bad = []; dup = []; seen = {}; tw = 0;
+      for (i = 0; i < 8; i++) {
+        if (c.cp[i] < 0) { bad.push(i); continue; }
+        if (seen[c.cp[i]] !== undefined) { if (dup.indexOf(seen[c.cp[i]]) < 0) dup.push(seen[c.cp[i]]); dup.push(i); }
+        seen[c.cp[i]] = i; tw += c.co[i];
+      }
+      // a real cube, held so that the fixed corner is already home
+      if (!bad.length && !dup.length && tw % 3 === 0 && c.cp[FIXED] === FIXED && c.co[FIXED] === 0) {
+        var solved = true;
+        for (i = 0; i < 8; i++) if (c.cp[i] !== i || c.co[i] !== 0) solved = false;
+        return { ok: true, faces: f.slice(), cp: c.cp, co: c.co, solved: solved, label: lab.slice() };
+      }
+      score = bad.length * 100 + dup.length * 10 + (tw % 3 ? 1 : 0);
+      if (score > 0 && (!best || score < best.score)) best = { score: score, bad: bad, dup: dup };
+    }
+    if (!best) return { ok: false, code: 'twist' };                 // cannot happen, but never leave without an answer
+    function pieces(list) { return list.map(function (s) { return { kind: 'corner', slot: s }; }); }
+    if (best.bad.length) return { ok: false, code: 'piece', pieces: pieces(best.bad) };
+    if (best.dup.length) return { ok: false, code: 'duplicate', pieces: pieces(best.dup) };
+    return { ok: false, code: 'twist' };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 4. Solving, in the fewest turns
+   *    A position is two numbers: which piece is where (one of 5040) and how the pieces are twisted (one of 729).
+   *    Every position within six turns of solved is listed once, with its distance. Any other position is at most
+   *    five turns away from one of those, so a short look ahead finds the shortest way home, and proves it.
+   * ------------------------------------------------------------------ */
+  var FACT = [1, 1, 2, 6, 24, 120, 720, 5040];
+  var permMove = null, oriMove = null, dist = null, HOME = 0, DEEP = 6;
+  function rank(p) {                               // p: the seven free pieces, numbered 0..6, in place order
+    var r = 0, i, j, c;
+    for (i = 0; i < 7; i++) { c = 0; for (j = i + 1; j < 7; j++) if (p[j] < p[i]) c++; r += c * FACT[6 - i]; }
+    return r;
+  }
+  function unrank(r) {
+    var pool = [0, 1, 2, 3, 4, 5, 6], p = [], i, k;
+    for (i = 0; i < 7; i++) { k = (r / FACT[6 - i]) | 0; r -= k * FACT[6 - i]; p.push(pool.splice(k, 1)[0]); }
+    return p;
+  }
+  function coords(cp, co) {
+    var p = [], o = 0, i;
+    for (i = 0; i < 7; i++) p.push(FREE.indexOf(cp[FREE[i]]));
+    for (i = 5; i >= 0; i--) o = o * 3 + co[FREE[i]];
+    return rank(p) * 729 + o;
+  }
+  function prepare() {
+    if (dist) return;
+    var MC = [], m, i, k, c, s, d, q;
+    for (m = 0; m < 9; m++) MC.push(parse(applyMove(solvedStickers(), m)));   // what each turn does to a solved cube
+    // turn m takes the piece in place MC[m].cp[i] to place i, twisting it by MC[m].co[i]
+    permMove = new Uint16Array(5040 * 9); oriMove = new Uint16Array(729 * 9);
+    for (i = 0; i < 5040; i++) {
+      var p = unrank(i);
+      for (m = 0; m < 9; m++) { q = []; for (k = 0; k < 7; k++) q.push(p[FREE.indexOf(MC[m].cp[FREE[k]])]); permMove[i * 9 + m] = rank(q); }
+    }
+    for (i = 0; i < 729; i++) {
+      var o = [], sum = 0, x = i;
+      for (k = 0; k < 6; k++) { o.push(x % 3); sum += x % 3; x = (x / 3) | 0; }
+      o.push((3 - sum % 3) % 3);
+      for (m = 0; m < 9; m++) {
+        c = 0;
+        for (k = 5; k >= 0; k--) c = c * 3 + (o[FREE.indexOf(MC[m].cp[FREE[k]])] + MC[m].co[FREE[k]]) % 3;
+        oriMove[i * 9 + m] = c;
+      }
+    }
+    HOME = coords([0, 1, 2, 3, 4, 5, 6, 7], [0, 0, 0, 0, 0, 0, 0, 0]);
+    dist = new Uint8Array(5040 * 729).fill(255);
+    var queue = new Int32Array(70000), head = 0, tail = 0;
+    dist[HOME] = 0; queue[tail++] = HOME;
+    while (head < tail) {
+      s = queue[head++]; d = dist[s];
+      if (d >= DEEP) continue;
+      for (m = 0; m < 9; m++) {
+        q = permMove[((s / 729) | 0) * 9 + m] * 729 + oriMove[(s % 729) * 9 + m];
+        if (dist[q] === 255) { dist[q] = d + 1; queue[tail++] = q; }
+      }
+    }
+  }
+  function step(s, m) { return permMove[((s / 729) | 0) * 9 + m] * 729 + oriMove[(s % 729) * 9 + m]; }
+  // The shortest way home from position s: a list of moves.
+  function shortest(s) {
+    prepare();
+    var path = [], best = 99, bestPath = null, k;
+    function down(at, left, last) {
+      if (left === 0) {
+        if (dist[at] !== 255 && path.length + dist[at] < best) { best = path.length + dist[at]; bestPath = path.slice(); bestPath.end = at; }
+        return;
+      }
+      for (var m = 0; m < 9; m++) {
+        if (((m / 3) | 0) === last) continue;
+        path.push(m); down(step(at, m), left - 1, (m / 3) | 0); path.pop();
+      }
+    }
+    for (k = 0; k <= 11 - DEEP && best > k + DEEP; k++) down(s, k, -1);
+    var out = bestPath.slice(), at = bestPath.end, m, q;
+    while (dist[at] > 0) {
+      for (m = 0; m < 9; m++) { q = step(at, m); if (dist[q] === dist[at] - 1) { out.push(m); at = q; break; } }
+    }
+    return out;
+  }
+  // stickers: 24 colour numbers. Returns {ok, moves} with a shortest solution, or the result of check() if the cube is not real.
+  function solve(st) {
+    var c = check(st);
+    if (!c.ok) return c;
+    var moves = c.solved ? [] : shortest(coords(c.cp, c.co)), after = applyMoves(st.slice(), moves), i;
+    for (i = 0; i < 24; i++) if (after[i] !== after[i - i % 4]) return { ok: false, code: 'bug' };   // never hand out a route that was not replayed
+    return { ok: true, moves: moves };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 5. The real cube that best matches uncertain readings (used when the stickers come from a camera).
+   *    cost[place * 6 + colour] says how poorly that sticker suits that colour; 0 is a perfect fit.
+   *    Six colours can sit on a cube in 30 different ways. For each, every arrangement of the eight corners
+   *    that obeys the one law of this cube (the twists add up) is considered, and the cheapest is returned.
+   * ------------------------------------------------------------------ */
+  var SCHEMES = (function () {
+    var out = [], d, ring, i, j, k;
+    for (d = 1; d < 6; d++) {
+      ring = [1, 2, 3, 4, 5].filter(function (x) { return x !== d; });
+      for (i = 1; i < 4; i++) for (j = 1; j < 4; j++) for (k = 1; k < 4; k++) {
+        if (i === j || j === k || i === k) continue;
+        out.push([0, ring[i], ring[0], d, ring[k], ring[j]]);            // top, right, front, bottom, left, back
+      }
+    }
+    return out;
+  })();
+  var BITS = (function () { var t = new Uint8Array(256), i; for (i = 1; i < 256; i++) t[i] = t[i >> 1] + (i & 1); return t; })();
+  // ban = [place, piece, twist]: one choice that is not allowed (used to look for the runner-up)
+  function fitScheme(cost, scheme, ban, want) {
+    var pc = new Float64Array(8 * 8 * 3), d = new Float64Array(256 * 3).fill(Infinity), from = new Int32Array(256 * 3), i, j, o, n, v, mask, t, cur, ns;
+    for (i = 0; i < 8; i++) for (j = 0; j < 8; j++) for (o = 0; o < 3; o++) {
+      v = 0;
+      for (n = 0; n < 3; n++) v += cost[CORNER_SLOTS[i][(n + o) % 3] * 6 + scheme[CORNER_FACES[j][n]]];
+      pc[(i * 8 + j) * 3 + o] = v;
+    }
+    d[0] = 0;
+    for (mask = 0; mask < 255; mask++) {
+      i = BITS[mask];
+      for (t = 0; t < 3; t++) {
+        cur = d[mask * 3 + t]; if (cur === Infinity) continue;
+        for (j = 0; j < 8; j++) {
+          if ((mask >> j) & 1) continue;
+          for (o = 0; o < 3; o++) {
+            if (ban && ban[0] === i && ban[1] === j && ban[2] === o) continue;
+            ns = (mask | (1 << j)) * 3 + (t + o) % 3; v = cur + pc[(i * 8 + j) * 3 + o];
+            if (v < d[ns]) { d[ns] = v; from[ns] = (mask * 3 + t) * 32 + j * 4 + o; }
+          }
+        }
+      }
+    }
+    var out = { cost: d[255 * 3] };
+    if (want && out.cost < Infinity) {
+      var cp = [], co = [], s = 255 * 3, x, f;
+      for (i = 7; i >= 0; i--) { x = from[s]; cp[i] = (x & 31) >> 2; co[i] = x & 3; s = x >> 5; }
+      f = toStickers(cp, co);
+      out.stickers = f.map(function (side) { return scheme[side]; }); out.cp = cp; out.co = co;
+    }
+    return out;
+  }
+  function fit(cost, wantNext) {
+    var best = null, bestAt = -1, second = Infinity, k, r, i;
+    for (k = 0; k < 30; k++) {
+      r = fitScheme(cost, SCHEMES[k], null, false);
+      if (!best || r.cost < best.cost) { if (best) second = Math.min(second, best.cost); best = r; bestAt = k; } else second = Math.min(second, r.cost);
+    }
+    best = fitScheme(cost, SCHEMES[bestAt], null, true);
+    var out = { cost: best.cost, stickers: best.stickers };
+    if (wantNext) {
+      // the runner-up: the best cube that differs from the winner somewhere
+      var next = null, nextScheme = -1, nextBan = null;
+      for (k = 0; k < 30; k++) {
+        if (k === bestAt) continue;
+        r = fitScheme(cost, SCHEMES[k], null, false);
+        if (!next || r.cost < next.cost) { next = r; nextScheme = k; nextBan = null; }
+      }
+      for (i = 0; i < 8; i++) {
+        var ban = [i, best.cp[i], best.co[i]];
+        r = fitScheme(cost, SCHEMES[bestAt], ban, false);
+        if (!next || r.cost < next.cost) { next = r; nextScheme = bestAt; nextBan = ban; }
+      }
+      if (next && next.cost < Infinity) { r = fitScheme(cost, SCHEMES[nextScheme], nextBan, true); out.next = { cost: r.cost, stickers: r.stickers }; }
+    }
+    return out;
+  }
+
+  return {
+    N: 2, COUNT: 24, NORMALS: NORMALS, FACE_TURN: FACE_TURN, CORNER_SLOTS: CORNER_SLOTS, CORNER_FACES: CORNER_FACES, EDGE_SLOTS: [],
+    slotPos: slotPos, applyMove: applyMove, applyMoves: applyMoves, solvedStickers: solvedStickers, randomStickers: randomStickers,
+    moveName: moveName, parseMoves: parseMoves, check: check, solve: solve, fit: fit,
+    _: { prepare: prepare, coords: coords, step: step, table: function () { prepare(); return { permMove: permMove, oriMove: oriMove, dist: dist, home: HOME }; }, parse: parse, SCHEMES: SCHEMES }
+  };
+}
+
+/*
+ * Putting six scanned sides of a 2x2 together.
+ *   assemble(sides, palette, seen)   sides: six lists of four [r, g, b, mixed] readings, row by row as the camera saw them,
+ *                                    in the order of the set motion; seen[s].cells says which sticker place each reading is.
+ * With no centre stickers there is nothing to say which side a loose photo shows, so a 2x2 is always read along
+ * the set motion, where every reading's place is known. What remains is to name the colours and to put right
+ * any sticker that was read wrongly, which the rules of the cube allow.
+ */
+function PocketReader(Pk, Colors) {
+  'use strict';
+  var CAP = 12, FLOOR = 30, MARGIN = 6, PARTED = 14, JOIN = 9;
+
+  function assemble(sides, palette, seen) {
+    var raw = new Array(24), s, i, k;
+    for (s = 0; s < 6; s++) for (i = 0; i < 4; i++) raw[seen[s].cells[i]] = sides[s][i];
+    var cl = Colors.classifyFree(raw, palette, 4);
+    if (!cl.ok) return { ok: false, code: 'alike', pair: cl.pair };
+
+    // how poorly every reading fits each of the six colours (0 = it is the nearest one)
+    var C = new Float64Array(144), D = new Float64Array(144), near = new Int8Array(24), lows = [];
+    for (s = 0; s < 24; s++) {
+      var low = Infinity;
+      for (k = 0; k < 6; k++) { D[s * 6 + k] = Math.pow(Colors.gapLab(cl.lab[s], cl.centre[k]), 2); if (D[s * 6 + k] < low) { low = D[s * 6 + k]; near[s] = k; } }
+      lows.push(low);
+    }
+    lows.sort(function (x, y) { return x - y; });
+    var scatter = 0;
+    for (s = 0; s < 20; s++) scatter += lows[s];                         // judged without the worst four
+    var scale = 2 * Math.max(FLOOR, 1.6 * scatter / 20);
+    function odd(x) { return -Math.log(Math.exp(-x) + Math.exp(-CAP)); }
+    for (s = 0; s < 24; s++) {
+      var mixed = raw[s][3], trust = mixed === undefined ? 1 : Math.max(0.2, Math.min(1, 1.5 - mixed / 12));
+      for (k = 0; k < 6; k++) C[s * 6 + k] = trust * (odd(D[s * 6 + k] / scale) - odd(D[s * 6 + near[s]] / scale));
+    }
+
+    var ids = Array.prototype.slice.call(near), hit, next = null;
+    if (Pk.check(ids).ok) hit = { cost: 0, stickers: ids };
+    else { var f = Pk.fit(C, true); hit = { cost: f.cost, stickers: f.stickers }; next = f.next || null; }
+    var changed = [], heavy = 0, doubt;
+    for (s = 0; s < 24; s++) if (hit.stickers[s] !== near[s]) { changed.push(s); if (C[s * 6 + hit.stickers[s]] >= 3) heavy++; }
+    doubt = changed.slice();
+    var sure = heavy <= 1 && changed.length <= 3;
+    if (sure && changed.length && next && next.cost < hit.cost + MARGIN) {
+      sure = false;
+      for (s = 0; s < 24; s++) if (next.stickers[s] !== hit.stickers[s] && doubt.indexOf(s) < 0) doubt.push(s);
+    }
+    if (heavy > 6) return { ok: false, code: 'nofit', worst: -1, guess: { stickers: hit.stickers.slice(), doubt: doubt } };
+    return { ok: true, stickers: hit.stickers.slice(), changed: changed, heavy: heavy, cost: hit.cost, sure: sure, doubt: doubt, others: [], route: 'followed' };
+  }
+
+  // Which sticker place each of the four picture cells shows at every step of the set motion (poses as for the 3x3).
+  function route(poses) {
+    function at(A, v) { return [A[0] * v[0] + A[1] * v[1] + A[2] * v[2], A[3] * v[0] + A[4] * v[1] + A[5] * v[2], A[6] * v[0] + A[7] * v[1] + A[8] * v[2]]; }
+    return poses.map(function (Q) {
+      var side = -1, cells = [], f, i, p;
+      for (f = 0; f < 6; f++) if (Math.round(at(Q, Pk.NORMALS[f])[2]) === 1) side = f;
+      for (i = side * 4; i < side * 4 + 4; i++) { p = at(Q, Pk.slotPos(i)); cells[(p[1] > 0 ? 0 : 1) * 2 + (p[0] > 0 ? 1 : 0)] = i; }
+      return { side: side, turn: 0, cells: cells };
+    });
+  }
+
+  // Scanning with the camera: should this look be taken as the next side? `cells` are the four readings of the square
+  // that was found. `views` holds what is known of the side scanned just before it: its readings as taken, then any
+  // later looks that were still that side (a glint comes and goes, so one side has more than one look); null or empty
+  // for the first side. `motion` is the move that should have come between the two sides ('up' or 'left'), and `away`
+  // says the camera has already seen the cube leave the last side. Returns what speaks against taking it:
+  //   'same'     this is still the side that was scanned last
+  //   'parted'   one of the four cells holds two stickers with a join between them: two sides are in view at once
+  //   'half'     across the middle of the square, one way or the other, there is no join and no change of colour:
+  //              it lies over two stickers cut in half, not over four
+  //   'between'  the row or column nearest the last side still shows the last side's own stickers: the turn is not finished
+  //   ''         nothing
+  // The last rule rests on the cube itself. The stickers either side of an edge belong to the same two pieces, and no
+  // piece carries a colour twice, so a true next side can never repeat across that edge what the last side showed there.
+  function matches(cells, view) {         // how many of the four stickers are the same colour in the same place
+    for (var i = 0, n = 0; i < 4; i++) if (Colors.gap(cells[i], view[i]) < 16) n++;
+    return n;
+  }
+  function gate(cells, views, motion, away) {
+    var last = views && views.length ? views[0] : null, i, v, n, clean;
+    for (v = 0; last && v < views.length; v++) {
+      // the same as one of those looks in every sticker that can be judged (one half under a finger or a glint is left out)
+      for (i = 0, n = 0, clean = 0; i < 4; i++) if (cells[i][3] <= 16) { clean++; if (Colors.gap(cells[i], views[v][i]) < 16) n++; }
+      if (clean >= 3 && n === clean) return 'same';
+      // or, while the cube has not been seen to move, the same but for one sticker: a glint or a fingertip has come or gone
+      if (v === 0 && !away && n >= 3) return 'same';
+    }
+    for (i = 0; i < 4; i++) if (cells[i][4] > PARTED) return 'parted';
+    function joined(a, b, dip) { return dip > Math.max(JOIN, 0.1 * Math.max(cells[a][0], cells[a][1], cells[a][2], cells[b][0], cells[b][1], cells[b][2])) || Colors.gap(cells[a], cells[b]) >= 16; }
+    if (!(joined(0, 1, cells[0][5]) || joined(2, 3, cells[2][5])) || !(joined(0, 2, cells[0][6]) || joined(1, 3, cells[1][6]))) return 'half';
+    if (!last) return '';
+    var pairs = motion === 'up' ? [[0, 2], [1, 3]] : [[0, 1], [2, 3]];  // rolled up: its bottom row would be on top here; turned left: its right column on the left
+    if (Colors.gap(cells[pairs[0][0]], last[pairs[0][1]]) < 16 && Colors.gap(cells[pairs[1][0]], last[pairs[1][1]]) < 16) return 'between';
+    return '';
+  }
+
+  return { assemble: assemble, route: route, gate: gate, matches: matches };
+}
+</script>
+<script>
+/*
  * Cube Solver app
  * Copyright (c) 2026 Sabarish Satish Kumar. All rights reserved.
  *
- * One screen. Six photos of a cube go in; the cube appears, piece by piece, as they are read; then a
- * solution you step through. No libraries, no network requests. Finding the cube in a photo, fitting the
- * sides together and solving all run in a Web Worker, so the screen never waits for them.
+ * One screen. Six sides of a cube go in, scanned or as photos; the cube appears, piece by piece, as they are
+ * read; then a solution you step through. No libraries, no network requests. Finding the cube in a picture,
+ * fitting the sides together and solving all run in a Web Worker, so the screen never waits for them.
+ * Two puzzles so far: the 3x3 and the 2x2. Everything that depends on which one is in hand reads it from P.
  */
 (function () {
   'use strict';
 
   var E = CubeEngine();            // geometry, checks and random cubes. The heavy tables are built in the worker.
+  var Pk = PocketEngine();         // the 2x2: its own geometry and checks, and a solver that always finds a shortest answer
   var Colors = CubeColors();
   var Vision = CubeVision();
   var $ = function (id) { return document.getElementById(id); };
@@ -2333,6 +2882,15 @@ function CubeReader(E, Colors) {
   var SPEEDS = [{ label: 'Slow', ms: 640 }, { label: 'Normal', ms: 370 }, { label: 'Fast', ms: 200 }];
   var HOME = { yaw: -0.62, pitch: 0.46 };
   var EXAMPLE = "L D2 F' L2 U' F2 R' F2 L B R2 B' R2 B U2 F' D2";
+  var EXAMPLE2 = "F R' U2 F2 R U' F' U2 R'";
+  // The puzzles the app knows. n stickers along an edge. In the picture one piece is 3/n wide (`cell`), so every
+  // cube fills the same space. `per` is how many stickers each colour has; `arrow` makes the move arrow a little
+  // bolder where the stickers are bigger. Each puzzle's drawing data (geo) and scanning route are added further down.
+  var PUZZLES = {
+    3: { id: 3, n: 3, nn: 9, count: 54, per: 9, word: 'nine', cell: 1, arrow: 1, E: E, name: '3\u00d73' },
+    2: { id: 2, n: 2, nn: 4, count: 24, per: 4, word: 'four', cell: 1.5, arrow: 1.2, E: Pk, name: '2\u00d72' }
+  };
+  var P = PUZZLES[3];
   var KEY = 'cube-solver.v2';
   var WORK = 640;                  // photos are read from a copy this many pixels on the longest side
   var ICE = '169,237,255';
@@ -2344,7 +2902,7 @@ function CubeReader(E, Colors) {
    * ------------------------------------------------------------------ */
   var S = {
     mode: 'home',          // 'home' (photos), 'edit' (by hand) or 'solve'
-    stickers: [],          // 54 colour indexes, -1 = not painted yet
+    stickers: [],          // one colour index for each sticker of the puzzle in hand, -1 = not painted yet
     paint: 0,              // colour selected in the tray
     example: false,        // the cube on screen is the built-in example
     marks: [],             // stickers to outline: doubtful readings, or the pieces that failed a check
@@ -2359,10 +2917,10 @@ function CubeReader(E, Colors) {
 
   function blankCube() {
     var a = [], i;
-    for (i = 0; i < 54; i++) a.push(i % 9 === 4 ? (i / 9) | 0 : -1);
+    for (i = 0; i < P.count; i++) a.push(P.n === 3 && i % 9 === 4 ? (i / 9) | 0 : -1);   // a 3x3 starts with its centres; a 2x2 has none
     return a;
   }
-  function exampleCube() { return E.applyMoves(E.solvedStickers(), E.parseMoves(EXAMPLE)); }
+  function exampleCube() { return P.E.applyMoves(P.E.solvedStickers(), P.E.parseMoves(P.n === 3 ? EXAMPLE : EXAMPLE2)); }
 
   var store = {
     load: function () { try { return JSON.parse(window.localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } },
@@ -2372,51 +2930,67 @@ function CubeReader(E, Colors) {
   // What is worth keeping: a cube being entered by hand or solved, and the settings. Photos are never kept.
   function kept() {
     var keep = S.mode === 'solve' && S.start ? S.start : S.mode === 'edit' ? S.stickers : null;
-    return { stickers: keep ? keep.slice() : null, example: S.example, letters: S.letters, speed: S.speed };
+    return { puzzle: P.id, stickers: keep ? keep.slice() : null, example: S.example, letters: S.letters, speed: S.speed };
+  }
+  // A kept cube is good if it has a colour (or "not painted") for every sticker of the puzzle it says it is.
+  function goodCube(o) {
+    return !!o && Array.isArray(o.stickers) && o.stickers.length === PUZZLES[o.puzzle === 2 ? 2 : 3].count &&
+      o.stickers.every(function (v) { return v === (v | 0) && v >= -1 && v <= 5; });
   }
   function save() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () { store.save(kept()); }, 250);
   }
   (function restore() {
-    var o = store.load(), good = o && Array.isArray(o.stickers) && o.stickers.length === 54 &&
-      o.stickers.every(function (v) { return v === (v | 0) && v >= -1 && v <= 5; });
+    var o = store.load();
+    if (o && o.puzzle === 2) P = PUZZLES[2];              // the puzzle that was in hand last time
     S.stickers = blankCube();
-    if (good) resume = { stickers: o.stickers.slice(), example: !!o.example };
+    if (goodCube(o)) resume = { stickers: o.stickers.slice(), example: !!o.example };
     if (o) { S.letters = !!o.letters; if (o.speed === 0 || o.speed === 1 || o.speed === 2) S.speed = o.speed; }
   })();
 
   /* ------------------------------------------------------------------ *
-   * The worker: finds the cube in a photo, fits six sides together, and solves.
+   * The worker: finds the cube in a picture, fits six sides together, and solves.
    * Where a worker cannot be started, the same code runs here in small slices.
+   * A message for the 2x2 says so (puzzle: 2); its solver answers at once, with a shortest solution.
    * ------------------------------------------------------------------ */
   function makeHost(onMsg) {
-    var worker = null, handle = null, lastSolve = null, kind = 'worker', reader = null, pending = [];
-    function extra(m) {                     // the two photo jobs, done on this thread
+    var worker = null, handle = null, lastSolve = null, kind = 'worker', reader = null, reader2 = null, pending = [];
+    function extra(m) {                     // the photo jobs and the 2x2, done on this thread
       setTimeout(function () {
         if (m.type === 'find') {
-          var r = Vision.find({ width: m.width, height: m.height, data: new Uint8ClampedArray(m.data) });
+          var r = Vision.find({ width: m.width, height: m.height, data: new Uint8ClampedArray(m.data) }, m.n || 3);
           onMsg({ type: 'found', id: m.id, quad: r.quad, sure: r.sure });
-        } else {
+        } else if (m.type === 'assemble' && m.puzzle === 2) {
+          reader2 = reader2 || PocketReader(Pk, Colors);
+          onMsg({ type: 'assembled', id: m.id, result: reader2.assemble(m.sides, m.palette, m.seen) });
+        } else if (m.type === 'assemble') {
           reader = reader || CubeReader(E, Colors);
           onMsg({ type: 'assembled', id: m.id, result: reader.assemble(m.sides, m.palette, m.hint) });
+        } else if (m.type === 'solve') {
+          var s = Pk.solve(m.stickers), moves = s.ok ? s.moves : [];
+          onMsg({ type: 'solution', id: m.id, moves: moves });
+          onMsg({ type: 'settled', id: m.id, moves: moves, proven: true, finished: true });
         }
       }, 0);
     }
+    function local(m) { if (m.puzzle === 2) { if (m.type === 'solve') extra(m); } else handle(m); }   // "stop" and "more" mean nothing to the 2x2
     function inline() {
       kind = 'inline';
       handle = CubeEngineRunner(CubeEngine, function (m) { setTimeout(function () { onMsg(m); }, 0); },
         { slice: 7, defer: function (fn) { setTimeout(fn, 0); } });
-      if (lastSolve) handle(lastSolve);
+      if (lastSolve) local(lastSolve);
       pending.forEach(extra); pending = [];
     }
     try {
-      var src = CubeEngine.toString() + '\n' + CubeEngineRunner.toString() + '\n' + CubeColors.toString() + '\n' + CubeVision.toString() + '\n' + CubeReader.toString() + '\n' +
-        '(function(){var ch=new MessageChannel(),cb=null,V=null,R=null;ch.port1.onmessage=function(){var f=cb;cb=null;if(f)f();};' +
+      var src = [CubeEngine, CubeEngineRunner, CubeColors, CubeVision, CubeReader, PocketEngine, PocketReader].map(function (f) { return f.toString(); }).join('\n') + '\n' +
+        '(function(){var ch=new MessageChannel(),cb=null,V=null,R=null,K=null,KR=null;ch.port1.onmessage=function(){var f=cb;cb=null;if(f)f();};' +
         'var handle=CubeEngineRunner(CubeEngine,function(m){self.postMessage(m);},{slice:24,defer:function(fn){cb=fn;ch.port2.postMessage(0);}});' +
         'self.onmessage=function(e){var m=e.data;' +
-        'if(m.type==="find"){V=V||CubeVision();var r=V.find({width:m.width,height:m.height,data:new Uint8ClampedArray(m.data)});self.postMessage({type:"found",id:m.id,quad:r.quad,sure:r.sure});}' +
+        'if(m.type==="find"){V=V||CubeVision();var r=V.find({width:m.width,height:m.height,data:new Uint8ClampedArray(m.data)},m.n||3);self.postMessage({type:"found",id:m.id,quad:r.quad,sure:r.sure});}' +
+        'else if(m.type==="assemble"&&m.puzzle===2){K=K||PocketEngine();KR=KR||PocketReader(K,CubeColors());self.postMessage({type:"assembled",id:m.id,result:KR.assemble(m.sides,m.palette,m.seen)});}' +
         'else if(m.type==="assemble"){R=R||CubeReader(CubeEngine(),CubeColors());self.postMessage({type:"assembled",id:m.id,result:R.assemble(m.sides,m.palette,m.hint)});}' +
+        'else if(m.puzzle===2){if(m.type==="solve"){K=K||PocketEngine();var s=K.solve(m.stickers),mv=s.ok?s.moves:[];self.postMessage({type:"solution",id:m.id,moves:mv});self.postMessage({type:"settled",id:m.id,moves:mv,proven:true,finished:true});}}' +
         'else handle(m);};})();';
       worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
       worker.onmessage = function (e) { var m = e.data; if (m.type === 'found' || m.type === 'assembled') pending = pending.filter(function (p) { return p.id !== m.id || p.type !== (m.type === 'found' ? 'find' : 'assemble'); }); onMsg(m); };
@@ -2426,7 +3000,7 @@ function CubeReader(E, Colors) {
       post: function (m) {
         if (m.type === 'solve') lastSolve = m;
         if (m.type === 'find' || m.type === 'assemble') { if (worker) { pending.push(m); worker.postMessage(m); } else extra(m); return; }
-        if (worker) worker.postMessage(m); else handle(m);
+        if (worker) worker.postMessage(m); else local(m);
       },
       kind: function () { return kind; }
     };
@@ -2447,28 +3021,35 @@ function CubeReader(E, Colors) {
   var shadeCache = {}, hits = [], px = [0, 0, 0, 0], py = [0, 0, 0, 0];
   var turn = null, tween = null, raf = 0, lastFrame = 0, spinHold = 0;
   // the projection: what each sticker place shows before the cube is solid (null = empty), and when it appeared
-  var G = { rgb: new Array(54).fill(null), born: new Float64Array(54), solid: 0, target: 0 };
+  // (these two are as long as the biggest puzzle; a smaller one uses the front of them)
+  var G = { rgb: new Array(54).fill(null), born: new Float64Array(54), solid: 0, target: 0, swapped: 0 };
 
-  var GEO = (function () {
-    var corners = new Float32Array(54 * 12), centre = new Float32Array(54 * 3), face = new Int8Array(54);
-    var layer = [], rest = [], all = [], i, f, k, n, p;
+  // Where every sticker of a puzzle sits in the picture. The cube always spans -1.5 to 1.5, whatever its size.
+  // `cut` is how far from the middle the plane lies that parts a turning outer layer from the rest.
+  function makeGeo(Eng, n) {
+    var count = 6 * n * n, cell = 3 / n, half = HALF * cell, reach = (n - 1) / 2;
+    var corners = new Float32Array(count * 12), centre = new Float32Array(count * 3), face = new Int8Array(count);
+    var layer = [], rest = [], all = [], i, f, k, nm, p;
     var sg = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
-    for (i = 0; i < 54; i++) {
-      f = (i / 9) | 0; n = E.NORMALS[f]; p = E.slotPos(i);
-      var a = n[0] !== 0 ? 0 : n[1] !== 0 ? 1 : 2, b = (a + 1) % 3, c = (a + 2) % 3;
-      var ctr = [p[0] + n[0] * 0.5, p[1] + n[1] * 0.5, p[2] + n[2] * 0.5];
+    for (i = 0; i < count; i++) {
+      f = (i / (n * n)) | 0; nm = Eng.NORMALS[f]; p = Eng.slotPos(i);
+      var a = nm[0] !== 0 ? 0 : nm[1] !== 0 ? 1 : 2, b = (a + 1) % 3, c = (a + 2) % 3;
+      var ctr = [p[0] * cell, p[1] * cell, p[2] * cell];
+      ctr[a] = nm[a] * 1.5;                                             // on the outside of the cube
       face[i] = f; centre.set(ctr, i * 3); all.push(i);
       for (k = 0; k < 4; k++) {
-        var q = ctr.slice(); q[b] += sg[k][0] * HALF; q[c] += sg[k][1] * HALF;
+        var q = ctr.slice(); q[b] += sg[k][0] * half; q[c] += sg[k][1] * half;
         corners.set(q, i * 12 + k * 3);
       }
     }
     for (f = 0; f < 6; f++) {
-      layer.push([]); rest.push([]); n = E.NORMALS[f];
-      for (i = 0; i < 54; i++) { p = E.slotPos(i); (p[0] * n[0] + p[1] * n[1] + p[2] * n[2] === 1 ? layer[f] : rest[f]).push(i); }
+      layer.push([]); rest.push([]); nm = Eng.NORMALS[f];
+      for (i = 0; i < count; i++) { p = Eng.slotPos(i); (p[0] * nm[0] + p[1] * nm[1] + p[2] * nm[2] === reach ? layer[f] : rest[f]).push(i); }
     }
-    return { corners: corners, centre: centre, face: face, layer: layer, rest: rest, all: all };
-  })();
+    return { corners: corners, centre: centre, face: face, layer: layer, rest: rest, all: all, cut: 1.5 - cell };
+  }
+  PUZZLES[3].geo = makeGeo(E, 3); PUZZLES[2].geo = makeGeo(Pk, 2);
+  var GEO = P.geo;                 // the puzzle in hand
 
   function viewMatrix(yaw, pitch) {
     var cb = Math.cos(yaw), sb = Math.sin(yaw), ca = Math.cos(pitch), sa = Math.sin(pitch);
@@ -2585,7 +3166,7 @@ function CubeReader(E, Colors) {
       f = order[k]; n = E.NORMALS[f];
       var front = depth[f] * DIST > 1.5;
       var lit = 0.86 + 0.14 * Math.max(0, (M[0] * n[0] + M[1] * n[1] + M[2] * n[2]) * LX + (M[3] * n[0] + M[4] * n[1] + M[5] * n[2]) * LY + depth[f] * LZ);
-      for (i = f * 9; i < f * 9 + 9; i++) {
+      for (i = f * P.nn; i < (f + 1) * P.nn; i++) {
         o = i * 12;
         for (j = 0; j < 4; j++) project(M, C[o + j * 3], C[o + j * 3 + 1], C[o + j * 3 + 2], j);
         roundedQuad();
@@ -2630,10 +3211,10 @@ function CubeReader(E, Colors) {
   function drawSolid(M) {
     if (!turn) { drawBlock(M, LO, HI, GEO.all, S.mode === 'edit'); return; }
     var n = E.NORMALS[turn.face], a = turn.face % 3 === 0 ? 1 : turn.face % 3 === 1 ? 0 : 2;
-    var loS = LO.slice(), hiS = HI.slice(), loB = LO.slice(), hiB = HI.slice();
-    if (turn.face < 3) { loS[a] = 0.5; hiB[a] = 0.5; } else { hiS[a] = -0.5; loB[a] = -0.5; }
+    var loS = LO.slice(), hiS = HI.slice(), loB = LO.slice(), hiB = HI.slice(), cut = GEO.cut;
+    if (turn.face < 3) { loS[a] = cut; hiB[a] = cut; } else { hiS[a] = -cut; loB[a] = -cut; }
     var MS = mulM(M, axisMatrix(n, turn.cur));
-    var layerInFront = DIST * (M[6] * n[0] + M[7] * n[1] + M[8] * n[2]) > 0.5;
+    var layerInFront = DIST * (M[6] * n[0] + M[7] * n[1] + M[8] * n[2]) > cut;
     if (layerInFront) { drawBlock(M, loB, hiB, GEO.rest[turn.face], false); drawBlock(MS, loS, hiS, GEO.layer[turn.face], false); }
     else { drawBlock(MS, loS, hiS, GEO.layer[turn.face], false); drawBlock(M, loB, hiB, GEO.rest[turn.face], false); }
   }
@@ -2663,7 +3244,8 @@ function CubeReader(E, Colors) {
     if (best.kind === 'along') {
       var d = cross(s, n);                                                         // the way that row or column goes in a clockwise turn
       best.dir = pw === 2 ? [-d[0], -d[1], -d[2]] : d;
-      best.mid = [1.5 * s[0] + n[0], 1.5 * s[1] + n[1], 1.5 * s[2] + n[2]];
+      var in1 = 1.5 - P.cell / 2;                                                  // the middle of the layer that turns
+      best.mid = [1.5 * s[0] + n[0] * in1, 1.5 * s[1] + n[1] * in1, 1.5 * s[2] + n[2] * in1];
     } else {
       // "across" as it lies on that face from where you are looking, so that the arrowhead finishes at the bottom
       var same = keep && keep.kind === 'round' && keep.face === best.face, u = null, ux = -9, k, q, x;
@@ -2749,9 +3331,9 @@ function CubeReader(E, Colors) {
     var shape = arrowShape(at, 1 - Math.pow(1 - grow, 3)), line = shape.line.map(function (p) { return spot(M, p); });
     var end = shape.line[shape.line.length - 1], t3 = shape.tan;
     var depth = DIST / (DIST - (M[6] * end[0] + M[7] * end[1] + M[8] * end[2])) * V.unit;
-    var head = arrowHead(line[line.length - 1], spot(M, [end[0] + t3[0] * 0.3, end[1] + t3[1] * 0.3, end[2] + t3[2] * 0.3]), depth);
+    var head = arrowHead(line[line.length - 1], spot(M, [end[0] + t3[0] * 0.3, end[1] + t3[1] * 0.3, end[2] + t3[2] * 0.3]), depth * P.arrow);
     g.globalAlpha = Math.min(1, 0.25 + grow * 3);
-    paintArrow(g, line, head, V.unit * 0.105, at.twice ? spot(M, at.mid) : null);
+    paintArrow(g, line, head, V.unit * 0.105 * P.arrow, at.twice ? spot(M, at.mid) : null);
     g.globalAlpha = 1;
     return grow < 1;
   }
@@ -2766,7 +3348,14 @@ function CubeReader(E, Colors) {
     var M = viewMatrix(V.yaw, V.pitch);
     drawPad(M);
     hits.length = 0;
-    if (G.solid < 1) { g.globalAlpha = 1 - G.solid; busy = drawGhost(M, now || performance.now()); g.globalAlpha = 1; }
+    if (G.solid < 1) {
+      // a puzzle just picked comes up out of the dark, so the change of shape is seen
+      var t = now || performance.now(), up = calm || !G.swapped ? 1 : clamp((t - G.swapped) / 320, 0, 1);
+      g.globalAlpha = (1 - G.solid) * (0.12 + 0.88 * ease(up));
+      busy = drawGhost(M, t);
+      g.globalAlpha = 1;
+      if (up < 1) busy = true; else G.swapped = 0;
+    }
     if (G.solid > 0) { g.globalAlpha = G.solid; drawSolid(M); g.globalAlpha = 1; }
     if (drawArrow(M, now || performance.now())) busy = true;
     return busy;
@@ -2826,7 +3415,7 @@ function CubeReader(E, Colors) {
     if (!turn) return;
     var t = turn;
     turn = null;
-    S.stickers = E.applyMove(S.stickers, t.move);
+    S.stickers = P.E.applyMove(S.stickers, t.move);
     if (t.done) t.done();
   }
 
@@ -2846,7 +3435,8 @@ function CubeReader(E, Colors) {
     if (S.mode === 'edit') {
       S.side = facing();
       $('sideText').textContent = SIDES[S.side];
-      var c = S.stickers[S.side * 9 + 4];
+      var c = P.n === 3 ? S.stickers[S.side * 9 + 4] : -1;               // a 2x2 has no centre to name a side by
+      $('sideDot').hidden = P.n !== 3;
       $('sideDot').style.setProperty('--c', c >= 0 ? 'rgb(' + PALETTE[c].rgb.join(',') + ')' : '');
     } else if (S.mode === 'solve') {
       var dy = Math.atan2(Math.sin(V.yaw - HOME.yaw), Math.cos(V.yaw - HOME.yaw));
@@ -2961,8 +3551,10 @@ function CubeReader(E, Colors) {
 
   /* ------------------------------------------------------------------ *
    * Photos
-   * Each photo goes: opened and shrunk here, the side found by the worker, its nine colours read here.
+   * Each photo goes: opened and shrunk here, the side found by the worker, its colours read here.
    * With six in, the worker fits them together. Nothing leaves the device and nothing is kept.
+   * A 2x2 has no centre stickers to say which side a loose photo shows, so its six sides only ever come
+   * from a scan along the set motion (further down), where every side's place is known.
    * ------------------------------------------------------------------ */
   var shots = [null, null, null, null, null, null];   // {key, state: 'reading' | 'ok' | 'lost', img, quad, cells}
   var shotEls = [], shotKey = 0, queue = [], loading = false, replaceAt = -1;
@@ -2975,6 +3567,7 @@ function CubeReader(E, Colors) {
       b.appendChild(c);
       b.addEventListener('click', function () {
         if (shots[at] && shots[at].img && shots[at].state !== 'reading') openFix(at);
+        else if (!shots[at] && P.n !== 3) openScan();
         else if (!shots[at]) { replaceAt = -1; $('filePick').click(); }
       });
       $('shots').appendChild(b);
@@ -3017,6 +3610,7 @@ function CubeReader(E, Colors) {
     var files = Array.prototype.filter.call(list || [], function (f) { return !f.type || /^image\//.test(f.type); });
     if (!files.length) { if (list && list.length) say('That file is not a picture.'); return; }
     if (S.mode !== 'home') return;
+    if (P.n !== 3) { say('A ' + P.name + ' is read with Scan cube, one side after another.'); return; }
     files.forEach(function (f, i) { queue.push({ file: f, at: i === 0 ? replaceAt : -1 }); });
     replaceAt = -1;
     hush(); pump();
@@ -3060,10 +3654,10 @@ function CubeReader(E, Colors) {
     if (shot.state === 'lost' && $('fix').hidden && S.mode === 'home') openFix(at);
     else fitSides();
   }
-  // The nine colours of one photo, and its little picture for the row of six.
+  // The colours of one photo, and its little picture for the row of six.
   function readShot(at) {
     var shot = shots[at], n = 84, c = shotEls[at].firstChild;
-    shot.cells = Vision.read(shot.img, shot.quad);
+    shot.cells = Vision.read(shot.img, shot.quad, P.n);
     var flat = Vision.flatten(shot.img, shot.quad, n);
     c.getContext('2d').putImageData(new ImageData(flat, n, n), 0, 0);
     c.hidden = false;
@@ -3075,22 +3669,23 @@ function CubeReader(E, Colors) {
     G.target = S.mode === 'home' ? 0 : 1;
     invalidate();
   }
-  // Show the sides read so far on the projection. Until all six are in, a side sits where its centre colour suggests.
+  // Show the sides read so far on the projection. On a 3x3, until all six are in, a side sits where its centre
+  // colour suggests. On a 2x2 the sides come from the scan, so each one sits where the set motion put it.
   function showSides() {
     var rgb = new Array(54).fill(null), have = [], i, p, now = performance.now();
-    for (i = 0; i < 6; i++) if (shots[i] && shots[i].cells) have.push(i);
-    var names = Colors.nameCentres(have.map(function (k) { return shots[k].cells[4]; }), PALETTE_RGB);
+    for (i = 0; i < 6; i++) if (shots[i] && shots[i].cells && shots[i].cells.length === P.nn) have.push(i);
+    var names = P.n === 3 ? Colors.nameCentres(have.map(function (k) { return shots[k].cells[4]; }), PALETTE_RGB) : null;
     have.forEach(function (k, j) {
-      for (p = 0; p < 9; p++) {
+      for (p = 0; p < P.nn; p++) {
         var c = shots[k].cells[p];
-        rgb[names[j] * 9 + p] = [clamp(c[0] * 1.12 + 6, 0, 255), clamp(c[1] * 1.12 + 6, 0, 255), clamp(c[2] * 1.12 + 6, 0, 255)];
+        rgb[names ? names[j] * 9 + p : P.route.seen[k].cells[p]] = [clamp(c[0] * 1.12 + 6, 0, 255), clamp(c[1] * 1.12 + 6, 0, 255), clamp(c[2] * 1.12 + 6, 0, 255)];
       }
     });
     for (i = 0; i < 54; i++) {
       var was = G.rgb[i], is = rgb[i];
       if (is && (!was || Math.abs(was[0] - is[0]) + Math.abs(was[1] - is[1]) + Math.abs(was[2] - is[2]) > 24)) {
-        p = i % 9;                                                      // the centre first, then outwards
-        G.born[i] = now + (p === 4 ? 0 : (p % 2 ? 70 : 140));
+        p = i % P.nn;                                                   // on a 3x3 the centre first, then outwards
+        G.born[i] = now + (P.n !== 3 ? p * 45 : p === 4 ? 0 : (p % 2 ? 70 : 140));
       }
       G.rgb[i] = is;
     }
@@ -3101,8 +3696,9 @@ function CubeReader(E, Colors) {
     if (count() < 6 || loading || queue.length || !$('fix').hidden || scan.on) return;
     for (i = 0; i < 6; i++) if (shots[i].state !== 'ok') return;
     asmBusy = true; asm = null; flagged = [];
-    host.post({ type: 'assemble', id: ++asmJob, sides: shots.map(function (s) { return s.cells; }), palette: PALETTE_RGB,
+    if (P.n === 3) host.post({ type: 'assemble', id: ++asmJob, sides: shots.map(function (s) { return s.cells; }), palette: PALETTE_RGB,
       hint: routed ? ROUTE.seen.map(function (s) { return { side: s.side, turn: s.turn }; }) : null });
+    else host.post({ type: 'assemble', puzzle: P.id, id: ++asmJob, sides: shots.map(function (s) { return s.cells; }), palette: PALETTE_RGB, seen: P.route.seen });
     refreshHome();
   }
   function onAssembled(m) {
@@ -3131,7 +3727,7 @@ function CubeReader(E, Colors) {
     if (!r || !r.ok) return;
     if (r.sure) {
       S.stickers = r.stickers.slice(); S.marks = [];
-      var ids = readCube(true), chk = ids ? E.check(ids) : null;
+      var ids = readCube(true), chk = ids ? P.E.check(ids) : null;
       if (!chk || !chk.ok) { openEdit(r.stickers, r.doubt); return; }
       if (chk.solved) { say('This cube is already solved.'); refreshHome(); return; }
       enterSolve(ids);
@@ -3148,7 +3744,7 @@ function CubeReader(E, Colors) {
   }
 
   function refreshHome() {
-    var n = count(), i, firstFree = shots.indexOf(null), title, sub, full = n === 6 && firstFree < 0;
+    var n = count(), i, firstFree = shots.indexOf(null), title, sub, full = n === 6 && firstFree < 0, three = P.n === 3;
     for (i = 0; i < 6; i++) {
       var s = shots[i], el = shotEls[i];
       el.className = 'shot' + (s && s.state === 'reading' ? ' is-reading' : s && s.cells ? ' is-read' : '') +
@@ -3157,18 +3753,21 @@ function CubeReader(E, Colors) {
       el.setAttribute('aria-label', 'Photo ' + (i + 1) + ': ' + (!s ? 'empty. Add a photo.' : s.state === 'reading' ? 'being read' : s.state === 'lost' ? 'cube not found. Open to set the corners.' : 'read. Open to check or replace.'));
     }
     $('homeCount').innerHTML = n ? n + '<small>/6</small>' : '';
-    if (!n && !loading) { title = 'Scan your cube'; sub = 'The app shows you how to turn the cube from one side to the next. Or choose six photos, one of each side.'; }
-    else if (!full) { title = n === 5 ? 'One side to go' : (6 - n) + ' sides to go'; sub = 'Choose photos of the sides that are missing, or scan again from the start. Tap a side to check it.'; }
+    if (!n && !loading) { title = 'Scan your cube'; sub = 'The app shows you how to turn the cube from one side to the next.' + (three ? ' Or choose six photos, one of each side.' : ''); }
+    else if (!full) { title = n === 5 ? 'One side to go' : (6 - n) + ' sides to go'; sub = three ? 'Choose photos of the sides that are missing, or scan again from the start. Tap a side to check it.' : 'Scan the cube again from the start.'; }
     else if (asmBusy) { title = 'Fitting the sides together'; sub = 'Working out which side is which, and which way up each one was.'; }
     else if (asm && asm.ok && asm.sure) { title = 'Your cube is ready'; sub = routed ? 'Read from your scan.' : 'Read from your six photos.'; }
     else if (asm && asm.ok) { title = 'Check your cube'; sub = matches.length > 1 ? 'These photos fit more than one cube. Compare the picture with yours before solving.' : 'A few stickers were hard to read. Compare them with your cube before solving.'; }
     else if (asm && asm.code === 'twice') { title = 'Two photos show the same side'; sub = 'Replace one of the outlined photos with the side that is missing.'; }
-    else if (asm && asm.code === 'alike') { title = 'Two sides look the same colour'; sub = 'Retake the outlined photos in brighter, even light.'; }
+    else if (asm && asm.code === 'alike') { title = three ? 'Two sides look the same colour' : 'Two colours look the same'; sub = three ? 'Retake the outlined photos in brighter, even light.' : 'Scan the cube again in brighter, even light.'; }
     else if (asm && asm.worst >= 0) { title = 'One photo does not fit'; sub = 'The outlined photo does not match the other five. Open it to check the grid, or replace it. Every photo must show a different side.'; }
+    else if (asm && !three) { title = 'These sides do not fit together'; sub = 'Tap each side to check that the grid sits on its stickers, or scan again, moving the cube just as the arrows show.'; }
     else if (asm) { title = 'These photos do not fit together'; sub = 'Open each photo and check the grid sits on the stickers. Retake any with glare or fingers over a sticker.'; }
     else { title = 'Almost there'; sub = 'Open the outlined photo and set its corners.'; }
     $('homeTitle').textContent = title; $('homeSub').textContent = sub;
     $('homeAdd').hidden = full;
+    $('btnPick').hidden = !three;
+    for (i = 0; i < pickEls.length; i++) pickEls[i].setAttribute('aria-checked', +pickEls[i].getAttribute('data-puzzle') === P.id ? 'true' : 'false');
     $('btnGo').hidden = !(full && asm && asm.ok && !asmBusy);
     $('btnGo').textContent = asm && asm.ok && !asm.sure ? 'Check and solve' : 'Solve';
     $('btnExample').hidden = n > 0 || loading;
@@ -3194,12 +3793,38 @@ function CubeReader(E, Colors) {
     var ids = readCube(true);
     if (ids) enterSolve(ids);
   });
+  // Which puzzle: the 3x3 or the 2x2. Whatever was read for the other one is put away.
+  var pickEls = Array.prototype.slice.call(document.querySelectorAll('#pick button'));
+  function usePuzzle(id) {
+    P = PUZZLES[id === 2 ? 2 : 3]; GEO = P.geo;
+    ARROW.key = ''; ARROW.at = null;
+  }
+  function pickPuzzle(id) {
+    if (S.mode !== 'home' || P.id === id || !PUZZLES[id]) return;
+    usePuzzle(id);
+    G.swapped = performance.now();
+    startOver();                         // also clears the cube and keeps the choice for next time
+    buzz(6);
+  }
+  pickEls.forEach(function (b, at) {
+    b.addEventListener('click', function () { pickPuzzle(+b.getAttribute('data-puzzle')); });
+    b.addEventListener('keydown', function (e) {                       // a radio group: the arrow keys move the choice
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      var to = pickEls[(at + d + pickEls.length) % pickEls.length];
+      to.focus(); to.click(); e.preventDefault();
+    });
+  });
   $('btnHand').addEventListener('click', function () {
     clearTimeout(goTimer);
     if (asm && asm.ok) openEdit(asm.stickers, asm.sure ? [] : asm.doubt);
-    else if (asm && asm.guess) { openEdit(asm.guess.stickers, asm.guess.doubt); say('This is the closest cube to your photos. Repaint what differs from yours, then tap Solve.', { ms: 7000 }); }
-    else { openEdit(blankCube(), []); lookAt(SIDE_VIEW[0].yaw, SIDE_VIEW[0].pitch); say('Start with the top. White on top, green facing you, unless you repaint the centres.'); }
+    else if (asm && asm.guess) { openEdit(asm.guess.stickers, asm.guess.doubt); say('This is the closest cube to ' + (P.n === 3 ? 'your photos' : 'what was scanned') + '. Repaint what differs from yours, then tap Solve.', { ms: 7000 }); }
+    else { openEdit(blankCube(), []); lookAt(SIDE_VIEW[0].yaw, SIDE_VIEW[0].pitch); say(START_TIP()); }
   });
+  function START_TIP() {
+    return P.n === 3 ? 'Start with the top. White on top, green facing you, unless you repaint the centres.'
+      : 'Start with the top. Keep your cube the same way up while you paint all six sides.';
+  }
   // on a computer: drop photos on the cube, or paste one
   (function dropAndPaste() {
     var depth = 0;
@@ -3220,27 +3845,33 @@ function CubeReader(E, Colors) {
    * shows it. Where a live camera is not allowed, the same steps are done with one photo for each side.
    * ------------------------------------------------------------------ */
   var Reader = CubeReader(E, Colors), ROUTE = Reader.route();
+  // The motion is the same for every cube. What differs is which sticker places each scanned side fills.
+  PUZZLES[3].route = ROUTE;
+  var Reader2 = PocketReader(Pk, Colors);
+  PUZZLES[2].route = { poses: ROUTE.poses, motion: ROUTE.motion, seen: Reader2.route(ROUTE.poses) };
   var routed = false;                    // the six sides were scanned in order along the set motion
   var waiting = {};                      // answers from the worker that belong to the scanner
   var scan = {
     on: false, live: false, stream: null, job: 0, seq: 0, timer: 0, raf: 0, busy: false, hold: false,
     step: 0, steady: 0, cand: null, quad: null, cells: null, frame: null, seenAt: 0, since: 0,
-    vw: 1, vh: 1, crop: { x: 0, y: 0, w: 1, h: 1 }, rgb: new Array(54).fill(null), dots: [], fuss: 0, patience: 8, sure: false
+    vw: 1, vh: 1, crop: { x: 0, y: 0, w: 1, h: 1 }, rgb: new Array(54).fill(null), dots: [], fuss: 0, patience: 8, sure: false, prev: null, wary: 0, views: null, away: false
   };
   var STEADY = 3;                        // looks in a row that must agree before a side is taken
+  var WARY = 22;                         // looks in a row at one unchanging picture before a 2x2 side that looks wrong is taken anyway
   var GUIDE_VIEW = viewMatrix(-0.5, 0.42);
   var grabCanvas = document.createElement('canvas'), grabCtx = null;
   (function buildDots() {
     for (var i = 0; i < 6; i++) { var c = document.createElement('canvas'); c.width = c.height = 60; $('scanDots').appendChild(c); scan.dots.push(c); }
   })();
 
-  function openScan() {
+  // `inPlace`: the scan takes over the place of the screen it was opened from in the Back order (see the photo screen).
+  function openScan(inPlace) {
     startOver();                         // a scan always starts from the first side
-    scan.on = true; scan.step = 0; scan.steady = 0; scan.cand = null; scan.quad = null; scan.hold = false; scan.busy = false; scan.fuss = 0; scan.patience = 8;
+    scan.on = true; scan.step = 0; scan.steady = 0; scan.cand = null; scan.prev = null; scan.wary = 0; scan.views = null; scan.away = false; scan.quad = null; scan.hold = false; scan.busy = false; scan.fuss = 0; scan.patience = 8;
     scan.rgb = new Array(54).fill(null); scan.since = performance.now();
     scan.dots.forEach(function (c) { c.getContext('2d').clearRect(0, 0, 60, 60); });
     $('scan').hidden = false;
-    openLayer('scan');
+    if (inPlace !== true) openLayer('scan');
     layoutScan(); drawAim(null); say0(''); scanText();
     startCamera();
     cancelAnimationFrame(scan.raf); scan.raf = window.requestAnimationFrame(guideLoop);
@@ -3288,7 +3919,7 @@ function CubeReader(E, Colors) {
     scan.on = false;
     stopCamera(); window.cancelAnimationFrame(scan.raf);
     $('scan').hidden = true; $('scanVideo').hidden = true;
-    if (count() < 6) routed = false;
+    if (count() < 6) { if (P.n === 3) routed = false; else startOver(); }   // part of a 2x2 scan cannot be finished with loose photos
     refreshHome(); showSides(); fitSides();
     $('btnCamera').focus();
   }
@@ -3330,7 +3961,7 @@ function CubeReader(E, Colors) {
       judge(img, m);
       scan.timer = setTimeout(look, 20);
     };
-    host.post({ type: 'find', id: id, width: img.width, height: img.height, data: copy.buffer });
+    host.post({ type: 'find', id: id, n: P.n, width: img.width, height: img.height, data: copy.buffer });
   }
   // Has this side been scanned already? No two sides share a centre colour, so: the same centre, and most of the
   // other eight stickers the same one of the four ways round. "Most", because a finger or a glint may sit on one or two.
@@ -3346,26 +3977,46 @@ function CubeReader(E, Colors) {
     }
     return false;
   }
+  // A 2x2 has no centres, two of its sides can share colours, and half-way through a turn two of its sides at once can
+  // pass for one. What speaks against taking a look at it as the next side is worked out by its own reader:
+  // 'same' (still the side scanned last), 'parted' or 'half' (not one whole side), 'between' (the turn is not finished).
+  // scan.views holds the last side as it was taken, and then as it has looked since: a glint comes and goes. scan.away
+  // says the cube has been seen to leave that side. A photo taken for a step is judged strictly (`still` false):
+  // there, nothing has been watching the cube in between.
+  function gate2(cells, still) {
+    return Reader2.gate(cells, scan.views, scan.step > 0 ? P.route.motion[scan.step - 1] : null, still ? scan.away : true);
+  }
   function judge(img, m) {
     var q = m.quad, W = img.width, H = img.height, i, j, side = [], cx = 0, cy = 0;
-    if (!q) { scan.quad = null; scan.steady = 0; scan.cand = null; drawAim(null); say0(scan.step ? '' : 'Fill the square with one side of the cube.'); return; }
+    if (!q) { scan.quad = null; scan.steady = 0; scan.cand = null; scan.prev = null; scan.wary = 0; scan.away = true; drawAim(null); say0(scan.step ? '' : 'Fill the square with one side of the cube.'); return; }
     for (i = 0; i < 4; i++) { j = (i + 1) % 4; side.push(Math.hypot((q[j * 2] - q[i * 2]) * W, (q[j * 2 + 1] - q[i * 2 + 1]) * H)); cx += q[i * 2] / 4; cy += q[i * 2 + 1] / 4; }
     var mean = (side[0] + side[1] + side[2] + side[3]) / 4, lo = Math.min.apply(null, side), hi = Math.max.apply(null, side);
-    var cells = Vision.read(img, q), ok = false, why = '', mixed = 0;
-    for (i = 0; i < 9; i++) if (i !== 4 && cells[i][3] > mixed) mixed = cells[i][3];      // is any sticker half under a finger or a glint?
+    var cells = Vision.read(img, q, P.n), ok = false, why = '', mixed = 0, nn = P.nn, smudged = false;
+    for (i = 0; i < nn; i++) if ((nn !== 9 || i !== 4) && cells[i][3] > mixed) mixed = cells[i][3];      // is any sticker half under a finger or a glint?
     if (mixed <= 16) scan.fuss = 0;
-    if (seenBefore(cells)) why = 'Scanned. Now move the cube as shown below.';
+    // Is this the square that was seen at the last look, in about the same place and with the same colours?
+    var p = scan.prev, still = !!p && Math.hypot((cx - p.cx) * W, (cy - p.cy) * H) < 0.15 * mean && Math.abs(mean - p.mean) < 0.15 * mean;
+    if (still) { var like = 0; for (i = 0; i < nn; i++) if (Colors.gap(cells[i], p.cells[i]) < 14) like++; still = like >= (nn === 9 ? 7 : 3); }      // one or two stickers may flicker under a glint
+    scan.prev = { cx: cx, cy: cy, mean: mean, cells: cells };
+    var gate = nn === 9 ? (seenBefore(cells) ? 'same' : '') : gate2(cells, true);
+    if (!gate || gate === 'same') scan.wary = 0;
+    if (nn !== 9 && scan.views) {
+      if (gate === 'same') { if (scan.views.length < 8) scan.views.push(cells); }           // one more look of the side already scanned
+      else if (gate || hi > lo * 1.4 || Reader2.matches(cells, scan.views[0]) <= 1) scan.away = true;   // plainly not that side any more
+    }
+    if (gate === 'same') why = 'Scanned. Now move the cube as shown below.';
     else if (performance.now() - scan.since < 600 && scan.step) why = '';                   // a moment to let go of the last side
     else if (mean < 0.27 * Math.min(W, H)) why = 'Bring the cube closer.';
     else if (hi > lo * 1.4) why = 'Point the camera straight at the side.';
-    else if (mixed > 16 && (scan.fuss = (scan.fuss || 0) + 1) <= scan.patience) why = 'Keep fingers and reflections off the stickers.';   // asked for a while, then taken as it is
+    // not one whole side, or not yet the next one: asked to carry on. If the very same picture stays for some seconds, it is taken after all.
+    else if (gate && (scan.wary = still ? scan.wary + 1 : 1) <= WARY) why = gate === 'between' ? 'Keep turning until the next side faces the camera.' : 'Show one whole side to the camera.';
+    else if (mixed > 16 && (scan.fuss = (scan.fuss || 0) + 1) <= scan.patience) { why = 'Keep fingers and reflections off the stickers.'; smudged = true; }   // asked for a while, then taken as it is
     else ok = true;
     if (ok) {
-      var p = scan.cand, same = p && Math.hypot((cx - p.cx) * W, (cy - p.cy) * H) < 0.15 * mean && Math.abs(mean - p.mean) < 0.15 * mean;
-      if (same) { var like = 0; for (i = 0; i < 9; i++) if (Colors.gap(cells[i], p.cells[i]) < 14) like++; same = like >= 7; }
-      scan.steady = same ? scan.steady + 1 : 1;
-      scan.cand = { cx: cx, cy: cy, mean: mean, cells: cells };
-    } else { scan.steady = 0; scan.cand = null; }
+      scan.steady = still && scan.cand ? scan.steady + 1 : 1;
+      scan.cand = scan.prev;
+    } else if (smudged && still && scan.cand) scan.cand = scan.prev;   // a glint that comes and goes on a cube held still: this look does not count, but the count is kept
+    else { scan.steady = 0; scan.cand = null; }
     scan.quad = q; scan.cells = cells; scan.frame = img; scan.seenAt = performance.now();
     drawAim(q, ok);
     say0(ok ? 'Hold steady' : why);
@@ -3383,8 +4034,8 @@ function CubeReader(E, Colors) {
     function X(v) { return (c.x + v * c.w).toFixed(1); }
     function Y(v) { return (c.y + v * c.h).toFixed(1); }
     for (i = 0; i < 4; i++) pts.push(X(q[i * 2]) + ',' + Y(q[i * 2 + 1]));
-    for (i = 1; i < 3; i++) {
-      t = i / 3;
+    for (i = 1; i < P.n; i++) {
+      t = i / P.n;
       a = Vision.place(q, t, 0); b = Vision.place(q, t, 1); d += 'M' + X(a[0]) + ' ' + Y(a[1]) + 'L' + X(b[0]) + ' ' + Y(b[1]);
       a = Vision.place(q, 0, t); b = Vision.place(q, 1, t); d += 'M' + X(a[0]) + ' ' + Y(a[1]) + 'L' + X(b[0]) + ' ' + Y(b[1]);
     }
@@ -3400,10 +4051,11 @@ function CubeReader(E, Colors) {
     stepOn(at);
   }
   function stepOn(at) {
-    var shot = shots[at], seen = ROUTE.seen[at], i, c;
-    for (i = 0; i < 9; i++) { c = shot.cells[i]; scan.rgb[seen.cells[i]] = [clamp(c[0] * 1.12 + 6, 0, 255), clamp(c[1] * 1.12 + 6, 0, 255), clamp(c[2] * 1.12 + 6, 0, 255)]; }
+    var shot = shots[at], seen = P.route.seen[at], i, c;
+    for (i = 0; i < P.nn; i++) { c = shot.cells[i]; scan.rgb[seen.cells[i]] = [clamp(c[0] * 1.12 + 6, 0, 255), clamp(c[1] * 1.12 + 6, 0, 255), clamp(c[2] * 1.12 + 6, 0, 255)]; }
     scan.dots[at].getContext('2d').drawImage(shotEls[at].firstChild, 0, 0, 60, 60);
-    scan.step = at + 1; scan.steady = 0; scan.cand = null; scan.quad = null; scan.fuss = 0; scan.since = performance.now();
+    scan.step = at + 1; scan.steady = 0; scan.cand = null; scan.prev = null; scan.wary = 0; scan.quad = null; scan.fuss = 0; scan.since = performance.now();
+    scan.views = P.n === 3 ? null : [shot.cells]; scan.away = false;
     drawAim(null); say0('');
     scanText();
     if (scan.step >= 6) {
@@ -3414,9 +4066,10 @@ function CubeReader(E, Colors) {
     }
   }
   // Nothing was found by itself: keep the picture and let the person put the grid on it.
-  function takeByHand(img) {
+  // With `quad` and `note`: something was found, but it needs a person's eye before it is used.
+  function takeByHand(img, quad, note) {
     var at = scan.step, w = img.width, h = img.height, s = 0.56 * Math.min(w, h), x0 = (w - s) / 2 / w, y0 = (h - s) / 2 / h;
-    shots[at] = { key: ++shotKey, state: 'lost', img: img, quad: [x0, y0, x0 + s / w, y0, x0 + s / w, y0 + s / h, x0, y0 + s / h], cells: null };
+    shots[at] = { key: ++shotKey, state: 'lost', img: img, quad: quad ? quad.slice() : [x0, y0, x0 + s / w, y0, x0 + s / w, y0 + s / h, x0, y0 + s / h], cells: null, note: note || '' };
     readShot(at);
     openFix(at);
   }
@@ -3430,10 +4083,12 @@ function CubeReader(E, Colors) {
         if (!scan.on) return;
         say0('');
         if (!m.quad) { takeByHand(img); return; }
-        if (seenBefore(Vision.read(img, m.quad))) { say0('That side is already scanned. Move the cube as shown, then take the next photo.'); return; }
+        var cells = Vision.read(img, m.quad, P.n), gate = P.n === 3 ? (seenBefore(cells) ? 'same' : '') : gate2(cells, false);
+        if (gate === 'same') { say0('That side is already scanned. Move the cube as shown, then take the next photo.'); return; }
+        if (gate) { takeByHand(img, m.quad, 'This photo does not seem to show one whole side. If the grid sits on the four stickers of one side, tap Done. If not, replace the photo.'); return; }
         take(img, m.quad);
       };
-      host.post({ type: 'find', id: id, width: img.width, height: img.height, data: copy.buffer });
+      host.post({ type: 'find', id: id, n: P.n, width: img.width, height: img.height, data: copy.buffer });
     }).catch(function () { scan.hold = false; if (scan.on) say0('That file could not be opened as a picture.'); });
   }
   function scanText() {
@@ -3441,7 +4096,7 @@ function CubeReader(E, Colors) {
     $('scanNo').textContent = s < 6 ? 'Side ' + (s + 1) + ' of 6' : 'All six sides';
     if (s === 0) { title = 'Show one side to the camera'; how = scan.live ? 'Any side. Fill the square with it and hold steady: it scans by itself.' : 'Any side. Fill the picture with it.'; }
     else if (s >= 6) { title = 'Scanned'; how = 'Keep holding the cube just as it is.'; }
-    else if (ROUTE.motion[s - 1] === 'up') { title = s === 1 ? 'Roll the cube up' : 'Roll the cube up once more'; how = 'The side you just scanned goes on top and a new side faces the camera.'; }
+    else if (P.route.motion[s - 1] === 'up') { title = s === 1 ? 'Roll the cube up' : 'Roll the cube up once more'; how = 'The side you just scanned goes on top and a new side faces the camera.'; }
     else { title = s === 2 ? 'Turn the cube to the left' : s === 3 ? 'Turn it to the left again' : 'And to the left once more'; how = 'The side you just scanned goes round to the left.'; }
     $('scanDo').textContent = title; $('scanHow').textContent = how;
     for (i = 0; i < 6; i++) scan.dots[i].classList.toggle('is-now', i === s);
@@ -3456,7 +4111,7 @@ function CubeReader(E, Colors) {
     scan.raf = window.requestAnimationFrame(guideLoop);
   }
   function drawGuide(now) {
-    var cvs = $('scanCube'), x = cvs.getContext('2d'), W = cvs.width, unit = W / 5.9, mid = W / 2, s = Math.min(scan.step, 5), Q = ROUTE.poses[s], k = 1, t = 1;
+    var ROUTE = P.route, cvs = $('scanCube'), x = cvs.getContext('2d'), W = cvs.width, unit = W / 5.9, mid = W / 2, s = Math.min(scan.step, 5), Q = ROUTE.poses[s], k = 1, t = 1;
     if (scan.step >= 1 && scan.step <= 5) {
       // from where the cube was at the last scan to where it should be for the next, then a pause, then again
       t = ((now - scan.since) % 2700) / 2700;
@@ -3473,7 +4128,7 @@ function CubeReader(E, Colors) {
     for (j = 0; j < 6; j++) {
       f = order[j];
       var front = depth[f] * DIST > 1.5;
-      for (i = f * 9; i < f * 9 + 9; i++) {
+      for (i = f * P.nn; i < (f + 1) * P.nn; i++) {
         o = i * 12;
         x.beginPath();
         for (n = 0; n < 4; n++) {
@@ -3510,7 +4165,7 @@ function CubeReader(E, Colors) {
   $('scanAgain').addEventListener('click', function () {
     var wasLive = scan.live;
     startOver();
-    scan.step = 0; scan.steady = 0; scan.cand = null; scan.quad = null; scan.hold = false; scan.fuss = 0; scan.patience = 8; scan.rgb = new Array(54).fill(null); scan.since = performance.now();
+    scan.step = 0; scan.steady = 0; scan.cand = null; scan.prev = null; scan.wary = 0; scan.views = null; scan.away = false; scan.quad = null; scan.hold = false; scan.fuss = 0; scan.patience = 8; scan.rgb = new Array(54).fill(null); scan.since = performance.now();
     scan.dots.forEach(function (c) { c.getContext('2d').clearRect(0, 0, 60, 60); });
     drawAim(null); say0(''); scanText();
     if (!wasLive && !scan.stream && $('scanStill').hidden) startCamera();
@@ -3526,18 +4181,28 @@ function CubeReader(E, Colors) {
   /* ---------- one photo, with the grid that was found on it ---------- */
   var fix = { at: -1, w: 1, h: 1, held: -1, dx: 0, dy: 0, moved: false };
   var knobs = Array.prototype.slice.call(document.querySelectorAll('.knob'));
-  (function buildNine() { for (var i = 0; i < 9; i++) $('fixNine').appendChild(document.createElement('i')); })();
+  function buildNine() {                // one dot for each sticker of the side, in a square
+    var box = $('fixNine');
+    if (box.children.length === P.nn) return;
+    box.textContent = '';
+    box.style.gridTemplateColumns = 'repeat(' + P.n + ', 1fr)';
+    for (var i = 0; i < P.nn; i++) box.appendChild(document.createElement('i'));
+  }
   function openFix(at) {
     var shot = shots[at];
     if (!shot || !shot.img) return;
     fix.at = at; fix.moved = false;
+    buildNine();
+    // A 2x2 is scanned side after side, so away from the scan a side cannot be swapped for a loose photo: scan again instead.
+    $('fixRemove').hidden = P.n !== 3;
+    $('fixRetake').textContent = P.n !== 3 && !scan.on ? 'Scan again' : 'Replace photo';
     var c = $('fixPhoto');
     c.width = shot.img.width; c.height = shot.img.height;
     c.getContext('2d').putImageData(shot.img, 0, 0);
-    $('fixTitle').textContent = shot.state === 'lost' ? 'Set the corners' : 'Photo ' + (at + 1) + ' of 6';
+    $('fixTitle').textContent = shot.state === 'lost' ? (shot.note ? 'Check the corners' : 'Set the corners') : 'Photo ' + (at + 1) + ' of 6';
     $('fixTip').textContent = shot.state === 'lost'
-      ? 'The cube was not found in this photo. Drag the four dots onto the corners of the side, or replace the photo.'
-      : 'The grid should sit on the nine stickers. If it is off, drag the dots onto the corners of the side.';
+      ? shot.note || 'The cube was not found in this photo. Drag the four dots onto the corners of the side, or replace the photo.'
+      : 'The grid should sit on the ' + P.word + ' stickers. If it is off, drag the dots onto the corners of the side.';
     $('fix').hidden = false;
     openLayer('fix');
     layoutFix(); drawFix();
@@ -3556,14 +4221,14 @@ function CubeReader(E, Colors) {
       pts.push((q[i * 2] * W).toFixed(1) + ',' + (q[i * 2 + 1] * H).toFixed(1));
     }
     $('fixQuad').setAttribute('points', pts.join(' '));
-    for (i = 1; i < 3; i++) {
-      t = i / 3;
+    for (i = 1; i < P.n; i++) {
+      t = i / P.n;
       a = Vision.place(q, t, 0); b = Vision.place(q, t, 1); d += 'M' + (a[0] * W).toFixed(1) + ' ' + (a[1] * H).toFixed(1) + 'L' + (b[0] * W).toFixed(1) + ' ' + (b[1] * H).toFixed(1);
       a = Vision.place(q, 0, t); b = Vision.place(q, 1, t); d += 'M' + (a[0] * W).toFixed(1) + ' ' + (a[1] * H).toFixed(1) + 'L' + (b[0] * W).toFixed(1) + ' ' + (b[1] * H).toFixed(1);
     }
     $('fixGrid').setAttribute('d', d);
-    var cells = Vision.read(shot.img, q), dots = $('fixNine').children;
-    for (i = 0; i < 9; i++) dots[i].style.setProperty('--c', 'rgb(' + cells[i][0] + ',' + cells[i][1] + ',' + cells[i][2] + ')');
+    var cells = Vision.read(shot.img, q, P.n), dots = $('fixNine').children;
+    for (i = 0; i < P.nn; i++) dots[i].style.setProperty('--c', 'rgb(' + cells[i][0] + ',' + cells[i][1] + ',' + cells[i][2] + ')');
   }
   function bulges(q) {                    // the four corners must stay a proper four-sided shape, going round the same way
     for (var i = 0; i < 4; i++) {
@@ -3637,8 +4302,16 @@ function CubeReader(E, Colors) {
     forget(); closeFix(); refreshHome(); showSides();
   });
   $('fixRetake').addEventListener('click', function () {
-    var at = fix.at;
+    var at = fix.at, li = layers.lastIndexOf('fix');
     fix.moved = false;
+    if (P.n !== 3 && !scan.on) {
+      // A 2x2 away from the scan: scan again from the start. The scan takes the photo's place in the Back order;
+      // closing one screen and opening another in the same breath would leave Back one step out.
+      $('fix').hidden = true; $('fixLoupe').hidden = true; fix.at = -1; fix.held = -1;
+      if (li >= 0) layers[li] = 'scan';
+      openScan(li >= 0);
+      return;
+    }
     $('fix').hidden = true; fix.at = -1; dropLayer('fix');
     replaceAt = at;
     if (scan.on) { shots[at] = null; $('fileCam').click(); return; }
@@ -3663,13 +4336,13 @@ function CubeReader(E, Colors) {
 
   function refreshEdit() {
     var used = [0, 0, 0, 0, 0, 0], done = 0, i;
-    for (i = 0; i < 54; i++) if (S.stickers[i] >= 0) { used[S.stickers[i]]++; done++; }
+    for (i = 0; i < P.count; i++) if (S.stickers[i] >= 0) { used[S.stickers[i]]++; done++; }
     for (i = 0; i < 6; i++) {
-      var left = 9 - used[i], t = tiles[i];
+      var left = P.per - used[i], t = tiles[i];
       t.textContent = (S.letters ? PALETTE[i].key + ' ' : '') + (left > 0 ? left : left === 0 ? '✓' : '+' + (-left));
       t.classList.toggle('over', left < 0);
       t.setAttribute('aria-pressed', S.paint === i ? 'true' : 'false');
-      t.setAttribute('aria-label', PALETTE[i].name + (left > 0 ? ', ' + left + ' left to place' : left === 0 ? ', all nine placed' : ', ' + (-left) + ' too many'));
+      t.setAttribute('aria-label', PALETTE[i].name + (left > 0 ? ', ' + left + ' left to place' : left === 0 ? ', all ' + P.word + ' placed' : ', ' + (-left) + ' too many'));
     }
     if (S.example) {
       $('editTitle').textContent = 'This is an example cube';
@@ -3677,16 +4350,16 @@ function CubeReader(E, Colors) {
     } else if (S.marks.length) {
       $('editTitle').textContent = 'Check the outlined stickers';
       $('editSub').textContent = 'To repaint one, pick its colour below, then tap the sticker. Solve when the picture matches your cube.';
-    } else if (done < 54) {
+    } else if (done < P.count) {
       $('editTitle').textContent = 'Paint your cube';
       $('editSub').textContent = 'Pick a colour, then tap the stickers. The numbers show how many are left.';
     } else {
       $('editTitle').textContent = 'Does this match your cube?';
       $('editSub').textContent = 'Repaint any sticker that differs, then tap Solve.';
     }
-    $('editCount').innerHTML = S.example ? '' : done + '<small>/54</small>';
+    $('editCount').innerHTML = S.example ? '' : done + '<small>/' + P.count + '</small>';
     $('btnOther').hidden = !(matches.length > 1 && asm && asm.ok);
-    $('btnPhotos').textContent = count() ? 'Back to photos' : 'Use photos';
+    $('btnPhotos').textContent = P.n !== 3 ? (count() ? 'Back to the scan' : 'Scan instead') : count() ? 'Back to photos' : 'Use photos';
     viewChanged();
   }
   function paint(slot) {
@@ -3710,7 +4383,7 @@ function CubeReader(E, Colors) {
   $('btnClear').addEventListener('click', function () {
     setCube(blankCube(), false);
     lookAt(SIDE_VIEW[0].yaw, SIDE_VIEW[0].pitch);
-    say('Start with the top. White on top, green facing you, unless you repaint the centres.');
+    say(START_TIP());
   });
   $('btnPhotos').addEventListener('click', function () { setMode('home'); dropLayer('edit'); });
   $('btnOther').addEventListener('click', function () {
@@ -3735,12 +4408,13 @@ function CubeReader(E, Colors) {
     if (res.code === 'count') {
       var over = [], under = [];
       for (f = 0; f < 6; f++) {
-        var name = PALETTE[S.stickers[f * 9 + 4]].name, k = res.counts[f];
-        if (k > 9) over.push(name + ' ' + k); else if (k < 9) under.push(name + ' ' + k);
+        // a 3x3 counts by side, named by its centre; a 2x2 counts by colour
+        var name = PALETTE[P.n === 3 ? S.stickers[f * 9 + 4] : f].name, k = res.counts[f];
+        if (k > P.per) over.push(name + ' ' + k); else if (k < P.per) under.push(name + ' ' + k);
       }
-      msg = 'Each colour belongs on exactly 9 stickers. Too many: ' + over.join(', ') + '. Too few: ' + under.join(', ') + '.';
+      msg = 'Each colour belongs on exactly ' + P.per + ' stickers. Too many: ' + over.join(', ') + '. Too few: ' + under.join(', ') + '.';
     } else if (res.code === 'piece' || res.code === 'duplicate') {
-      res.pieces.forEach(function (p) { marks = marks.concat(p.kind === 'corner' ? E.CORNER_SLOTS[p.slot] : E.EDGE_SLOTS[p.slot]); });
+      res.pieces.forEach(function (p) { marks = marks.concat(p.kind === 'corner' ? P.E.CORNER_SLOTS[p.slot] : P.E.EDGE_SLOTS[p.slot]); });
       msg = res.code === 'duplicate' ? 'The outlined pieces are the same piece twice. One of them has a wrong sticker.'
         : res.pieces.length === 1 ? 'The outlined piece cannot exist on a real cube. One of its stickers is wrong.'
           : 'The outlined pieces cannot exist on a real cube. Check their stickers.';
@@ -3758,17 +4432,20 @@ function CubeReader(E, Colors) {
     if (marks.length) showMarks(); else invalidate();
     buzz([12, 60, 12]);
   }
-  // Colours to side numbers, using the centres. Returns null (after explaining) if that cannot be done.
+  // The cube as its engine wants it. For a 3x3: colours to side numbers, using the centres. A 2x2 has no centres,
+  // and its engine works out the colour scheme from the corners, so it takes the colours as they are.
+  // Returns null (after explaining) if that cannot be done.
   function readCube(quiet) {
     var st = S.stickers, i, f, left = 0, first = -1;
-    for (i = 0; i < 54; i++) if (st[i] < 0) { left++; if (first < 0) first = i; }
+    for (i = 0; i < P.count; i++) if (st[i] < 0) { left++; if (first < 0) first = i; }
     if (left) {
       if (!quiet) {
         say(left === 1 ? 'One sticker is still grey. Paint it, then tap Solve.' : left + ' stickers are still grey. Paint them, then tap Solve.');
-        f = (first / 9) | 0; lookAt(SIDE_VIEW[f].yaw, SIDE_VIEW[f].pitch);
+        f = (first / P.nn) | 0; lookAt(SIDE_VIEW[f].yaw, SIDE_VIEW[f].pitch);
       }
       return null;
     }
+    if (P.n !== 3) return st.slice();
     var sideOf = [-1, -1, -1, -1, -1, -1];
     for (f = 0; f < 6; f++) {
       var c = st[f * 9 + 4];
@@ -3787,7 +4464,7 @@ function CubeReader(E, Colors) {
   function solve() {
     var ids = readCube(false);
     if (!ids) return;
-    var res = E.check(ids);
+    var res = P.E.check(ids);
     if (!res.ok) { explain(res); return; }
     if (res.solved) { say('This cube is already solved.'); return; }
     enterSolve(ids);
@@ -3801,8 +4478,8 @@ function CubeReader(E, Colors) {
   function setMode(m) {
     S.mode = m;
     $('deckHome').hidden = m !== 'home'; $('deckEdit').hidden = m !== 'edit'; $('deckSolve').hidden = m !== 'solve';
-    $('sides').hidden = m !== 'edit'; $('btnHome').hidden = true;
-    V.reserve = m === 'edit' ? 62 : 14;
+    $('sides').hidden = m !== 'edit'; $('btnHome').hidden = true; $('pick').hidden = m !== 'home';
+    V.reserve = m === 'solve' ? 14 : 62;               // room under the cube for the side names, or for the choice of puzzle
     cv.setAttribute('aria-label', m === 'home' ? 'Your cube in 3D, filling in as your photos are read. Drag to turn it.'
       : m === 'edit' ? 'Your cube in 3D. Drag to turn it. Tap a sticker to paint it.' : 'Your cube in 3D, showing each move with an arrow for the way to turn. Drag to look around.');
     if (m === 'home') {
@@ -3824,7 +4501,7 @@ function CubeReader(E, Colors) {
     setMode('solve');
     openLayer('solve');
     lookAt(HOME.yaw, HOME.pitch);
-    host.post({ type: 'solve', id: S.job, stickers: ids, budget: 1500 });
+    host.post({ type: 'solve', puzzle: P.id, id: S.job, stickers: ids, budget: 1500 });
     refreshSolve();
   }
   function setSolution(moves) {
@@ -3832,7 +4509,7 @@ function CubeReader(E, Colors) {
     strip.textContent = '';
     S.moves.forEach(function (m, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = E.moveName(m);
+      b.type = 'button'; b.className = 'chip'; b.textContent = P.E.moveName(m);
       b.setAttribute('aria-label', 'Move ' + (i + 1) + ': ' + MOVE_TEXT[m]);
       b.addEventListener('click', function () { jumpTo(i); });
       strip.appendChild(b);
@@ -3848,11 +4525,17 @@ function CubeReader(E, Colors) {
     } else if (p === 0) {
       glyph.textContent = String(n);
       $('nowWhat').textContent = n === 1 ? '1 move solves it' : n + ' moves solve it';
-      $('nowStep').textContent = (S.asHeld ? 'Keep holding your cube as it is: ' + PALETTE[S.start[4]].name + ' on top, ' + PALETTE[S.start[22]].name + ' facing you.'
-        : 'Hold your cube with ' + PALETTE[S.start[4]].name + ' on top and ' + PALETTE[S.start[22]].name + ' facing you.');
+      if (P.n === 3) {
+        $('nowStep').textContent = (S.asHeld ? 'Keep holding your cube as it is: ' + PALETTE[S.start[4]].name + ' on top, ' + PALETTE[S.start[22]].name + ' facing you.'
+          : 'Hold your cube with ' + PALETTE[S.start[4]].name + ' on top and ' + PALETTE[S.start[22]].name + ' facing you.');
+      } else {
+        // No centres to go by, so the corner nearest you names the hold: its three stickers, top, front and right.
+        var cn = P.E.CORNER_SLOTS[0], hold = PALETTE[S.start[cn[0]]].name + ' on top, ' + PALETTE[S.start[cn[2]]].name + ' in front, ' + PALETTE[S.start[cn[1]]].name + ' on the right';
+        $('nowStep').textContent = (S.asHeld ? 'Keep holding your cube as it is. ' : 'Hold your cube like the picture: the near corner is ' + hold + '. ') + 'Only the top, right and front turn.';
+      }
     } else {
       var m = S.moves[p - 1];
-      glyph.textContent = E.moveName(m);
+      glyph.textContent = P.E.moveName(m);
       $('nowWhat').textContent = MOVE_TEXT[m];
       $('nowStep').textContent = 'Move ' + p + ' of ' + n + (p === n && !turn ? '. Solved.' : '');
     }
@@ -3874,14 +4557,14 @@ function CubeReader(E, Colors) {
     }
     var idle = has && p === 0 && !S.locked;
     $('btnFewer').hidden = !(idle && !S.searching && !S.proven && !S.finished);
-    $('status').textContent = idle && S.searching ? 'Looking for fewer' : idle && S.proven ? 'Shortest possible' : '';
+    $('status').textContent = idle && S.searching && P.n === 3 ? 'Looking for fewer' : idle && S.proven ? 'Shortest possible' : '';
     $('btnSpeed').textContent = 'Speed: ' + SPEEDS[S.speed].label.toLowerCase();
     $('btnSpeed').setAttribute('aria-label', 'Speed: ' + SPEEDS[S.speed].label + '. Tap to change.');
   }
   function lock() {
     if (S.locked) return;
     S.locked = true;
-    if (S.searching) { host.post({ type: 'stop', id: S.job }); S.searching = false; }
+    if (S.searching) { host.post({ type: 'stop', puzzle: P.id, id: S.job }); S.searching = false; }
   }
   function stopPlay() { S.playing = false; clearTimeout(playTimer); }
   function afterMove() {
@@ -3911,7 +4594,7 @@ function CubeReader(E, Colors) {
     if (i < 0 || i >= S.moves.length) return;
     lock(); stopPlay();
     turn = null;
-    S.stickers = E.applyMoves(S.start, S.moves.slice(0, i));
+    S.stickers = P.E.applyMoves(S.start, S.moves.slice(0, i));
     S.pos = i;
     hush(); next();
   }
@@ -3925,7 +4608,7 @@ function CubeReader(E, Colors) {
   // Leave the solution and go back to where it was started from, with the cube as it was entered.
   function exitSolve() {
     stopPlay(); turn = null; tween = null;
-    if (S.searching) host.post({ type: 'stop', id: S.job });
+    if (S.searching) host.post({ type: 'stop', puzzle: P.id, id: S.job });
     S.searching = false; S.job++;
     S.stickers = S.start ? S.start.slice() : S.stickers;
     setMode(S.from);
@@ -3963,7 +4646,7 @@ function CubeReader(E, Colors) {
   $('btnSpeed').addEventListener('click', function () { S.speed = (S.speed + 1) % 3; save(); refreshSolve(); });
   $('btnFewer').addEventListener('click', function () {
     S.searching = true;
-    host.post({ type: 'more', id: S.job, budget: 8000 });
+    host.post({ type: 'more', puzzle: P.id, id: S.job, budget: 8000 });
     refreshSolve();
   });
 
@@ -4018,16 +4701,18 @@ function CubeReader(E, Colors) {
     if (begun) return;
     begun = true;
     // When the page is reloaded under you (a new version arriving in a preview), the host hands back what you had.
-    if (handed && Array.isArray(handed.stickers) && handed.stickers.length === 54 &&
-        handed.stickers.every(function (v) { return v === (v | 0) && v >= -1 && v <= 5; })) {
+    if (goodCube(handed)) {
+      usePuzzle(handed.puzzle);
       resume = { stickers: handed.stickers.slice(), example: !!handed.example };
       if (handed.speed === 0 || handed.speed === 1 || handed.speed === 2) S.speed = handed.speed;
       S.letters = !!handed.letters;
       $('swLetters').setAttribute('aria-checked', S.letters ? 'true' : 'false');
+    } else if (handed && (handed.puzzle === 2 || handed.puzzle === 3) && handed.puzzle !== P.id) {
+      usePuzzle(handed.puzzle); resume = null; S.stickers = blankCube();      // no cube in hand, but the choice of puzzle is kept
     }
     readTokens();
     refreshEdit();
-    var painted = resume && !resume.example && resume.stickers.some(function (v, i) { return i % 9 !== 4 && v >= 0; });
+    var painted = resume && !resume.example && resume.stickers.length === P.count && resume.stickers.some(function (v, i) { return (P.n !== 3 || i % 9 !== 4) && v >= 0; });
     if (painted) { S.stickers = resume.stickers; setMode('edit'); openLayer('edit'); refreshEdit(); }   // pick up a cube that was being entered or solved
     else setMode('home');
     showSides();
@@ -4049,12 +4734,13 @@ function CubeReader(E, Colors) {
 
   // A small window for the automated tests. Nothing here is needed by the app itself.
   window.__cube = {
-    S: S, V: V, E: E, G: G, host: host, hits: hits, shots: shots,
+    S: S, V: V, E: E, Pk: Pk, G: G, host: host, hits: hits, shots: shots,
+    puzzle: function () { return P.id; }, pick: pickPuzzle, engine: function () { return P.E; }, route2: PUZZLES[2].route,
     solve: solve, next: next, back: back, jumpTo: jumpTo, setCube: setCube, classify: Colors.classify, addFiles: addFiles,
     turning: function () { return !!turn; },
     arrow: function () { return ARROW.at; }, setSolution: setSolution, turned: function () { return turn ? turn.cur : null; },
     placeArrow: function (move, yaw, pitch) { return placeArrow(viewMatrix(yaw, pitch), move, null); },
-    state: function () { return { mode: S.mode, read: count(), busy: asmBusy || loading || queue.length > 0, asm: asm, flagged: flagged.slice(), layers: layers.slice(), solid: G.solid,
+    state: function () { return { mode: S.mode, puzzle: P.id, read: count(), busy: asmBusy || loading || queue.length > 0, asm: asm, flagged: flagged.slice(), layers: layers.slice(), solid: G.solid,
       scan: { on: scan.on, live: scan.live, step: scan.step, steady: scan.steady, routed: routed } }; },
     scan: scan, route: ROUTE,
     still: function (v) { still = !!v; invalidate(); },
@@ -4071,9 +4757,9 @@ function CubeReader(E, Colors) {
       for (m = 0; m < 18; m++) {
         var f = (m / 3) | 0, pw = m % 3, ang = pw === 0 ? -Math.PI / 2 : pw === 1 ? -Math.PI : Math.PI / 2;
         var R = axisMatrix(E.NORMALS[f], ang), ids = [], after;
-        for (i = 0; i < 54; i++) ids.push(i);
-        after = E.applyMove(ids, m);
-        for (k = 0; k < 54; k++) {
+        for (i = 0; i < P.count; i++) ids.push(i);
+        after = P.E.applyMove(ids, m);
+        for (k = 0; k < P.count; k++) {
           var from = after[k], c = GEO.centre, inLayer = GEO.layer[f].indexOf(from) >= 0;
           var x = c[from * 3], y = c[from * 3 + 1], z = c[from * 3 + 2];
           if (inLayer) { var nx = R[0] * x + R[1] * y + R[2] * z, ny = R[3] * x + R[4] * y + R[5] * z, nz = R[6] * x + R[7] * y + R[8] * z; x = nx; y = ny; z = nz; }

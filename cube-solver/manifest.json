@@ -1,7 +1,7 @@
 {
   "name": "Cube Solver",
   "short_name": "Cube Solver",
-  "description": "Scan the six sides of your 3x3 cube with the camera and follow a short, animated solution.",
+  "description": "Scan the six sides of your 3x3 or 2x2 cube with the camera and follow a short, animated solution.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
