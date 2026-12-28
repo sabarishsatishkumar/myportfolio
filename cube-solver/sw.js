@@ -1,7 +1,7 @@
 /* Cube Solver, web edition.
    Keeps a copy of the app on the device, so it opens without a connection once it has been opened before.
    It looks after the files in its own folder only, and sends nothing anywhere. */
-var VERSION = '2.3.0-d6fd837d';
+var VERSION = '2.4.0-d1745661';
 var CACHE = 'cube-solver-' + VERSION;
 var ROOT = new URL('./', self.location).pathname;          // the folder this file is served from
 var SHELL = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
