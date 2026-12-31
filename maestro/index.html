@@ -292,8 +292,9 @@ input[type=range]{accent-color:var(--brass);width:100%}
   .tabs{grid-column:1/-1;grid-row:2;gap:20px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding-bottom:2px;justify-content:flex-start}
   .wrap{padding:0 20px 32px}
   .view{padding-top:44px}
-  .arena,.lens,.grid2,.pf{grid-template-columns:1fr;gap:44px}
-  .lab{grid-template-columns:1fr;gap:32px;margin-top:36px}
+  .arena,.lens,.grid2,.pf{grid-template-columns:minmax(0,1fr);gap:44px}
+  .lab{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:36px}
+  .arena>*,.lens>*,.grid2>*,.pf>*,.lab>*{min-width:0}
   .cases{flex-direction:row;overflow-x:auto;gap:22px;padding-bottom:8px}
   .case{min-width:210px}
   .grid3{grid-template-columns:1fr}
@@ -311,6 +312,13 @@ input[type=range]{accent-color:var(--brass);width:100%}
   .panel{padding:22px}
   .board{border-width:9px;outline-offset:-4px}
   .chip small{display:none}
+  .rp-ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .rp-ctl .btn{padding-left:0;padding-right:0;text-align:center;min-height:46px}
+  .rp-ctl #rpPlay{grid-column:1/3;order:2}.rp-ctl #rpSpeed{grid-column:3/5;width:100%;order:3}
+  .rp-ctl #rpCount{grid-column:1/-1;text-align:center;order:4}
+  #rpKeys{display:grid;grid-template-columns:1fr;gap:8px}#rpKeys .btn{text-align:left}
+  #v-replay .arena{margin-top:30px!important;gap:30px}
+  #v-replay .lede{display:none}
   .foot{padding:28px 20px 48px}
 }
 </style>
@@ -471,7 +479,7 @@ input[type=range]{accent-color:var(--brass);width:100%}
     <div>
       <div class="board" id="rpBoard"></div>
       <div class="rp-time"><div id="rpMarks"></div><input type="range" id="rpSeek" min="0" max="0" value="0" aria-label="Position in the game"></div>
-      <div class="row" style="margin-top:14px">
+      <div class="row rp-ctl" style="margin-top:14px">
         <button class="btn pri" type="button" id="rpPlay">Play</button>
         <button class="btn" type="button" id="rpFirst">Start</button>
         <button class="btn" type="button" id="rpPrev">Back</button>
