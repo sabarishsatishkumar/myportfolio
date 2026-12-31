@@ -97,32 +97,32 @@ input[type=range]{accent-color:var(--brass);width:100%}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
 /* roadmap */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:start}
-.hero h1{font-size:clamp(64px,11vw,156px);line-height:.86;font-variant-numeric:lining-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .16em;letter-spacing:-.03em}
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.hero h1{font-size:clamp(60px,10.5vw,150px);line-height:.9;font-variant-numeric:lining-nums;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .16em;letter-spacing:-.03em}
 .hero h1 b{font-weight:400}
 .hero h1 b:last-of-type{color:var(--brass)}
 .hero h1 span{font-style:italic;font-size:.3em;color:var(--mute);letter-spacing:0}
-.hero .lede{margin-top:34px}
-.setup{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;margin-top:44px;max-width:560px}
+.hero .lede{margin-top:22px;font-family:var(--display);font-style:italic;font-size:clamp(20px,2.2vw,26px);color:var(--text)}
+.setup{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:28px 44px;margin-top:46px;width:100%;max-width:760px;text-align:left;align-items:start}
 .field{display:flex;flex-direction:column;gap:6px}
-.field.wide{grid-column:1/-1}
 .field output{font-family:var(--display);color:var(--text);font-size:34px;line-height:1.1;font-variant-numeric:lining-nums}
 .stepper{display:flex;align-items:center;gap:18px;margin:2px 0 6px}
 .stepper output{min-width:3.2ch;text-align:center;font-variant-numeric:tabular-nums lining-nums}
 .stp{width:40px;height:40px;border:1px solid var(--line);background:transparent;font-family:var(--display);font-size:22px;line-height:1;display:grid;place-items:center;transition:border-color .25s,background .25s,color .25s}
 .stp:hover{border-color:var(--text);background:var(--text);color:var(--ink)}
 .stp:disabled{opacity:.3;pointer-events:none}
-.truth{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:var(--mute);max-width:56ch;font-size:14px}
-.ladder{display:flex;flex-direction:column}
-.rung{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
-.rung:first-child{border-top:0;padding-top:6px}
-.rung .rg{font-size:11px;letter-spacing:.14em;color:var(--mute);font-variant-numeric:tabular-nums}
-.rung .nm{font-family:var(--display);font-size:25px;line-height:1.1}
-.rung .tag{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
-.rung.done{opacity:.5}
-.rung.cur .nm{font-style:italic;color:var(--brass)}.rung.cur .tag{color:var(--brass)}
-.rung.far{opacity:.28}
-.rung.goal .tag{color:var(--text)}
+.truth{margin-top:30px;color:var(--mute);max-width:60ch;font-size:13px}
+.truth:empty{display:none}
+.today{max-width:760px;margin:26px auto 0;text-align:center}
+.today .focus{font-family:var(--display);font-size:clamp(26px,3.2vw,40px);line-height:1.16;margin-top:16px}
+.today .mix{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.today .mix div{display:flex;flex-direction:column-reverse;gap:6px;padding:22px 10px;border-left:1px solid var(--line)}
+.today .mix div:first-child{border-left:0}
+.today .mix span:first-child{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.today .mix span:nth-child(2){font-family:var(--display);font-size:26px;font-variant-numeric:lining-nums}
+.today .mix em{display:none}
+.today .cta{justify-content:center;margin-top:40px;gap:14px;flex-wrap:wrap}
+.today .cta .btn{text-decoration:none}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
 .grid3>.panel{border:0;border-left:1px solid var(--line)}
 .grid3>.panel:first-child{border-left:0}
@@ -141,21 +141,17 @@ input[type=range]{accent-color:var(--brass);width:100%}
 .go h3{font-size:32px;line-height:1.08}
 .go p{color:var(--mute);font-size:15px}
 .go span{color:var(--text);font-size:10px;letter-spacing:.28em;text-transform:uppercase;margin-top:auto;padding-top:14px;border-bottom:1px solid var(--brass);align-self:flex-start;padding-bottom:6px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats .panel{border:0;border-left:1px solid var(--line);background:transparent;padding:30px 28px}
-.stats .panel:first-child{border-left:0;padding-left:0}
-.stat b{display:block;font-family:var(--display);font-size:52px;line-height:1.1;font-weight:400;font-variant-numeric:lining-nums;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:96px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:40px;line-height:1.1;font-weight:400;font-variant-numeric:lining-nums;margin-top:8px}
 
-.atelier{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.at-copy{position:absolute;left:0;top:30px;pointer-events:none;max-width:330px;z-index:1}
-.at-copy .btn{pointer-events:auto;margin-top:18px}
-.at-copy h2{font-variant-numeric:lining-nums}
-.at-copy h2{font-size:clamp(26px,3.2vw,42px);font-style:italic;line-height:1.08;margin:12px 0 12px}
+.atelier{position:relative;margin-top:34px}
+.at-stage{position:relative;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 56%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 50%,#000 56%,transparent 75%)}
 #atelierGL{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
-.at-copy{z-index:2}
-#atelier{position:relative;z-index:1;display:block;width:100%;height:640px;cursor:grab;touch-action:pan-y}
-@media (max-width:1020px){#atelier{height:480px}.at-copy{position:absolute;left:16px;top:18px;max-width:260px}.at-copy .note{display:none}}
-@media (max-width:520px){#atelier{height:380px}}
+#atelier{position:relative;z-index:1;display:block;width:100%;height:600px;cursor:grab;touch-action:pan-y}
+.at-copy{display:flex;justify-content:center;align-items:baseline;gap:22px;margin-top:-34px;position:relative;z-index:2;font-variant-numeric:lining-nums}
+.lnk{background:none;border:0;border-bottom:1px solid var(--brass);padding:0 0 4px;color:var(--text);font-size:10px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer}
+@media (max-width:1020px){#atelier{height:460px}}
+@media (max-width:520px){#atelier{height:360px}.at-stage{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 82%,transparent 100%)}.setup{grid-template-columns:1fr 1fr}.setup .field:nth-child(2){grid-column:1/-1;grid-row:2}.at-copy{flex-direction:column;align-items:center;gap:12px;margin-top:-10px}.today .mix,.stats{grid-template-columns:1fr 1fr}.today .mix div:nth-child(3){border-left:0}.today .mix div:nth-child(n+3){border-top:1px solid var(--line)}.stats{gap:30px 0}}
 .rp-time{position:relative;margin-top:26px;padding-top:10px}
 #rpMarks{position:absolute;left:8px;right:8px;top:0;height:8px;pointer-events:none}
 #rpMarks i{position:absolute;top:0;width:3px;height:8px;transform:translateX(-50%)}
@@ -274,7 +270,7 @@ input[type=range]{accent-color:var(--brass);width:100%}
   .tabs{grid-column:1/-1;grid-row:2;gap:20px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding-bottom:2px;justify-content:flex-start}
   .wrap{padding:0 20px 32px}
   .view{padding-top:44px}
-  .hero,.arena,.lens,.grid2,.pf{grid-template-columns:1fr;gap:44px}
+  .arena,.lens,.grid2,.pf{grid-template-columns:1fr;gap:44px}
   .lab{grid-template-columns:1fr;gap:32px;margin-top:36px}
   .cases{flex-direction:row;overflow-x:auto;gap:22px;padding-bottom:8px}
   .case{min-width:210px}
@@ -336,50 +332,36 @@ input[type=range]{accent-color:var(--brass);width:100%}
 <!-- ROADMAP -->
 <section class="view" id="v-roadmap">
   <div class="hero">
-    <div>
-      <h1><b id="hFrom">1000</b><span>to</span><b id="hTo">3000</b></h1>
-      <p class="lede">Set where you are and where you want to be. Maestro turns the gap into the next milestone, a daily session and three ways to train.</p>
-      <div class="setup">
-        <label class="field"><span class="label">Current chess.com rating</span><input type="number" id="inRating" min="0" max="3200" step="10" inputmode="numeric" value="1000"></label>
-        <label class="field"><span class="label">Minutes per day</span><select id="inMinutes"><option>15</option><option selected>30</option><option>45</option><option>60</option><option>90</option></select></label>
-        <div class="field wide"><label class="label" for="inTarget">Target rating</label><div class="stepper"><button type="button" class="stp" id="tgMinus" aria-label="Lower target rating by 50">&minus;</button><output id="outTarget" for="inTarget">3000</output><button type="button" class="stp" id="tgPlus" aria-label="Raise target rating by 50">+</button></div><input type="range" id="inTarget" min="50" max="3200" step="50" value="3000"></div>
-      </div>
-      <p class="truth" id="truth"></p>
+    <h1><b id="hFrom">1000</b><span>to</span><b id="hTo">3000</b></h1>
+    <p class="lede" id="heroLede">Your next milestone is 1400.</p>
+    <div class="setup">
+      <label class="field"><span class="label">Current rating</span><input type="number" id="inRating" min="0" max="3200" step="10" inputmode="numeric" value="1000"></label>
+      <div class="field"><label class="label" for="inTarget">Target rating</label><div class="stepper"><button type="button" class="stp" id="tgMinus" aria-label="Lower target rating by 50">&minus;</button><output id="outTarget" for="inTarget">3000</output><button type="button" class="stp" id="tgPlus" aria-label="Raise target rating by 50">+</button></div><input type="range" id="inTarget" min="50" max="3200" step="50" value="3000"></div>
+      <label class="field"><span class="label">Minutes per day</span><select id="inMinutes"><option>15</option><option selected>30</option><option>45</option><option>60</option><option>90</option></select></label>
     </div>
-    <div><div class="label" style="margin-bottom:18px">The ascent</div><div class="ladder" id="ladder"></div></div>
+    <p class="truth" id="truth"></p>
   </div>
 
-  <div class="sec atelier">
-    <div class="at-copy"><div class="label">Your road, in three dimensions</div><h2 id="rmTitle">1000 to 3000</h2><p class="note">Each plinth is a milestone between your rating and your target. One piece makes the climb, changing from pawn to bishop, rook and queen as it rises, and is crowned king at your target. Drag to look around.</p><button class="btn" id="rmReplay" type="button">Replay the ascent</button></div>
-    <canvas id="atelierGL" aria-hidden="true"></canvas>
-    <canvas id="atelier" role="img" aria-label="Animated three-dimensional staircase of milestones rising from your current rating to your target rating"></canvas>
+  <div class="atelier">
+    <div class="at-stage">
+      <canvas id="atelierGL" aria-hidden="true"></canvas>
+      <canvas id="atelier" role="img" aria-label="Animated three-dimensional staircase of milestones rising from your current rating to your target rating"></canvas>
+    </div>
+    <div class="at-copy"><span class="label" id="rmTitle">1000 to 3000</span><button class="lnk" id="rmReplay" type="button">Replay the ascent</button></div>
   </div>
 
-  <div class="sec">
-    <h2 id="msTitle">Next milestone</h2>
-    <div class="grid2">
-      <div class="panel"><div class="label">What decides games at this level</div><p id="msFocus" style="font-family:var(--display);font-size:30px;line-height:1.2;margin-top:14px"></p><ul class="skills" id="msSkills"></ul></div>
-      <div class="panel"><div class="label">Today's session</div><div class="mix" id="mix"></div></div>
-    </div>
+  <div class="today">
+    <div class="label" id="msTitle">Next milestone</div>
+    <p class="focus" id="msFocus"></p>
+    <div class="mix" id="mix"></div>
+    <div class="row cta"><a class="btn pri" href="#arena">Play a coached game</a><a class="btn" href="#chess-com">Review my chess.com games</a></div>
   </div>
 
-  <div class="sec">
-    <h2>Train</h2>
-    <div class="grid3">
-      <a class="panel go" href="#arena"><div class="label">Arena</div><h3>Play a coached game</h3><p>An opponent matched to your rating. Every move you make is graded against the engine's best, and the game ends with a review.</p><span>Open the arena</span></a>
-      <a class="panel go" href="#butterfly-lab"><div class="label">Butterfly Lab</div><h3>One move, two futures</h3><p>Short positions where a single decision splits the game. Choose, then watch both timelines play out side by side.</p><span>Open the lab</span></a>
-      <a class="panel go" href="#board-lens"><div class="label">Board Lens</div><h3>Augment a real board</h3><p>Photograph your own board, mark its corners and see best moves and loose pieces drawn onto it.</p><span>Open the lens</span></a>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>Progress</h2>
-    <div class="stats">
-      <div class="panel stat"><span class="label">Training rating</span><b id="stRating">1000</b></div>
-      <div class="panel stat"><span class="label">Coached games</span><b id="stGames">0</b></div>
-      <div class="panel stat"><span class="label">Average accuracy</span><b id="stAcc">n/a</b></div>
-      <div class="panel stat"><span class="label">Lab positions solved</span><b id="stLab">0 / 7</b></div>
-    </div>
+  <div class="stats">
+    <div class="stat"><span class="label">Training rating</span><b id="stRating">1000</b></div>
+    <div class="stat"><span class="label">Coached games</span><b id="stGames">0</b></div>
+    <div class="stat"><span class="label">Average accuracy</span><b id="stAcc">n/a</b></div>
+    <div class="stat"><span class="label">Lab positions solved</span><b id="stLab">0 / 7</b></div>
   </div>
 </section>
 
@@ -1045,7 +1027,7 @@ const BANDS=[
  {lo:1800,hi:2200,name:'Positional play',focus:'Win without tactics: squeeze, restrict, convert.',skills:['Prophylaxis: ask what your opponent wants and stop it first.','Build a compact opening repertoire you understand, not memorise.','Rook endings and technique: convert an extra pawn reliably.'],mix:[30,30,20,20]},
  {lo:2200,hi:2500,name:'Master craft',focus:'Depth, discipline and preparation against specific opponents.',skills:['Deep calculation training on studies and hard positions, without moving pieces.','Opening preparation with a coach or training partner.','Regular over-the-board or long time control games against masters.'],mix:[30,30,15,25]},
  {lo:2500,hi:3200,name:'World elite',focus:'The level of professional grandmasters.',skills:['Full-time study with a team and engine-led preparation.','A constant diet of elite competition.','Physical and mental conditioning for long events.'],mix:[25,30,15,30]}];
-const MIXN=['Tactics and calculation','Coached games and review','Endgames','Openings'];
+const MIXN=['Tactics','Coached games','Endgames','Openings'];
 const bandOf=r=>BANDS.find(b=>r<b.hi)||BANDS[BANDS.length-1];
 const CFG=window.MAESTRO_CONFIG||{},CLOUD_ON=!!(CFG.supabaseUrl&&CFG.supabaseKey);
 let sb=null,cloudUser=null,cloudT=0,cloudBusy=false,cloudDirty=false,recovering=false;
@@ -1103,23 +1085,13 @@ function renderRoadmap(){
   $('hFrom').textContent=P.rating;$('hTo').textContent=P.target;$('outTarget').textContent=P.target;
   $('chipRating').textContent=P.app;
   const t=P.target;
-  $('truth').textContent=t<=P.rating?'Your target is at or below your current rating. Move it up to build a plan.':
-    t>=2700?'A 3000 rating on chess.com belongs to a small group of elite grandmasters, mostly in blitz and bullet. No app can promise it. What an app can do is make every milestone on the way concrete, so this plan is built around the next one.':
-    t>=2200?'This is master territory. Expect years of structured work and regular rated games against stronger opponents.':
-    'A realistic goal with steady daily work. Below 1800, most of the gain comes from tactics and from reviewing your own games.';
   const cur=bandOf(P.rating);
-  $('ladder').innerHTML=BANDS.slice().reverse().map(b=>{
-    let cl='rung',tag='';
-    if(b===cur){cl+=' cur';tag='You are here';}
-    else if(P.rating>=b.hi){cl+=' done';tag='Cleared';}
-    else if(b.lo>=t){cl+=' far';}
-    if(b!==cur&&t>b.lo&&t<=b.hi){cl+=' goal';tag='Your target';}
-    return `<div class="${cl}"><span class="rg">${b.lo||'Under'}${b.lo?' to '+b.hi:' '+b.hi}</span><span class="nm">${b.name}</span><span class="tag">${tag}</span></div>`;
-  }).join('');
+  $('truth').textContent=t<=P.rating?'Your target is at or below your current rating. Move it up to build a plan.':
+    t>=2700?'A rating this high belongs to elite grandmasters. No app can promise it, so the plan is built around your next milestone.':'';
   const ms=t>P.rating?Math.min(cur.hi,t):cur.hi;
-  $('msTitle').textContent='Next milestone: '+ms;
+  $('msTitle').textContent='What decides games on the way to '+ms;
+  $('heroLede').textContent=t>P.rating?'Your next milestone is '+ms+'.':'Choose a target above your rating.';
   $('msFocus').textContent=cur.focus;
-  $('msSkills').innerHTML=cur.skills.map(x=>`<li>${x}</li>`).join('');
   $('mix').innerHTML=cur.mix.map((p,i)=>`<div><span>${MIXN[i]}</span><span>${Math.round(P.minutes*p/100)} min</span><em><i style="width:${p}%"></i></em></div>`).join('');
   if(R3)R3.set(P.rating,P.target);
   $('stRating').textContent=P.app;$('stGames').textContent=P.games;
@@ -2471,6 +2443,7 @@ void main(){
     const text=(s,x,y,font,fill)=>{c.font=font;c.lineWidth=3;c.strokeStyle='rgba(8,7,6,.8)';c.strokeText(s,x,y);c.fillStyle=fill;c.fillText(s,x,y);};
     nodes.forEach((nd,i)=>{const o=steps[i],a=labA*o.al;if(a<.02)return;const e=top(i),q=tr([e[0],e[1]+(i===N-1&&N>1?104:76),e[2]]),s=pj(q),k=F/q[2],lit=o.lit;
       c.globalAlpha=a;text(nd.v,s[0],s[1],`400 ${Math.max(15,17*k)}px "Bodoni Moda",Didot,Georgia,serif`,lit>.5?'#fbe9b4':'rgba(241,235,222,.92)');
+      if(W<560&&i<N-1)return;   /* narrow screens: captions only on the first and last milestone */
       try{c.letterSpacing='2px';}catch(x){}text(nd.cap.toUpperCase(),s[0],s[1]+Math.max(12,7.5*k),`400 ${Math.max(8.5,5*k)}px Jost,Futura,sans-serif`,lit>.5?'rgba(240,213,140,.95)':'rgba(154,145,132,.95)');try{c.letterSpacing='0px';}catch(x){}});
     if(journey){const a=smooth(clamp((fl-.1)/.14))*smooth(clamp((.9-fl)/.14));if(a>.02){const q=tr([piece.pos[0],piece.pos[1]+ph+15,piece.pos[2]]),s=pj(q),k=F/q[2];c.globalAlpha=a;text(Math.round(lerp(nodes[i0].v,nodes[i1].v,fl)/10)*10,s[0],s[1],`400 ${Math.max(13,13*k)}px "Bodoni Moda",Didot,Georgia,serif`,'#fbe9b4');}}
     c.globalAlpha=1;
