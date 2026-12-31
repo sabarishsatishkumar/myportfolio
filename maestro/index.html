@@ -8,7 +8,7 @@
 <meta name="author" content="Sabarish Satish Kumar">
 <meta name="copyright" content="&copy; 2026 Sabarish Satish Kumar. All rights reserved.">
 <title>Maestro chess lab</title>
-<meta name="claude:search" content="Maestro is a chess training app. You set your current and target rating, follow a milestone roadmap, play coached games against a built-in engine with move-by-move feedback, solve mini-games that show how one move changes a whole game, and overlay best moves on a photo of a real chess board. Black, ivory and gold interface in the manner of a luxury fashion house, with an inlaid ivory and green marble board and a welcome screen with sign in and sign up, password-protected accounts tied to an email that each keep their own history, a replay of every finished game with the better line shown, achievements and sharing to LinkedIn and Gmail, turned ivory and onyx pieces with gold fittings, and an animated three-dimensional roadmap of milestones from the current rating to the target. Also known as a chess trainer, chess coach or chess improvement tool.">
+<meta name="claude:search" content="Maestro is a chess training app. You set your current and target rating, follow a milestone roadmap, play coached games against a built-in engine with move-by-move feedback, solve mini-games that show how one move changes a whole game, and overlay best moves on a photo of a real chess board. Black, ivory and gold interface in the manner of a luxury fashion house, with an inlaid ivory and green marble board and a start page with sign in, sign up and chess.com sign-up by username, chess.com game import with findings on where to improve, password-protected accounts tied to an email that each keep their own history, a replay of every finished game with the better line shown, achievements and sharing to LinkedIn and Gmail, turned ivory and onyx pieces with gold fittings, and an animated three-dimensional roadmap of milestones from the current rating to the target. Also known as a chess trainer, chess coach or chess improvement tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -36,12 +36,16 @@ p{margin:0}
 ::selection{background:var(--brass);color:var(--ink)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px 40px}
 
-#gate{position:fixed;inset:0;z-index:60;background:radial-gradient(900px 600px at 50% 20%,rgba(130,106,70,.28),rgba(10,9,8,.97) 60%),var(--ink);display:grid;place-items:center;padding:24px;overflow:auto}
-.gate-in{max-width:620px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;animation:enter .9s cubic-bezier(.2,.7,.2,1) both}
-.gate-in .brand{font-size:clamp(34px,7vw,56px);grid-column:auto}
-.gate-in h1{font-size:clamp(34px,5.4vw,58px);font-style:italic;line-height:1.05}
-.gate-in p{color:var(--mute);max-width:46ch;font-size:17px}
-.gate-in .row{justify-content:center}.gate-in .btn{padding:16px 34px}
+#gate{position:fixed;inset:0;z-index:60;background:radial-gradient(900px 600px at 30% 15%,rgba(130,106,70,.26),rgba(10,9,8,.98) 62%),var(--ink);display:grid;place-items:center;padding:28px 24px;overflow:auto}
+.gate-in{width:100%;max-width:1080px;display:grid;grid-template-columns:1.1fr minmax(320px,430px);gap:64px;align-items:center;animation:enter .7s cubic-bezier(.2,.7,.2,1) both}
+.gate-l{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.gate-l .brand{font-size:clamp(30px,5vw,46px);text-align:left;margin:0}
+.gate-l h1{font-size:clamp(34px,4.8vw,60px);font-style:italic;line-height:1.04}
+.gate-l>p{color:var(--mute);max-width:44ch;font-size:17px}
+.gate-cc{border-top:1px solid var(--line);padding-top:22px;width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px}
+.gate-cc input{flex:1;min-width:180px;font-family:var(--body);font-size:16px}
+.gate-r .panel{background:rgba(15,14,12,.92)}
+@media (max-width:860px){.gate-in{grid-template-columns:1fr;gap:34px}#gate{place-items:start center}}
 .linkbtn{background:none;border:0;border-bottom:1px solid var(--line);padding:4px 0;color:var(--mute);font-size:11px;letter-spacing:.22em;text-transform:uppercase;display:inline-block}
 .linkbtn:hover{color:var(--text);border-bottom-color:var(--brass)}
 /* house bar and rail */
@@ -50,7 +54,7 @@ p{margin:0}
 .rail-in{max-width:1240px;margin:0 auto;padding:18px 32px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
 .brand{grid-column:2;grid-row:1;text-align:center;font-family:var(--display);font-size:30px;letter-spacing:.42em;margin-right:-.42em;line-height:1}
 .brand small{display:block;font-family:var(--body);font-size:9px;letter-spacing:.5em;margin:8px -.5em 0 0;color:var(--brass);text-transform:uppercase;font-weight:400}
-.tabs{grid-column:1/-1;grid-row:2;display:flex;gap:34px;flex-wrap:wrap;justify-content:center}
+.tabs{grid-column:1/-1;grid-row:2;display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
 .tabs a{color:var(--mute);text-decoration:none;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;padding:6px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
 .tabs a:hover{color:var(--text)}
 .tabs a.on{color:var(--text);border-bottom-color:var(--brass)}
@@ -158,6 +162,11 @@ input[type=range]{accent-color:var(--brass);width:100%}
 #rpMarks i.inacc{background:var(--warn)}#rpMarks i.mist{background:#dd9a62}#rpMarks i.blun{background:var(--bad)}
 .board.ghost{outline-color:#fbe9b4;box-shadow:0 0 0 2px var(--brass),0 0 70px rgba(201,171,110,.5),0 60px 120px rgba(0,0,0,.8)}
 .board.ghost::before{content:"The better way";position:absolute;top:-40px;left:-16px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);white-space:nowrap}
+.ccbar{height:1px;background:var(--line);margin-top:6px}.ccbar i{display:block;height:1px;width:0;background:var(--brass);box-shadow:0 0 0 .5px var(--brass);transition:width .4s}
+.find{display:flex;flex-direction:column;margin-top:8px}
+.find>div{padding:18px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.find>div:first-child{border-top:0}
+.find strong{font-family:var(--display);font-weight:400;font-style:italic;font-size:24px;line-height:1.15;color:var(--brass)}
+.find small{color:var(--mute);font-size:13.5px}.find p{font-size:15px}
 .glist{display:flex;flex-direction:column;margin-top:8px;max-height:320px;overflow:auto}
 .glist>div{display:grid;grid-template-columns:96px 1fr auto;gap:2px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .glist span{font-size:11px;letter-spacing:.1em;color:var(--mute);grid-row:1/3}
@@ -295,11 +304,17 @@ input[type=range]{accent-color:var(--brass);width:100%}
 <linearGradient id="gAu"><stop offset="0" stop-color="#fbe9b4"/><stop offset=".45" stop-color="#c9a55e"/><stop offset="1" stop-color="#7a5a22"/></linearGradient>
 </defs></svg>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gate-in">
-  <div class="brand">MAESTRO<small>Maison d'&eacute;checs</small></div>
-  <h1 id="gateTitle">Your road to mastery, kept in your name</h1>
-  <p>Coached games, replays with the better line, and a roadmap from your rating to your target. Sign in to pick up where you left off.</p>
-  <div class="row"><button class="btn pri" type="button" id="gateIn">Sign in</button><button class="btn" type="button" id="gateUp">Create account</button></div>
-  <button class="linkbtn" type="button" id="gateGuest">Continue as guest</button>
+  <div class="gate-l">
+    <div class="brand">MAESTRO<small>Maison d'&eacute;checs</small></div>
+    <h1 id="gateTitle">Your road to mastery, kept in your name</h1>
+    <p>Coached games, replays with the better line, your chess.com games analysed, and a roadmap from your rating to your target.</p>
+    <div class="gate-cc">
+      <div class="label">Play on chess.com?</div>
+      <div class="row"><input type="text" id="gateCc" placeholder="Your chess.com username" autocomplete="off" maxlength="40" aria-label="Chess.com username"><button class="btn" type="button" id="gateCcGo">Sign up with chess.com</button></div>
+      <p class="note" id="gateCcMsg">We read your public rating and games from your username. Maestro never asks for your chess.com password.</p>
+    </div>
+  </div>
+  <div class="gate-r" id="gateForm"></div>
 </div></div>
 <div class="house">Maison d'&eacute;checs &middot; The art of the decisive move</div>
 <header class="rail"><div class="rail-in">
@@ -309,6 +324,7 @@ input[type=range]{accent-color:var(--brass);width:100%}
     <a href="#butterfly-lab" data-v="butterfly-lab">Butterfly Lab</a>
     <a href="#board-lens" data-v="board-lens">Board Lens</a>
     <a href="#replay" data-v="replay">Replay</a>
+    <a href="#chess-com" data-v="chess-com">Chess.com</a>
     <a href="#profile" data-v="profile">Profile</a>
   </nav>
   <div class="brand">MAESTRO<small>Maison d'&eacute;checs</small></div>
@@ -471,6 +487,31 @@ input[type=range]{accent-color:var(--brass);width:100%}
   </div>
 </section>
 
+<!-- CHESS.COM -->
+<section class="view" id="v-chess-com">
+  <div class="label">Chess.com</div>
+  <h2 class="title" style="margin-top:14px">Your chess.com games, analysed</h2>
+  <p class="lede" style="margin-top:22px">Connect your username and Maestro pulls in your recent games, grades every move you played and shows where your rating points are going. New games are picked up each time you open the site.</p>
+  <div class="pf">
+    <div>
+      <div class="panel">
+        <div class="label">Connection</div>
+        <label class="field" style="margin-top:20px"><span class="label">Chess.com username</span><input type="text" id="ccUser" autocomplete="off" maxlength="40"></label>
+        <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="ccConnect">Connect and analyse</button></div>
+        <p class="note" id="ccStatus" role="status" style="margin-top:16px;min-height:2.8em"></p>
+        <div class="ccbar"><i id="ccBar"></i></div>
+        <p class="note" style="margin-top:16px">Only your public username is used. Maestro reads the games chess.com already publishes and never asks for your chess.com password.</p>
+      </div>
+      <div class="panel" style="margin-top:22px"><div class="label" style="margin-bottom:12px">Snapshot</div>
+        <div class="kv"><span>Latest chess.com rating</span><span id="ccRating">n/a</span><span>Games analysed</span><span id="ccCount">0</span><span>Average accuracy</span><span id="ccAcc">n/a</span><span>Won / drawn / lost</span><span id="ccWdl">n/a</span></div></div>
+    </div>
+    <div class="side">
+      <div class="panel"><div class="label">Where you can improve</div><div class="find" id="ccFind"></div></div>
+      <div class="panel"><div class="label">Analysed games</div><div class="glist" id="ccGames"></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- PROFILE -->
 <section class="view" id="v-profile">
   <div class="label">Profile</div>
@@ -478,7 +519,7 @@ input[type=range]{accent-color:var(--brass);width:100%}
   <p class="lede" id="pfLede" style="margin-top:22px"></p>
   <div class="pf">
     <div>
-      <form class="panel" id="pfForm" novalidate>
+      <div id="pfFormHome"><form class="panel" id="pfForm" novalidate>
         <div class="label" id="pfFormLabel">Sign in</div>
         <label class="field" id="rowEmail" style="margin-top:22px"><span class="label">Email</span><input type="email" id="pfEmail" autocomplete="username" maxlength="120"></label>
         <label class="field" id="rowPw" style="margin-top:22px"><span class="label" id="pfPwLabel">Password</span><input type="password" id="pfPw" autocomplete="current-password" maxlength="200"></label>
@@ -492,7 +533,7 @@ input[type=range]{accent-color:var(--brass);width:100%}
         <div class="row" style="margin-top:8px"><button class="btn pri" type="submit" id="pfSubmit">Sign in</button><button class="btn" type="button" id="pfSwap">Create an account</button><button class="btn" type="button" id="pfCancel" hidden>Cancel</button></div>
         <button class="linkbtn" type="button" id="pfForgot" style="margin-top:16px">Forgot your password?</button>
         <p class="note" id="pfFormNote" style="margin-top:16px"></p>
-      </form>
+      </form></div>
       <div class="panel" id="pfCard" hidden>
         <div class="pfhead"><div class="mono-gram" id="pfMono"></div><div><h3 id="pfShowName"></h3><p class="note" id="pfShowMeta"></p></div></div>
         <div class="kv" style="margin-top:26px"><span>Training rating</span><span id="pfRating"></span><span>Target</span><span id="pfTarget"></span><span>Coached games</span><span id="pfGames"></span><span>Wins</span><span id="pfWins"></span><span>Average accuracy</span><span id="pfAcc"></span></div>
@@ -1083,7 +1124,7 @@ function renderRoadmap(){
   if(R3)R3.set(P.rating,P.target);
   $('stRating').textContent=P.app;$('stGames').textContent=P.games;
   $('stAcc').textContent=P.accN?Math.round(P.accSum/P.accN)+'%':'n/a';
-  renderProfile();
+  renderProfile();renderCC();
   $('stLab').textContent=Object.values(P.lab).filter(v=>v==='ok').length+' / '+LAB_N;
 }
 function readSetup(){
@@ -1426,7 +1467,7 @@ $('lensUndo').onclick=()=>{back(Z.g);Z.sel=-1;lensThink();lensDraw();};
 ['lensBest','lensLoose','lensGhost'].forEach(id=>$(id).addEventListener('change',lensDraw));
 
 /* ---------- routing and boot ---------- */
-const VIEWS=['roadmap','arena','butterfly-lab','board-lens','replay','profile'];
+const VIEWS=['roadmap','arena','butterfly-lab','board-lens','replay','chess-com','profile'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'roadmap';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
@@ -1462,16 +1503,17 @@ function shareLinks(){
   $('shLinkedIn').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(tx);
   $('shGmail').href='https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent('My chess progress with Maestro')+'&body='+encodeURIComponent(tx);
 }
+const allGames=()=>(P.history||[]).concat(Array.isArray(P.cc)?P.cc:[]).sort((a,b)=>a.d-b.d);
 function renderHistory(){
-  const h=P.history||[];
+  const h=P.history||[],all=allGames();
   if(h.length<2)$('pfChart').innerHTML='<text x="160" y="48" fill="#9a9184" font-size="11" text-anchor="middle" font-family="Jost,sans-serif">Your rating line appears after two finished games</text>';
   else{
     const v=[h[0].rating-h[0].delta].concat(h.map(g=>g.rating)),lo=Math.min(...v)-15,hi=Math.max(...v)+15,X=i=>14+i*(292/(v.length-1)),Y=x=>80-62*(x-lo)/(hi-lo);
     const pts=v.map((x,i)=>X(i).toFixed(1)+','+Y(x).toFixed(1)).join(' ');
     $('pfChart').innerHTML=`<polygon points="14,84 ${pts} 306,84" fill="rgba(201,171,110,.1)"/><polyline points="${pts}" fill="none" stroke="#c9ab6e" stroke-width="1.5"/><circle cx="${X(v.length-1)}" cy="${Y(v[v.length-1])}" r="3.2" fill="#fbe9b4"/><text x="14" y="94" fill="#9a9184" font-size="8.5" font-family="Jost,sans-serif">${v[0]} on ${esc(dstr(h[0].d))}</text><text x="306" y="94" fill="#f1ebde" font-size="8.5" text-anchor="end" font-family="Jost,sans-serif">${v[v.length-1]} now</text>`;
   }
-  $('pfGamesList').innerHTML=h.length?h.map((g,i)=>`<div><span>${esc(dstr(g.d))}</span><strong>${RES(g.res)} against ${esc(g.opp)}</strong><small>${g.acc}% accuracy · rating ${g.rating} (${g.delta>=0?'+':''}${g.delta}) · ${Math.ceil(g.moves.length/2)} moves</small><button class="btn" type="button" data-g="${i}">Replay</button></div>`).reverse().join(''):
-    '<p class="note" style="padding:14px 0">No finished games yet. Every game you complete in the Arena is kept here with its replay.</p>';
+  $('pfGamesList').innerHTML=all.length?all.map((g,i)=>`<div><span>${esc(dstr(g.d))}</span><strong>${RES(g.res)} against ${esc(g.opp)}</strong><small>${g.acc}% accuracy · ${g.src==='cc'?'chess.com '+esc(g.tc):'rating '+g.rating+' ('+(g.delta>=0?'+':'')+g.delta+')'} · ${Math.ceil(g.moves.length/2)} moves</small><button class="btn" type="button" data-g="${i}">Replay</button></div>`).reverse().join(''):
+    '<p class="note" style="padding:14px 0">No finished games yet. Every game you complete in the Arena, and every chess.com game once you connect your username, is kept here with its replay.</p>';
 }
 function renderProfile(){
   const has=IDX.active!=='guest'&&!!P.profile,pr=P.profile;
@@ -1518,12 +1560,14 @@ function renderProfile(){
   if(!$('shareText').value)$('shareText').value=shareDefault();
   shareLinks();
 }
-/* ---- welcome gate: sign in or sign up when the page opens ---- */
-let gateDone=false;try{gateDone=sessionStorage.getItem('maestro.gate')==='1';}catch(e){}
-function gate(show){$('gate').hidden=!show;document.documentElement.style.overflow=show?'hidden':'';}
-const gateGo=m=>{gate(false);pfMode=m;pfClear();$('pfErr').textContent=$('pfInfo').textContent='';location.hash='profile';renderProfile();setTimeout(()=>$('pfEmail').focus(),60);};
-$('gateIn').onclick=()=>gateGo('signin');$('gateUp').onclick=()=>gateGo('signup');
-$('gateGuest').onclick=()=>{gate(false);gateDone=true;try{sessionStorage.setItem('maestro.gate','1');}catch(e){}};
+/* ---- start page: while nobody is signed in, the site opens on sign in / sign up ---- */
+let gateWas=false;
+function gate(show){
+  const f=$('pfForm'),home=show?$('gateForm'):$('pfFormHome');if(f.parentNode!==home)home.appendChild(f);
+  $('gate').hidden=!show;document.documentElement.style.overflow=show?'hidden':'';
+  if(!show&&gateWas&&!recovering){if(location.hash&&location.hash!=='#roadmap')location.hash='roadmap';else route();$('rmReplay').click();}
+  gateWas=show;
+}
 /* ---- hosted accounts (GitHub build): Supabase handles login, confirmation and reset emails ---- */
 const siteUrl=()=>location.origin+location.pathname;
 const cloudMsg=e=>{const m=String((e&&e.message)||'');
@@ -1539,8 +1583,9 @@ async function cloudOpen(user){
   if(!st){adopted=IDX.active==='guest'&&hasProgress();st={v:3,ts:Date.now(),P:adopted?plain(P):JSON.parse(P0),arena:adopted?stateObj().arena:null};}
   st.P.profile={name:(st.P.profile&&st.P.profile.name)||(row&&row.name)||md.name||user.email.split('@')[0],email:user.email,chess:(st.P.profile&&st.P.profile.chess)||(row&&row.chess_username)||md.chess||'',since:Date.parse(user.created_at)||Date.now()};
   if(st.P.digest==null)st.P.digest=row?row.digest_opt_in!==false:md.digest!==false;
+  if(CC.found&&CC.found.rating&&st.P.profile.chess.toLowerCase()===CC.found.user&&!st.P.games&&!(st.P.cc&&st.P.cc.length))st.P.rating=st.P.app=CC.found.rating;
   cloudUser=user;IDX.active=key;localTs=st.ts||0;pfMode=recovering?'newpw':'';$('shareText').value='';
-  applyState(st);if(adopted)store.del(LSP+'guest');save();gate(false);
+  applyState(st);if(adopted)store.del(LSP+'guest');save();gate(false);ccAuto();
   if(recovering)location.hash='profile';
   RP.G=null;if(location.hash==='#replay')rpEnsure();renderProfile();
 }
@@ -1548,7 +1593,7 @@ let cloudGone=false;
 async function cloudSignOut(){
   const key=IDX.active;clearTimeout(cloudT);if(!cloudGone){cloudDirty=true;await cloudSave();}cloudGone=false;
   try{await sb.auth.signOut();}catch(e){}
-  cloudUser=null;store.del(LSP+key);IDX.active='guest';pfMode='';$('shareText').value='';applyState(store.get(LSP+'guest'));gate(true);
+  cloudUser=null;store.del(LSP+key);IDX.active='guest';pfMode='';$('shareText').value='';clearTimeout(CC.timer);applyState(store.get(LSP+'guest'));gate(true);
 }
 async function cloudInit(){
   try{
@@ -1556,8 +1601,8 @@ async function cloudInit(){
     sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
     sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;setTimeout(()=>{gate(false);pfMode='newpw';location.hash='profile';renderProfile();},0);}});
     const r=await sb.auth.getSession();
-    if(r&&r.data&&r.data.session)await cloudOpen(r.data.session.user);else{renderProfile();if(!recovering&&!gateDone)gate(true);}
-  }catch(e){$('pfErr').textContent='The account service could not be reached. Check your connection and reload the page.';if(!gateDone)gate(true);}
+    if(r&&r.data&&r.data.session)await cloudOpen(r.data.session.user);else{renderProfile();if(!recovering)gate(true);}
+  }catch(e){$('pfErr').textContent='The account service could not be reached. Check your connection and reload the page.';gate(true);}
 }
 async function cloudSubmit(mode,f){
   const info=tx=>{$('pfErr').textContent='';$('pfInfo').textContent=tx;$('pfSubmit').disabled=false;};
@@ -1609,6 +1654,8 @@ async function switchTo(key,ck,fresh){
   sessKey=ck||null;IDX.active=key;delete IDX.lastEmail;localTs=(st&&st.ts)||0;pfMode='';$('shareText').value='';lastBlob=null;
   applyState(st);store.set(LSI,IDX);idxDirty=true;if(fresh)save();else if(dbReady)queueDb();
   RP.G=null;if(location.hash==='#replay')rpEnsure();
+  gate(key==='guest');
+  ccAuto();
 }
 const pfFail=(msg,id)=>{$('pfErr').textContent=msg;$('pfSubmit').disabled=false;if(id)$(id).focus();};
 $('pfForm').addEventListener('submit',async e=>{
@@ -1647,6 +1694,7 @@ $('pfForm').addEventListener('submit',async e=>{
     const salt=CR.getRandomValues(new Uint8Array(16)),ck=await deriveKey(pw,salt),chk=await seal(ck,{ok:1});
     const adopt=IDX.active==='guest'&&hasProgress();
     const np=adopt?plain(P):JSON.parse(P0);np.profile={name,email,chess,since:Date.now()};
+    if(CC.found&&CC.found.rating&&chess.toLowerCase()===CC.found.user&&!np.games)np.rating=np.app=CC.found.rating;
     const st={v:3,ts:Date.now(),P:np,arena:adopt?stateObj().arena:null};
     IDX.list.push({key,name,email,salt:b64(salt),chk});
     if(remember)await KDB.set(key,ck);
@@ -1663,7 +1711,7 @@ $('pfEdit').onclick=()=>{pfMode='edit';$('pfDigest').checked=P.digest!==false;$(
 $('pfCancel').onclick=()=>{pfMode='';$('pfErr').textContent='';pfClear();renderProfile();};
 $('pfOthersList').addEventListener('click',async e=>{const b=e.target.closest('[data-p]');if(!b)return;const k=b.dataset.p;
   if(k==='+'){pfMode='signup';pfClear();renderProfile();return $('pfEmail').focus();}
-  if(k==='guest'){if(CLOUD_ON)return cloudSignOut();await KDB.del(IDX.active);await switchTo('guest',null);if(!gateDone)gate(true);return;}
+  if(k==='guest'){if(CLOUD_ON)return cloudSignOut();await KDB.del(IDX.active);await switchTo('guest',null);return;}
   const en=entryOf(k);if(!en)return;
   if(en.salt){const ck=await KDB.get(k);if(ck){try{return await switchTo(k,ck);}catch(x){}}
     pfMode='signin';pfClear();$('pfEmail').value=en.email;renderProfile();return $('pfPw').focus();}
@@ -1707,7 +1755,7 @@ $('shCopy').onclick=()=>{
 const RP={G:null,sel:-1,fens:[],mv:[],by:{},i:0,playing:false,speed:1,tm:0,tok:0,ghost:null};
 const CLS={inacc:'Inaccuracy',mist:'Mistake',blun:'Blunder'};
 function rpLoad(k){
-  const h=P.history||[];rpStop();RP.tok++;RP.ghost=null;
+  const h=allGames();rpStop();RP.tok++;RP.ghost=null;
   if(!h.length){RP.G=null;RP.sel=-1;RP.fens=[E.START];RP.mv=[];RP.by={};RP.i=0;return rpRender();}
   RP.sel=(k==null||k<0||k>=h.length)?h.length-1:k;const G=h[RP.sel],g=newGame();
   RP.fens=[E.toFEN(g.s)];RP.mv=[];
@@ -1715,7 +1763,7 @@ function rpLoad(k){
   RP.by={};for(const e of G.log||[])RP.by[e.p]=e;
   RP.G=G;RP.i=0;rpRender();
 }
-function rpEnsure(){const h=P.history||[];if(!RP.G||h[RP.sel]!==RP.G)rpLoad(-1);else rpRender();}
+function rpEnsure(){const h=allGames();if(!RP.G||h[RP.sel]!==RP.G)rpLoad(-1);else rpRender();}
 const mvNo=ply=>Math.ceil(ply/2)+(ply%2?'.':'...');
 function rpRender(){
   const G=RP.G,n=RP.mv.length,i=RP.i,gh=RP.ghost,e=RP.by[i],bd=$('rpBoard');
@@ -1732,10 +1780,10 @@ function rpRender(){
   ['rpPlay','rpFirst','rpPrev','rpNext','rpLast'].forEach(id=>$(id).disabled=!G);
   $('rpGhostBtn').hidden=!!gh||!(e&&e.c&&e.b);$('rpBackGame').hidden=!gh;
   const V=$('rpV'),T=$('rpT');V.className='v';
-  if(!G){$('rpLabel').textContent='Replay';V.textContent='No games yet';T.textContent='Finish a game in the Arena and it is kept here. You can then watch it back, slowed down at the turning points, with the better move shown on the board.';}
+  if(!G){$('rpLabel').textContent='Replay';V.textContent='No games yet';T.textContent='Finish a game in the Arena, or connect your chess.com username, and your games are kept here. You can then watch it back, slowed down at the turning points, with the better move shown on the board.';}
   else if(gh){$('rpLabel').textContent='The better way';V.textContent=gh.line[0];V.classList.add('best');
     const you=G.you===0?1:-1;T.textContent='Instead of '+RP.mv[i-1].san+': '+gh.text+(gh.done?' The engine rated your move at '+fmt(e.em)+' for you, and this line at '+fmt(e.eb)+'.':' Calculating the continuation...');}
-  else if(!i){$('rpLabel').textContent=dstr(G.d)+' · '+RES(G.res)+' against '+G.opp;V.textContent='Ready';T.textContent='Press Play. The replay slows down at each mistake and marks the move the engine preferred with a gold arrow.';}
+  else if(!i){$('rpLabel').textContent=dstr(G.d)+' · '+RES(G.res)+' against '+G.opp+(G.src==='cc'?' · chess.com':'');V.textContent='Ready';T.textContent='Press Play. The replay slows down at each mistake and marks the move the engine preferred with a gold arrow.';}
   else{const mine=((i-1)%2)===(G.you===0?0:1);$('rpLabel').textContent=mvNo(i)+' '+RP.mv[i-1].san+(mine?' · your move':' · opponent');
     if(e&&e.c){V.textContent=CLS[e.c];V.classList.add(e.c);T.textContent='You played '+RP.mv[i-1].san+'. It gave up about '+(e.l/100).toFixed(1)+' pawns. The better way was '+e.b+', shown by the gold arrow.';}
     else if(mine){V.textContent=e&&e.l<25?'Best move':'Good move';V.classList.add('best');T.textContent=e&&e.b&&e.b!==RP.mv[i-1].san?'A sound move. The engine saw '+e.b+' as an equal or slightly better choice.':'This matched the engine\'s first choice.';}
@@ -1753,8 +1801,8 @@ function rpRender(){
   /* turning points */
   const keys=G?(G.log||[]).filter(x=>x.c).sort((a,b)=>b.l-a.l).slice(0,3):[];
   $('rpKeys').innerHTML=keys.length?keys.map(x=>`<button class="btn" type="button" data-ply="${x.p}">${mvNo(x.p)} ${esc(RP.mv[x.p-1]?RP.mv[x.p-1].san:'')} · ${CLS[x.c]}</button>`).join(''):`<p class="note">${G?'No serious errors in this game.':'Turning points appear here once you have a finished game.'}</p>`;
-  const h=P.history||[];
-  $('rpList').innerHTML=h.length?h.map((g,k)=>`<button class="case${k===RP.sel?' on':''}" type="button" data-g="${k}"><strong>${RES(g.res)} against ${esc(g.opp)}</strong><small>${esc(dstr(g.d))} · ${g.acc}% accuracy</small></button>`).reverse().join(''):'<p class="note">Your finished games will be listed here.</p>';
+  const h=allGames();
+  $('rpList').innerHTML=h.length?h.map((g,k)=>`<button class="case${k===RP.sel?' on':''}" type="button" data-g="${k}"><strong>${RES(g.res)} against ${esc(g.opp)}</strong><small>${esc(dstr(g.d))} · ${g.acc}% accuracy${g.src==='cc'?' · chess.com':''}</small></button>`).reverse().join(''):'<p class="note">Your finished games will be listed here.</p>';
 }
 function rpStop(){RP.playing=false;clearTimeout(RP.tm);}
 function rpGo(i){rpStop();RP.tok++;RP.ghost=null;RP.i=Math.max(0,Math.min(RP.mv.length,i));rpRender();}
@@ -1787,12 +1835,142 @@ $('rpGhostBtn').onclick=async()=>{
   if(tok===RP.tok){RP.ghost.done=true;rpRender();}
 };
 
+/* ---------- chess.com: public profile and games by username, analysed as they arrive ---------- */
+const CC={busy:false,msg:'',done:0,total:0,found:null,timer:0};
+const ccUrl=u=>'https://api.chess.com/pub/player/'+encodeURIComponent(String(u).toLowerCase());
+const ccName=()=>((P.profile&&P.profile.chess)||'').trim().replace(/^@/,'').toLowerCase();
+async function ccJson(url){
+  const r=await fetch(url,{headers:{Accept:'application/json'}});
+  if(r.status===404||r.status===410)throw new Error('notfound');
+  if(r.status===429)throw new Error('busy');
+  if(!r.ok)throw new Error('http');
+  return r.json();
+}
+function pgnMoves(pgn){
+  return String(pgn).replace(/^\s*\[.*\]\s*$/gm,' ').replace(/\{[^}]*\}/g,' ').replace(/\([^)]*\)/g,' ').replace(/\$\d+/g,' ').replace(/\d+\.+/g,' ')
+    .split(/\s+/).filter(x=>x&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(x));
+}
+const pgnTag=(pgn,k)=>{const m=String(pgn).match(new RegExp('\\['+k+' "([^"]*)"\\]'));return m?m[1]:'';};
+const clampS=x=>Math.max(-1500,Math.min(1500,x));
+async function ccAnalyse(raw,user){
+  const me=String(raw.white.username).toLowerCase()===user?0:1,mine=me?raw.black:raw.white,opp=me?raw.white:raw.black;
+  const g=newGame(),moves=[],log=[];
+  for(const x of pgnMoves(raw.pgn)){
+    const m=E.fromSAN(g.s,x);if(!m)break;
+    if(g.s.t===me&&g.moves.length<260){
+      const fen=E.toFEN(g.s),r=await think(fen,{depth:3,time:260,multi:true}),best=r.list[0];
+      if(best){const pl=r.list.find(q=>q.f===m.f&&q.t===m.t&&(q.pr||0)===(m.pr||0))||best,loss=Math.min(1000,Math.max(0,best.score-pl.score)),bs=sanAt(fen,best);
+        moves.push(play(g,m));log.push({c:loss<140?'':loss<280?'mist':'blun',l:Math.round(loss),p:g.moves.length,b:bs,eb:clampS(best.score),em:clampS(pl.score)});
+        if(loss>=70&&loss<140)log[log.length-1].c='inacc';continue;}
+    }
+    moves.push(play(g,m));
+  }
+  const res=mine.result==='win'?1:opp.result==='win'?0:.5,n=log.length;
+  const eco=decodeURIComponent((pgnTag(raw.pgn,'ECOUrl').split('/openings/')[1]||'')).replace(/-/g,' ').replace(/\s\d.*$/,'').split(' ').slice(0,3).join(' ');
+  return {d:(raw.end_time||0)*1000,res,why:res===1?String(opp.result):String(mine.result),opp:String(opp.username).slice(0,40),elo:+opp.rating||0,you:me,
+    acc:n?Math.round(log.reduce((a,x)=>a+100*Math.exp(-x.l/220),0)/n):0,delta:0,rating:+mine.rating||0,moves,log,src:'cc',url:String(raw.url||''),tc:String(raw.time_class||''),eco:eco.slice(0,40)};
+}
+function ccSay(t){CC.msg=t;renderCC();}
+async function ccSync(manual){
+  const user=ccName();
+  if(!user){if(manual)ccSay('Add your chess.com username first.');return;}
+  if(CC.busy)return;CC.busy=true;CC.done=CC.total=0;
+  try{
+    if(!Array.isArray(P.cc))P.cc=[];
+    ccSay('Checking chess.com for new games...');
+    const arch=((await ccJson(ccUrl(user)+'/games/archives')).archives||[]).filter(a=>typeof a==='string'&&a.indexOf('https://api.chess.com/pub/player/')===0);
+    const seen=new Set(P.cc.map(g=>g.url)),limit=P.cc.length?8:10,fresh=[];
+    for(const a of arch.slice(-2).reverse()){
+      const gs=((await ccJson(a)).games||[]).slice().reverse();
+      for(const g of gs){if(g.rules!=='chess'||!g.pgn||!g.white||!g.black||pgnTag(g.pgn,'SetUp')==='1'||seen.has(String(g.url)))continue;fresh.push(g);if(fresh.length>=limit)break;}
+      if(fresh.length>=limit)break;
+    }
+    fresh.reverse();CC.total=fresh.length;
+    if(!fresh.length){ccSay(P.cc.length?'Up to date. New chess.com games are analysed whenever this site is open.':'No finished standard games were found for '+user+' in the last two months.');}
+    for(const raw of fresh){
+      ccSay('Analysing game '+(CC.done+1)+' of '+CC.total+' from chess.com...');
+      const G=await ccAnalyse(raw,user);
+      if(ccName()!==user)break;
+      if(G.moves.length>3){P.cc.push(G);P.cc.sort((a,b)=>a.d-b.d);if(P.cc.length>30)P.cc.splice(0,P.cc.length-30);}
+      CC.done++;
+      const latest=P.cc[P.cc.length-1];
+      if(latest&&latest.rating&&latest.rating!==P.rating){P.rating=latest.rating;if(!P.games)P.app=latest.rating;$('inRating').value=P.rating;}
+      save();renderRoadmap();if(location.hash==='#replay')rpRender();
+    }
+    if(fresh.length)ccSay('Done. '+CC.done+' new '+(CC.done===1?'game':'games')+' analysed. Open any of them in Replay to see the better line.');
+    P.ccAt=Date.now();
+  }catch(e){
+    ccSay(e.message==='notfound'?'Chess.com has no player called '+user+'. Check the username in your profile.':
+      e.message==='busy'?'Chess.com is rate limiting requests. It will be tried again in a few minutes.':
+      'Chess.com could not be reached from this page. On the Maestro website this works; the copy inside Claude blocks outside connections.');
+  }
+  CC.busy=false;renderCC();
+}
+function ccFindings(G){
+  const out=[],n=G.length;if(n<3)return out;
+  const ph=[0,0,0],nm=['opening','middlegame','endgame'];let bl=0,cost=0,thrown=0,ahead=0;
+  for(const g of G){let peak=-9999;
+    for(const x of g.log){if(x.em>peak)peak=x.em;if(x.c==='mist'||x.c==='blun'){ph[x.p<=20?0:x.p<=60?1:2]++;}if(x.c==='blun'){bl++;cost+=x.l;}}
+    if(peak>=300){ahead++;if(g.res<1)thrown++;}}
+  const w=ph.indexOf(Math.max(...ph));
+  if(ph[w]>0)out.push(['Most points are lost in the '+nm[w],(ph[w]/n).toFixed(1)+' serious errors per game there, against '+nm.filter((x,i)=>i!==w).map((x,i)=>(ph[i>=w?i+1:i]/n).toFixed(1)+' in the '+x).join(' and ')+'.',
+    w===0?'Slow down in the first ten moves: develop, castle, and check what the last move attacks.':w===1?'Run a checks, captures and threats scan before every middlegame move. The Butterfly Lab drills exactly this.':'Study king and pawn endings and rook endings. Start with the opposition position in the Butterfly Lab.']);
+  if(bl)out.push([(bl/n).toFixed(1)+' blunders per game','Each one gives up about '+(cost/bl/100).toFixed(1)+' pawns on average.','Open your worst game in Replay and press "Show the better way" at each red mark.']);
+  if(ahead>=2&&thrown)out.push(['Winning positions slip away','You were clearly ahead in '+ahead+' of these games and did not win '+thrown+' of them.','When ahead, trade pieces, keep your king safe and avoid new complications.']);
+  const col=[0,1].map(c=>{const s=G.filter(g=>g.you===c);return s.length?[s.length,s.reduce((a,g)=>a+g.res,0)/s.length*100,s.reduce((a,g)=>a+g.acc,0)/s.length]:null;});
+  if(col[0]&&col[1]&&col[0][0]>=2&&col[1][0]>=2&&Math.abs(col[0][1]-col[1][1])>=15){const weak=col[0][1]<col[1][1]?0:1;
+    out.push(['Weaker with the '+(weak?'black':'white')+' pieces','You score '+Math.round(col[weak][1])+'% as '+(weak?'Black':'White')+' and '+Math.round(col[1-weak][1])+'% as '+(weak?'White':'Black')+'.','Choose one solid opening for that colour and play it every game for a month.']);}
+  const op={};for(const g of G){if(!g.eco)continue;(op[g.eco]=op[g.eco]||[]).push(g.res);}
+  const bad=Object.entries(op).filter(e=>e[1].length>=2).map(e=>[e[0],e[1].length,e[1].reduce((a,b)=>a+b,0)/e[1].length*100]).sort((a,b)=>a[2]-b[2])[0];
+  if(bad&&bad[2]<45)out.push(['Trouble in the '+bad[0],'You score '+Math.round(bad[2])+'% from '+bad[1]+' games in this opening.','Replay those games and note the move where the evaluation first drops.']);
+  return out.slice(0,4);
+}
+function renderCC(){
+  if(!$('ccStatus'))return;
+  const G=Array.isArray(P.cc)?P.cc:[],user=ccName(),signed=IDX.active!=='guest'&&!!P.profile;
+  if(document.activeElement!==$('ccUser'))$('ccUser').value=user;
+  $('ccUser').disabled=$('ccConnect').disabled=!signed||CC.busy;
+  $('ccConnect').textContent=user?'Check for new games':'Connect and analyse';
+  $('ccStatus').textContent=CC.msg||(user?(G.length?'Connected as '+user+'. New games are analysed each time this site is open.':'Connected as '+user+'. Press the button to pull your recent games.'):'Enter your chess.com username to pull in your games.');
+  $('ccBar').style.width=CC.busy&&CC.total?Math.round(CC.done/CC.total*100)+'%':'0%';
+  const n=G.length,w=G.filter(g=>g.res===1).length,d=G.filter(g=>g.res===.5).length;
+  $('ccRating').textContent=n?G[n-1].rating:'n/a';$('ccCount').textContent=n;$('ccAcc').textContent=n?Math.round(G.reduce((a,g)=>a+g.acc,0)/n)+'%':'n/a';$('ccWdl').textContent=n?w+' / '+d+' / '+(n-w-d):'n/a';
+  const F=ccFindings(G);
+  $('ccFind').innerHTML=F.length?F.map(f=>`<div><strong>${esc(f[0])}</strong><small>${esc(f[1])}</small><p>${esc(f[2])}</p></div>`).join(''):`<p class="note">${n?'Findings appear once three or more games are analysed.':'Your personal findings appear here after your games are analysed: where you lose most points, how often you blunder, and what to train next.'}</p>`;
+  const all=allGames();
+  $('ccGames').innerHTML=n?G.slice().reverse().map(g=>`<div><span>${esc(dstr(g.d))}</span><strong>${RES(g.res)} against ${esc(g.opp)}${g.elo?' ('+g.elo+')':''}</strong><small>${g.acc}% accuracy · ${esc(g.tc)}${g.eco?' · '+esc(g.eco):''} · ${g.log.filter(x=>x.c==='blun').length} blunders</small><button class="btn" type="button" data-g="${all.indexOf(g)}">Replay</button></div>`).join(''):'<p class="note" style="padding:14px 0">No chess.com games yet.</p>';
+}
+$('ccConnect').onclick=()=>{
+  const u=$('ccUser').value.trim().replace(/^@/,'');
+  if(!/^[A-Za-z0-9_-]{3,40}$/.test(u))return ccSay('Enter the username shown on your chess.com profile (letters, numbers, dashes or underscores).');
+  if(!P.profile)return;
+  if(u.toLowerCase()!==ccName()){P.profile.chess=u;P.cc=[];save();if(CLOUD_ON&&sb){try{sb.auth.updateUser({data:{chess:u}});}catch(e){}}}
+  CC.msg='';ccSync(true);
+};
+$('ccGames').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;rpLoad(+b.dataset.g);location.hash='replay';});
+$('gateCcGo').onclick=async()=>{
+  const u=$('gateCc').value.trim().replace(/^@/,''),msg=tx=>{$('gateCcMsg').textContent=tx;};
+  if(!/^[A-Za-z0-9_-]{3,40}$/.test(u))return msg('Enter the username shown on your chess.com profile.');
+  msg('Looking up '+u+' on chess.com...');$('gateCcGo').disabled=true;
+  try{
+    const pr=await ccJson(ccUrl(u));let st={};try{st=await ccJson(ccUrl(u)+'/stats');}catch(e){}
+    const pick=['chess_rapid','chess_blitz','chess_bullet','chess_daily'].map(k=>st[k]&&st[k].last&&+st[k].last.rating?[k.replace('chess_',''),+st[k].last.rating]:null).filter(Boolean);
+    CC.found={user:String(pr.username||u).toLowerCase(),rating:pick[0]?pick[0][1]:0};
+    pfMode='signup';$('pfErr').textContent=$('pfInfo').textContent='';renderProfile();
+    $('pfChess').value=CC.found.user;if(pr.name&&!$('pfName').value)$('pfName').value=String(pr.name).slice(0,80);
+    msg('Found '+CC.found.user+(pick.length?' ('+pick.map(x=>x[0]+' '+x[1]).join(', ')+')':'')+'. Now choose an email and a password for Maestro. Your games are pulled in as soon as you are in.');
+    $('pfEmail').focus();
+  }catch(e){msg(e.message==='notfound'?'No chess.com player is called '+u+'. Check the spelling.':e.message==='busy'?'Chess.com is busy. Try again in a minute.':'Chess.com could not be reached from this page. On the Maestro website this works; the copy inside Claude blocks outside connections.');}
+  $('gateCcGo').disabled=false;
+};
+function ccAuto(){clearTimeout(CC.timer);if(IDX.active==='guest'||!ccName())return;CC.timer=setTimeout(()=>{ccSync(false).then(()=>{CC.timer=setTimeout(ccAuto,5*60*1000);});},P.ccAt&&Date.now()-P.ccAt<60000?5*60*1000:2500);}
+
 /* ---------- boot, restore and durable storage ---------- */
 function applyState(st){
   booting=true;
   P=Object.assign(JSON.parse(P0),st&&st.P&&typeof st.P==='object'?st.P:{});
-  if(!Array.isArray(P.history))P.history=[];
-  prevSeen=P.last||0;
+  if(!Array.isArray(P.history))P.history=[];if(!Array.isArray(P.cc))P.cc=[];
+  prevSeen=P.last||0;CC.msg='';
   $('inRating').value=P.rating;$('inTarget').value=P.target;$('inMinutes').value=P.minutes;
   const a=st&&st.arena;
   A.you=a&&a.you?1:0;A.level=(a&&a.level)||'auto';$('selSide').value=A.you;
@@ -1808,6 +1986,7 @@ function applyState(st){
   renderRoadmap();labOpen(B.i||0);
   booting=false;
 }
+
 async function start(){
   if(CLOUD_ON){IDX={active:'guest',list:[]};const g=store.get(LSP+'guest');localTs=(g&&g.ts)||0;applyState(g);route();cloudInit();return;}
   const ix=store.get(LSI);
@@ -1823,7 +2002,7 @@ async function start(){
   if(st&&st.enc)st=null;
   localTs=(st&&st.ts)||0;
   applyState(st);route();
-  if(IDX.active==='guest'&&!gateDone)gate(true);
+  gate(IDX.active==='guest');ccAuto();
   connectAccount();
 }
 async function connectAccount(){
@@ -1919,6 +2098,8 @@ let R3=null;
     const gc=$('atelierGL');if(!gc)return null;let gl=null;
     try{gl=gc.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});}catch(e){}
     if(!gl){gc.style.display='none';return null;}
+    {const dbg=gl.getExtension('WEBGL_debug_renderer_info'),rn=dbg?String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)):'';
+      if(/swiftshader|llvmpipe|software|basic render/i.test(rn)){gc.style.display='none';return null;}}   /* no real graphics card: the 2D renderer is faster */
     const VS='#version 300 es\nin vec2 a;out vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
     const COMMON=`#version 300 es
 precision highp float;
@@ -1931,7 +2112,7 @@ float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p
 float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
   return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*vn(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
 /* 5. HDR sky: dusk gradient, afterglow on the horizon and a key softbox, in real radiance values above 1 */
 vec3 skyBase(vec3 d){
   float h=max(d.y,0.);
@@ -1954,8 +2135,8 @@ vec3 sky(vec3 d){
   vec3 c=skyBase(d);
   if(d.y>.012){
     float T=1.;vec3 acc=vec3(0.);float g=max(dot(d,GLOW),0.);
-    for(int i=0;i<6;i++){
-      vec3 p=d*((820.+float(i)*120.)/d.y);vec3 q=p*.0015+vec3(uTime*.010,float(i)*.37,uTime*.004);
+    for(int i=0;i<4;i++){
+      vec3 p=d*((820.+float(i)*170.)/d.y);vec3 q=p*.0015+vec3(uTime*.010,float(i)*.37,uTime*.004);
       float den=smoothstep(.50,.80,fbm(q))*.55*smoothstep(.012,.10,d.y);
       vec3 cc=mix(vec3(.03,.032,.05),vec3(1.1,.48,.16),pow(g,3.)*(1.-float(i)/9.));
       acc+=T*den*cc;T*=1.-den;}
@@ -1991,13 +2172,13 @@ vec2 mapO(vec3 p){
   return vec2(d,id);}
 vec2 march(vec3 ro,vec3 rd,float tmax,int steps){
   float t=0.,id=-1.;
-  for(int i=0;i<110;i++){if(i>=steps)break;vec2 h=mapO(ro+rd*t);if(h.x<.03+t*.0005){id=h.y;break;}t+=h.x;if(t>tmax)break;}
+  for(int i=0;i<72;i++){if(i>=steps)break;vec2 h=mapO(ro+rd*t);if(h.x<.03+t*.0005){id=h.y;break;}t+=h.x;if(t>tmax)break;}
   return vec2(t,id);}
 vec3 nrm(vec3 p){vec2 e=vec2(.3,-.3);return normalize(e.xyy*mapO(p+e.xyy).x+e.yyx*mapO(p+e.yyx).x+e.yxy*mapO(p+e.yxy).x+e.xxx*mapO(p+e.xxx).x);}
 /* 6. soft shadows: penumbra widens with distance from the occluder */
-float shadow(vec3 ro,vec3 rd){float res=1.,t=1.4;for(int i=0;i<22;i++){float h=mapO(ro+rd*t).x;res=min(res,8.*h/t);t+=clamp(h,1.2,26.);if(res<.004||t>340.)break;}return clamp(res,0.,1.);}
+float shadow(vec3 ro,vec3 rd){float res=1.,t=1.4;for(int i=0;i<14;i++){float h=mapO(ro+rd*t).x;res=min(res,8.*h/t);t+=clamp(h,2.,34.);if(res<.004||t>340.)break;}return clamp(res,0.,1.);}
 /* 4. ambient occlusion from the distance field */
-float calcAO(vec3 p,vec3 n){float oc=0.,s=1.;for(int i=1;i<=4;i++){float d=float(i)*2.7;oc+=(d-mapO(p+n*d).x)*s;s*=.6;}return clamp(1.-.105*oc,0.,1.);}
+float calcAO(vec3 p,vec3 n){float oc=0.,s=1.;for(int i=1;i<=3;i++){float d=float(i)*3.4;oc+=(d-mapO(p+n*d).x)*s;s*=.6;}return clamp(1.-.105*oc,0.,1.);}
 /* 2. normal map: a procedural height field turned into a tangent-space perturbation */
 vec3 bump(vec3 p,vec3 n,float f,float k){float e=.6/f;float a=vn(p*f);vec3 g=vec3(vn((p+vec3(e,0.,0.))*f)-a,vn((p+vec3(0.,e,0.))*f)-a,vn((p+vec3(0.,0.,e))*f)-a)/e;g-=n*dot(g,n);return normalize(n-g*k);}
 vec3 shadeObj(vec3 p,vec3 n,vec3 rd,float id,bool full){
@@ -2038,7 +2219,7 @@ vec3 shadeFloor(vec3 p,vec3 rd){
   float sh=shadow(p+vec3(0.,.6,0.),SUN),ao=calcAO(p,vec3(0.,1.,0.));
   vec3 col=alb*(max(dot(n,SUN),0.)*SUNC*sh*.32+envL(n,6.4)*ao);
   /* 7. planar reflection: a second ray from the polished floor, blurred and dimmed by the roughness map */
-  vec3 rr=reflect(rd,n),rc;vec2 h=march(p+vec3(0.,.4,0.),rr,640.,46);
+  vec3 rr=reflect(rd,n),rc;vec2 h=march(p+vec3(0.,.4,0.),rr,520.,26);
   if(h.y>-.5){vec3 hp=p+vec3(0.,.4,0.)+rr*h.x;rc=shadeObj(hp,nrm(hp),rr,h.y,false);}
   else rc=mix(sky(rr),envL(rr,3.5+rough*3.),smoothstep(.1,.5,rough));
   float fr=.07+.55*pow(1.-max(dot(-rd,n),0.),5.);
@@ -2051,7 +2232,7 @@ void main(){
   vec3 dc=vec3((px.x-uC.x)/uF,((uH-px.y)-uC.y)/-uF,1.);
   vec3 rd=normalize(dc.x*uR1+dc.y*uR2+dc.z*uR3),ro=uO;
   float tF=rd.y<-1e-4?(uFL-ro.y)/rd.y:1e9;
-  vec2 h=march(ro,rd,min(tF,2600.),96);
+  vec2 h=march(ro,rd,min(tF,2600.),64);
   vec3 col;float t;
   if(h.y>-.5){t=h.x;vec3 p=ro+rd*t;col=shadeObj(p,nrm(p),rd,h.y,true);}
   else if(tF<1e8){t=tF;col=shadeFloor(ro+rd*tF,rd);}
@@ -2080,13 +2261,12 @@ void main(){
   c=pow(c,vec3(1./2.2));
   c+=(fract(sin(dot(gl_FragCoord.xy+uTime*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.012;
   o=vec4(c,1.);}`;
-    function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn('Maestro shader:',gl.getShaderInfoLog(s));return null;}return s;}
-    function prog(fs){const a=sh(gl.VERTEX_SHADER,VS),b=sh(gl.FRAGMENT_SHADER,fs);if(!a||!b)return null;const p=gl.createProgram();gl.attachShader(p,a);gl.attachShader(p,b);gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);
-      if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.warn('Maestro link:',gl.getProgramInfoLog(p));return null;}
-      const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const nm=gl.getActiveUniform(p,i).name.replace('[0]','');u[nm]=gl.getUniformLocation(p,nm);}return {p,u};}
-    const P1=prog(FS_SCENE),P2=prog(FS_ACC),P3=prog(FS_OUT),PE=prog(FS_ENV);
-    if(!P1||!P2||!P3||!PE){gc.style.display='none';return null;}
-    const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    const par=gl.getExtension('KHR_parallel_shader_compile');
+    function mk(fs){const a=gl.createShader(gl.VERTEX_SHADER),b=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(a,VS);gl.shaderSource(b,fs);gl.compileShader(a);gl.compileShader(b);
+      const p=gl.createProgram();gl.attachShader(p,a);gl.attachShader(p,b);gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);return {p,u:{},b};}
+    function fin(P){if(!gl.getProgramParameter(P.p,gl.LINK_STATUS)){console.warn('Maestro shader:',gl.getProgramInfoLog(P.p),gl.getShaderInfoLog(P.b));return false;}
+      const n=gl.getProgramParameter(P.p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const nm=gl.getActiveUniform(P.p,i).name.replace('[0]','');P.u[nm]=gl.getUniformLocation(P.p,nm);}return true;}
+    const P1=mk(FS_SCENE),P2=mk(FS_ACC),P3=mk(FS_OUT),PE=mk(FS_ENV),born=performance.now();
     const hdr=!!gl.getExtension('EXT_color_buffer_float');
     function target(w,h,mips){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
       if(hdr)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
@@ -2094,15 +2274,22 @@ void main(){
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,mips?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
       const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
       const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;return {t,f,ok};}
-    /* 5. bake the sky into an HDR environment image with mip levels for image-based lighting */
-    let env=null;
-    if(hdr){env=target(256,128,true);if(env.ok){gl.viewport(0,0,256,128);gl.useProgram(PE.p);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindTexture(gl.TEXTURE_2D,env.t);gl.generateMipmap(gl.TEXTURE_2D);}else env=null;}
+    let env=null,state=0;   /* 0 compiling, 1 ready, 2 failed */
+    function finish(){
+      if(!fin(P1)||!fin(P2)||!fin(P3)||!fin(PE)){state=2;gc.style.display='none';return;}
+      const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+      /* 5. bake the sky into an HDR environment image with mip levels for image-based lighting */
+      if(hdr){env=target(256,128,true);if(env.ok){gl.viewport(0,0,256,128);gl.useProgram(PE.p);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindTexture(gl.TEXTURE_2D,env.t);gl.generateMipmap(gl.TEXTURE_2D);}else env=null;}
+      state=1;api.ok=true;
+    }
     let T=null,cur=0,hist=false,w=0,h=0,lost=false;
-    gc.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;gc.style.display='none';});
-    const api={ok:true,q:.62,hdr,
+    gc.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;api.ok=false;gc.style.display='none';});
+    const api={ok:false,q:.5,hdr,
+      poll(){if(state||lost)return;const done=par?[P1,P2,P3,PE].every(x=>gl.getProgramParameter(x.p,par.COMPLETION_STATUS_KHR)):performance.now()-born>1400;if(done)finish();},
+      drop(){api.ok=false;state=2;gc.style.display='none';},
       render(s){
-        if(lost){api.ok=false;return;}
-        const sc=api.q*Math.min(1.5,window.devicePixelRatio||1),nw=Math.max(8,Math.round(s.W*sc)),nh=Math.max(8,Math.round(s.H*sc));
+        if(lost||state!==1){api.ok=false;return;}
+        const sc=Math.min(api.q*Math.min(1.5,window.devicePixelRatio||1),900/s.W),nw=Math.max(8,Math.round(s.W*sc)),nh=Math.max(8,Math.round(s.H*sc));
         if(nw!==w||nh!==h||!T){w=nw;h=nh;gc.width=w;gc.height=h;if(T)for(const x of T){gl.deleteTexture(x.t);gl.deleteFramebuffer(x.f);}T=[target(w,h),target(w,h),target(w,h)];hist=false;if(!T[0].ok){api.ok=false;gc.style.display='none';return;}}
         gl.viewport(0,0,w,h);
         const u=P1.u;gl.useProgram(P1.p);gl.bindFramebuffer(gl.FRAMEBUFFER,T[0].f);
@@ -2156,7 +2343,7 @@ void main(){
     bursts=[];trail=[];burstCyc=-1;T0=0;cam.init=false;
     $('rmTitle').textContent=N>1?`${r} to ${t} in ${N-1} ${N===2?'stage':'stages'}`:'Set a target above your rating';
   }
-  let glSlow=false;
+  let glSlow=0;
   let qual=1,ema=16,fc=0,W=0,H=0,dpr=1,phiU=0,vel=0,drag=null,last=0,raf=0,inView=true;
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const nrm=v=>{const l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l];};
@@ -2170,14 +2357,20 @@ void main(){
   function frame(now){
     raf=0;if(!W||!inView||!steps.length||!$('v-roadmap').classList.contains('on'))return;
     if(!T0)T0=now;const dt=Math.min(.05,(now-last)/1000||0);last=now;
-    ema=ema*.92+dt*80;if(++fc>50&&ema>26){if(GLR&&GLR.ok&&GLR.q>.3){glSlow=true;fc=0;ema=16;}else if(qual>.5){qual*=.8;fc=0;ema=16;size();}}
+    ema=ema*.85+dt*150;
+    if(++fc>9){fc=0;
+      if(GLR&&GLR.ok){
+        if(ema>21){if(GLR.q>.3){GLR.q=Math.max(.28,GLR.q*.78);ema=16;}else if(ema>26&&++glSlow>=2){GLR.drop();ema=16;}}
+        else{glSlow=0;if(ema<12.5&&GLR.q<.8){GLR.q=Math.min(.8,GLR.q*1.12);}}
+      }else if(ema>27&&qual>.5){qual*=.8;ema=16;size();}
+    }
     const t=still?1e3:(now-T0)/1000,wall=still?0:now/1000,N=nodes.length;
     if(!drag){phiU+=vel*dt;vel*=Math.max(0,1-dt*2.4);}
     /* ---- timeline: nothing ever stops; the piece slows over each plinth and flows on ---- */
-    const tR=.15+N*.13+.3,tJ=tR+1.3,SEG=2,SUM=3.6,OUT=1.5,RST=1;
-    steps.forEach((o,i)=>{const k=clamp((t-.15-i*.13)/.8);o.pos[1]=o.home[1]-80*(1-back(k));o.al=clamp(k*2.2);});
-    const ribbon=N>1?smooth(clamp((t-tR)/1)):0,labA=clamp((t-tR-.3)/.8);
-    let u=0,arrive=0,fade=1,tc=-1,spin=0,lift=0,journey=false;piece.rv=clamp((t-tR-.3)/.9);piece.al=1;
+    const tR=.05+N*.06+.1,tJ=tR+.55,SEG=1.55,SUM=3,OUT=1.2,RST=.7;
+    steps.forEach((o,i)=>{const k=clamp((t-.02-i*.06)/.5);o.pos[1]=o.home[1]-80*(1-back(k));o.al=clamp(k*2.2);});
+    const ribbon=N>1?smooth(clamp((t-tR)/.55)):0,labA=clamp((t-tR)/.45);
+    let u=0,arrive=0,fade=1,tc=-1,spin=0,lift=0,journey=false;piece.rv=clamp((t-tR)/.5);piece.al=1;
     if(!still&&N>1&&t>tJ){
       const tau=t-tJ,he=(N-1)*SEG,Tc=he+SUM+OUT+RST,cyc=Math.floor(tau/Tc);tc=tau-cyc*Tc;
       if(tc<he){const sg=Math.floor(tc/SEG),f=(tc-sg*SEG)/SEG;u=sg+f-(.5/TAU)*Math.sin(TAU*f);journey=true;}
@@ -2199,7 +2392,7 @@ void main(){
     if(journey||arrive>0){trail.push({p:[piece.pos[0],piece.pos[1]+ph*.45,piece.pos[2]],b:now});}
     trail=trail.filter(x=>now-x.b<950);
     /* ---- camera: follows the climber, pulls wide for the coronation ---- */
-    const kc=cam.init?1-Math.exp(-dt*2.1):1;cam.init=true;
+    const kc=cam.init?1-Math.exp(-dt*3.2):1;cam.init=true;
     const tg=journey?[lerp(ctr[0],piece.pos[0],.62),lerp(ctr[1],piece.pos[1]+24,.62),lerp(ctr[2],piece.pos[2],.62)]:ctr,zt=journey?(N>3?1.55:1.25):1;
     for(let d=0;d<3;d++)cam.c[d]+=(tg[d]-cam.c[d])*kc;cam.z+=(zt-cam.z)*kc;cam.phi+=((journey?-(u-(N-1)/2)*.27:0)-cam.phi)*kc;
     c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
@@ -2210,9 +2403,9 @@ void main(){
     const pj=p=>[CX+F*p[0]/p[2],CY-F*p[1]/p[2]],P3=p=>pj(tr(p));
     const circle=(o,r)=>{c.beginPath();for(let i=0;i<=40;i++){const a=i/40*TAU,q=P3([o[0]+r*Math.cos(a),o[1],o[2]+r*Math.sin(a)]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);}c.closePath();};
     const spr=(p,r,a)=>{const q=tr(p);if(q[2]<60||a<=.01)return;const s=pj(q),R=Math.max(1,F*r/q[2]);c.globalAlpha=Math.min(1,a);c.drawImage(glow,s[0]-R,s[1]-R,2*R,2*R);};
+    if(GLR)GLR.poll();
     const FL=-46,useGL=!!(GLR&&GLR.ok);
     if(useGL){
-      if(fc===0&&ema===16&&GLR.q>.3&&glSlow){GLR.q=Math.max(.3,GLR.q*.8);glSlow=false;}
       gridProfile(ph);
       for(let i=0;i<7;i++){const o=steps[i];SU[i*4]=o?o.home[0]:0;SU[i*4+1]=o?o.pos[1]:-9999;SU[i*4+2]=o?o.home[2]:0;SU[i*4+3]=o?o.lit:0;}
       const r3=[sn*ce,-se,cp*ce],moving=journey||arrive>0||!!drag||Math.abs(vel)>.02;
