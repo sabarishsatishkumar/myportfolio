@@ -45,6 +45,7 @@ p{margin:0}
 .gate-cc{border-top:1px solid var(--line);padding-top:22px;width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px}
 .gate-cc input{flex:1;min-width:180px;font-family:var(--body);font-size:16px}
 .gate-r .panel{background:rgba(15,14,12,.92)}
+#gate.boot{place-items:center}#gate.boot .gate-in{display:none}#gate.boot::after{content:'MAESTRO';font-family:var(--display);font-size:30px;letter-spacing:.42em;padding-left:.42em;color:var(--text);opacity:.85}
 @media (max-width:860px){.gate-in{grid-template-columns:1fr;gap:34px}#gate{place-items:start center}}
 .linkbtn{background:none;border:0;border-bottom:1px solid var(--line);padding:4px 0;color:var(--mute);font-size:11px;letter-spacing:.22em;text-transform:uppercase;display:inline-block}
 .linkbtn:hover{color:var(--text);border-bottom-color:var(--brass)}
@@ -299,7 +300,7 @@ input[type=range]{accent-color:var(--brass);width:100%}
 <linearGradient id="gOx"><stop offset="0" stop-color="#56514b"/><stop offset=".3" stop-color="#23201d"/><stop offset=".62" stop-color="#0c0b0a"/><stop offset="1" stop-color="#000"/></linearGradient>
 <linearGradient id="gAu"><stop offset="0" stop-color="#fbe9b4"/><stop offset=".45" stop-color="#c9a55e"/><stop offset="1" stop-color="#7a5a22"/></linearGradient>
 </defs></svg>
-<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gate-in">
+<div id="gate" class="boot" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gate-in">
   <div class="gate-l">
     <div class="brand">MAESTRO<small>Maison d'&eacute;checs</small></div>
     <h1 id="gateTitle">Your road to mastery, kept in your name</h1>
@@ -1536,7 +1537,7 @@ function renderProfile(){
 let gateWas=false;
 function gate(show){
   const f=$('pfForm'),home=show?$('gateForm'):$('pfFormHome');if(f.parentNode!==home)home.appendChild(f);
-  $('gate').hidden=!show;document.documentElement.style.overflow=show?'hidden':'';
+  $('gate').classList.remove('boot');$('gate').hidden=!show;document.documentElement.style.overflow=show?'hidden':'';
   if(!show&&gateWas&&!recovering){if(location.hash&&location.hash!=='#roadmap')location.hash='roadmap';else route();$('rmReplay').click();}
   gateWas=show;
 }
